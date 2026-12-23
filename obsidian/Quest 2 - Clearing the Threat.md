@@ -9,4 +9,4 @@
 - Bundled `adam_quest1_looking_at_monster_camp.json` and `adam_quest1_walk_to_monster_camp.json` into `src/main/resources/data/sushirpg/npc_paths/` and added both to `index.json`.
 - Added `startChainedPaths(first, firstSpeed, second, secondSpeed)` in `AdamNpcEntity.java` with a per-segment `currentWalkSpeed`.
 - In `AdamDialogueNetworking.java` (`FinishAdamQuest2Stage1Payload`), Adam now walks `adam_quest1_walk_to_monster_camp` at **+30% speed** (`0.26 * 1.30 = 0.338`) and then seamlessly transitions into `adam_quest1_looking_at_monster_camp` at normal speed (`0.26`).
-- Right as he starts walking to the monster camp, Adam sends `§e[NPC] §b§lAdam §7> §fFollow me!` in chat.
+- Fixed mismatched `"name"` keys inside `adam_quest1_walk_to_monster_camp.json` and `adam_quest1_looking_at_monster_camp.json` so `NpcPathManager.getSavedPath(...)` resolves both paths correctly (and expanded Adam search radius to `128.0`). Removed the `Follow me!` chat message.

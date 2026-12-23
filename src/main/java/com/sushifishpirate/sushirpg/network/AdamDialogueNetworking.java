@@ -55,15 +55,12 @@ public final class AdamDialogueNetworking {
                 QuestManager.assignQuest(player, "clearing_the_threat");
                 var npcs = player.level().getEntitiesOfClass(
                         com.sushifishpirate.sushirpg.entity.AdamNpcEntity.class,
-                        player.getBoundingBox().inflate(48.0));
+                        player.getBoundingBox().inflate(128.0));
                 var lookingPath = com.sushifishpirate.sushirpg.npc.NpcPathManager.getSavedPath("adam_quest1_looking_at_monster_camp");
                 var walkCampPath = com.sushifishpirate.sushirpg.npc.NpcPathManager.getSavedPath("adam_quest1_walk_to_monster_camp");
                 for (var npc : npcs) {
                     npc.startChainedPaths(walkCampPath, 0.26 * 1.30, lookingPath, 0.26);
                 }
-                player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
-                        "§e[NPC] §b§lAdam §7> §fFollow me!"
-                ));
             });
         });
     }
