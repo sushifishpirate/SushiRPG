@@ -29,7 +29,9 @@ public class AdamNpcEntity extends Monster {
             SynchedEntityData.defineId(AdamNpcEntity.class, EntityDataSerializers.BOOLEAN);
 
     private static final double WALK_SPEED = 0.26;
+    private double currentWalkSpeed = WALK_SPEED;
     private final Queue<BlockPos> pathQueue = new ArrayDeque<>();
+    private final Queue<java.util.AbstractMap.SimpleEntry<List<BlockPos>, Double>> nextPaths = new ArrayDeque<>();
 
     public AdamNpcEntity(EntityType<? extends Monster> entityType, Level level) {
         super(entityType, level);
@@ -65,10 +67,32 @@ public class AdamNpcEntity extends Monster {
 
     public void startTestWalk(List<BlockPos> blocks) {
         this.pathQueue.clear();
+        this.nextPaths.clear();
+        this.currentWalkSpeed = WALK_SPEED;
         if (blocks != null && !blocks.isEmpty()) {
             this.pathQueue.addAll(blocks);
             this.entityData.set(DATA_WALKING_PATH, true);
         } else {
+            this.entityData.set(DATA_WALKING_PATH, false);
+        }
+    }
+
+    public void startChainedPaths(List<BlockPos> first, double firstSpeed, List<BlockPos> second, double secondSpeed) {
+        this.pathQueue.clear();
+        this.nextPaths.clear();
+        if (first != null && !first.isEmpty()) {
+            this.currentWalkSpeed = firstSpeed;
+            this.pathQueue.addAll(first);
+            if (second != null && !second.isEmpty()) {
+                this.nextPaths.add(new java.util.AbstractMap.SimpleEntry<>(second, secondSpeed));
+            }
+            this.entityData.set(DATA_WALKING_PATH, true);
+        } else if (second != null && !second.isEmpty()) {
+            this.currentWalkSpeed = secondSpeed;
+            this.pathQueue.addAll(second);
+            this.entityData.set(DATA_WALKING_PATH, true);
+        } else {
+            this.currentWalkSpeed = WALK_SPEED;
             this.entityData.set(DATA_WALKING_PATH, false);
         }
     }
@@ -170,12 +194,19 @@ public class AdamNpcEntity extends Monster {
         double dz = tz - this.getZ();
         double horizDist = Math.sqrt(dx * dx + dz * dz);
 
-        if (horizDist <= WALK_SPEED) {
+        if (horizDist <= this.currentWalkSpeed) {
             this.setPos(tx, ty, tz);
             this.setDeltaMovement(Vec3.ZERO);
             this.pathQueue.poll();
             if (this.pathQueue.isEmpty()) {
-                this.entityData.set(DATA_WALKING_PATH, false);
+                if (!this.nextPaths.isEmpty()) {
+                    var next = this.nextPaths.poll();
+                    this.currentWalkSpeed = next.getValue();
+                    this.pathQueue.addAll(next.getKey());
+                } else {
+                    this.currentWalkSpeed = WALK_SPEED;
+                    this.entityData.set(DATA_WALKING_PATH, false);
+                }
             }
             return;
         }
@@ -185,8 +216,8 @@ public class AdamNpcEntity extends Monster {
         this.setYBodyRot(yaw);
         this.setYHeadRot(yaw);
 
-        double stepX = (dx / horizDist) * WALK_SPEED;
-        double stepZ = (dz / horizDist) * WALK_SPEED;
+        double stepX = (dx / horizDist) * this.currentWalkSpeed;
+        double stepZ = (dz / horizDist) * this.currentWalkSpeed;
         double stepY = Math.abs(dy) < 0.15 ? dy : Math.signum(dy) * 0.15;
         this.setPos(this.getX() + stepX, this.getY() + stepY, this.getZ() + stepZ);
         this.setDeltaMovement(Vec3.ZERO);
