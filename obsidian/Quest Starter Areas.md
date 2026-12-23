@@ -20,3 +20,8 @@
   - `clearing_the_threat:stage_1` → requires `QUEST_1_COMPLETED`
   - `clearing_the_threat:stage_2` → requires `ADAM_QUEST_2_STAGE1_COMPLETED`
   - `clearing_the_threat:stage_3` → requires `clearing_the_threat_stage_2`
+
+## Y = 100 Coordinate Update (2026-12-23)
+- Shifted all Y coordinates by `+36` (`63 → 99`, standing height `Y = 100`) in:
+  - `src/main/resources/data/sushirpg/npc_paths/adam_quest1_walk_to_seb_first_time.json` (64 points) and `Sushi Test/config/sushirpg/npc_paths/`
+  - `src/main/resources/data/sushirpg/quest_starter_areas.json` (67 blocks) and `Sushi Test/config/sushirpg_quest_starter_areas.json`
