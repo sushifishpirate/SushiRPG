@@ -1,0 +1,1802 @@
+{
+  "rogue": {
+    "class": "assassin",
+    "rarity": "common",
+    "display_name": "Rogue Set",
+    "armor_type": "light",
+    "set_bonus": "+3% Movement Speed",
+    "pieces": [
+      "rogue_helmet",
+      "rogue_chestplate",
+      "rogue_leggings",
+      "rogue_boots"
+    ],
+    "lore": "Worn by cutpurses and vagabonds who strike from the dark alleys.",
+    "stats": {
+      "helmet": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 1,
+        "intelligence": 0,
+        "movement_speed": 1
+      },
+      "chestplate": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 2,
+        "intelligence": 0,
+        "movement_speed": 1
+      },
+      "leggings": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 1,
+        "intelligence": 0,
+        "movement_speed": 1
+      },
+      "boots": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 1,
+        "intelligence": 0,
+        "movement_speed": 1
+      }
+    },
+    "lore_lines": [
+      "Worn by cutpurses and vagabonds",
+      "who strike from the dark alleys."
+    ]
+  },
+  "stalker": {
+    "class": "assassin",
+    "rarity": "uncommon",
+    "display_name": "Stalker Set",
+    "armor_type": "light",
+    "set_bonus": "+4% Critical Damage",
+    "pieces": [
+      "stalker_helmet",
+      "stalker_chestplate",
+      "stalker_leggings",
+      "stalker_boots"
+    ],
+    "lore": "Fitted leather enchanted to silence footfalls across damp cobblestone.",
+    "stats": {
+      "helmet": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 2,
+        "intelligence": 0,
+        "movement_speed": 1
+      },
+      "chestplate": {
+        "health": 0,
+        "defence": 1,
+        "strength": 2,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 3,
+        "intelligence": 0,
+        "movement_speed": 1
+      },
+      "leggings": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 2,
+        "intelligence": 0,
+        "movement_speed": 1
+      },
+      "boots": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 1,
+        "intelligence": 0,
+        "movement_speed": 1
+      }
+    },
+    "lore_lines": [
+      "Fitted leather enchanted to silence",
+      "footfalls across damp cobblestone."
+    ]
+  },
+  "shadow": {
+    "class": "assassin",
+    "rarity": "rare",
+    "display_name": "Shadow Set",
+    "armor_type": "light",
+    "set_bonus": "+5% Backstab Damage",
+    "pieces": [
+      "shadow_helmet",
+      "shadow_chestplate",
+      "shadow_leggings",
+      "shadow_boots"
+    ],
+    "lore": "Woven with threads of twilight, vanishing into the abyss.",
+    "stats": {
+      "helmet": {
+        "health": 0,
+        "defence": 1,
+        "strength": 2,
+        "crit_damage": 0,
+        "crit_chance": 1,
+        "evasion": 3,
+        "intelligence": 0,
+        "movement_speed": 1
+      },
+      "chestplate": {
+        "health": 0,
+        "defence": 2,
+        "strength": 3,
+        "crit_damage": 0,
+        "crit_chance": 2,
+        "evasion": 4,
+        "intelligence": 0,
+        "movement_speed": 2
+      },
+      "leggings": {
+        "health": 0,
+        "defence": 1,
+        "strength": 2,
+        "crit_damage": 0,
+        "crit_chance": 1,
+        "evasion": 4,
+        "intelligence": 0,
+        "movement_speed": 2
+      },
+      "boots": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 0,
+        "crit_chance": 1,
+        "evasion": 2,
+        "intelligence": 0,
+        "movement_speed": 1
+      }
+    },
+    "lore_lines": [
+      "Woven with threads of twilight,",
+      "vanishing into the abyss."
+    ]
+  },
+  "phantom": {
+    "class": "assassin",
+    "rarity": "epic",
+    "display_name": "Phantom Set",
+    "armor_type": "light",
+    "set_bonus": "+7% Critical Chance",
+    "pieces": [
+      "phantom_helmet",
+      "phantom_chestplate",
+      "phantom_leggings",
+      "phantom_boots"
+    ],
+    "lore": "Spectral shrouds that phase through the physical plane.",
+    "stats": {
+      "helmet": {
+        "health": 0,
+        "defence": 2,
+        "strength": 3,
+        "crit_damage": 0,
+        "crit_chance": 2,
+        "evasion": 4,
+        "intelligence": 0,
+        "movement_speed": 2
+      },
+      "chestplate": {
+        "health": 0,
+        "defence": 2,
+        "strength": 4,
+        "crit_damage": 0,
+        "crit_chance": 2,
+        "evasion": 6,
+        "intelligence": 0,
+        "movement_speed": 3
+      },
+      "leggings": {
+        "health": 0,
+        "defence": 2,
+        "strength": 3,
+        "crit_damage": 0,
+        "crit_chance": 2,
+        "evasion": 5,
+        "intelligence": 0,
+        "movement_speed": 3
+      },
+      "boots": {
+        "health": 0,
+        "defence": 1,
+        "strength": 2,
+        "crit_damage": 0,
+        "crit_chance": 1,
+        "evasion": 3,
+        "intelligence": 0,
+        "movement_speed": 2
+      }
+    },
+    "lore_lines": [
+      "Spectral shrouds that phase through",
+      "the physical plane."
+    ]
+  },
+  "nightfall": {
+    "class": "assassin",
+    "rarity": "legendary",
+    "display_name": "Nightfall Set",
+    "armor_type": "light",
+    "set_bonus": "+8% Damage while behind enemies",
+    "pieces": [
+      "nightfall_helmet",
+      "nightfall_chestplate",
+      "nightfall_leggings",
+      "nightfall_boots"
+    ],
+    "lore": "Forged during the longest eclipse, drinking in all ambient light.",
+    "stats": {
+      "helmet": {
+        "health": 0,
+        "defence": 2,
+        "strength": 4,
+        "crit_damage": 0,
+        "crit_chance": 2,
+        "evasion": 6,
+        "intelligence": 0,
+        "movement_speed": 3
+      },
+      "chestplate": {
+        "health": 0,
+        "defence": 3,
+        "strength": 5,
+        "crit_damage": 0,
+        "crit_chance": 3,
+        "evasion": 8,
+        "intelligence": 0,
+        "movement_speed": 4
+      },
+      "leggings": {
+        "health": 0,
+        "defence": 3,
+        "strength": 4,
+        "crit_damage": 0,
+        "crit_chance": 3,
+        "evasion": 7,
+        "intelligence": 0,
+        "movement_speed": 4
+      },
+      "boots": {
+        "health": 0,
+        "defence": 2,
+        "strength": 3,
+        "crit_damage": 0,
+        "crit_chance": 2,
+        "evasion": 4,
+        "intelligence": 0,
+        "movement_speed": 2
+      }
+    },
+    "lore_lines": [
+      "Forged during the longest eclipse,",
+      "drinking in all ambient light."
+    ]
+  },
+  "specter": {
+    "class": "assassin",
+    "rarity": "mythic",
+    "display_name": "Specter Set",
+    "armor_type": "light",
+    "set_bonus": "+10% Critical Damage and +5% Movement Speed",
+    "pieces": [
+      "specter_helmet",
+      "specter_chestplate",
+      "specter_leggings",
+      "specter_boots"
+    ],
+    "lore": "An ethereal second skin walking the boundary between life and death.",
+    "stats": {
+      "helmet": {
+        "health": 0,
+        "defence": 3,
+        "strength": 5,
+        "crit_damage": 0,
+        "crit_chance": 3,
+        "evasion": 8,
+        "intelligence": 0,
+        "movement_speed": 4
+      },
+      "chestplate": {
+        "health": 0,
+        "defence": 4,
+        "strength": 7,
+        "crit_damage": 0,
+        "crit_chance": 4,
+        "evasion": 11,
+        "intelligence": 0,
+        "movement_speed": 6
+      },
+      "leggings": {
+        "health": 0,
+        "defence": 4,
+        "strength": 6,
+        "crit_damage": 0,
+        "crit_chance": 4,
+        "evasion": 10,
+        "intelligence": 0,
+        "movement_speed": 5
+      },
+      "boots": {
+        "health": 0,
+        "defence": 2,
+        "strength": 4,
+        "crit_damage": 0,
+        "crit_chance": 2,
+        "evasion": 6,
+        "intelligence": 0,
+        "movement_speed": 3
+      }
+    },
+    "lore_lines": [
+      "An ethereal second skin walking",
+      "the boundary between life and death."
+    ]
+  },
+  "soldier": {
+    "class": "warrior",
+    "rarity": "common",
+    "display_name": "Soldier Set",
+    "armor_type": "medium",
+    "set_bonus": "+3% Melee Damage",
+    "pieces": [
+      "soldier_helmet",
+      "soldier_chestplate",
+      "soldier_leggings",
+      "soldier_boots"
+    ],
+    "lore": "Standard-issue frontline steel, dented but resolute.",
+    "stats": {
+      "helmet": {
+        "health": 1,
+        "defence": 1,
+        "strength": 2,
+        "crit_damage": 1,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 1,
+        "defence": 1,
+        "strength": 2,
+        "crit_damage": 1,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 1,
+        "defence": 1,
+        "strength": 2,
+        "crit_damage": 1,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 1,
+        "defence": 1,
+        "strength": 2,
+        "crit_damage": 1,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      }
+    },
+    "lore_lines": [
+      "Standard-issue frontline steel,",
+      "dented but resolute."
+    ]
+  },
+  "fighter": {
+    "class": "warrior",
+    "rarity": "uncommon",
+    "display_name": "Fighter Set",
+    "armor_type": "medium",
+    "set_bonus": "+4% Attack Speed",
+    "pieces": [
+      "fighter_helmet",
+      "fighter_chestplate",
+      "fighter_leggings",
+      "fighter_boots"
+    ],
+    "lore": "Reinforced sparring plate seasoned in countless gladiator pits.",
+    "stats": {
+      "helmet": {
+        "health": 1,
+        "defence": 1,
+        "strength": 2,
+        "crit_damage": 1,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 1,
+        "defence": 1,
+        "strength": 4,
+        "crit_damage": 2,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 1,
+        "defence": 1,
+        "strength": 3,
+        "crit_damage": 2,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 1,
+        "defence": 1,
+        "strength": 2,
+        "crit_damage": 1,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      }
+    },
+    "lore_lines": [
+      "Reinforced sparring plate seasoned",
+      "in countless gladiator pits."
+    ]
+  },
+  "berserker": {
+    "class": "warrior",
+    "rarity": "rare",
+    "display_name": "Berserker Set",
+    "armor_type": "medium",
+    "set_bonus": "+5% Melee Damage",
+    "pieces": [
+      "berserker_helmet",
+      "berserker_chestplate",
+      "berserker_leggings",
+      "berserker_boots"
+    ],
+    "lore": "Infused with primal fury, thirsting for the heat of battle.",
+    "stats": {
+      "helmet": {
+        "health": 1,
+        "defence": 1,
+        "strength": 4,
+        "crit_damage": 2,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 2,
+        "defence": 1,
+        "strength": 6,
+        "crit_damage": 3,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 1,
+        "defence": 1,
+        "strength": 5,
+        "crit_damage": 3,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 1,
+        "defence": 1,
+        "strength": 3,
+        "crit_damage": 2,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      }
+    },
+    "lore_lines": [
+      "Infused with primal fury,",
+      "thirsting for the heat of battle."
+    ]
+  },
+  "gladiator": {
+    "class": "warrior",
+    "rarity": "epic",
+    "display_name": "Gladiator Set",
+    "armor_type": "medium",
+    "set_bonus": "+6% Critical Chance",
+    "pieces": [
+      "gladiator_helmet",
+      "gladiator_chestplate",
+      "gladiator_leggings",
+      "gladiator_boots"
+    ],
+    "lore": "Gilded arena armor worn by champions who never yield.",
+    "stats": {
+      "helmet": {
+        "health": 2,
+        "defence": 1,
+        "strength": 6,
+        "crit_damage": 3,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 2,
+        "defence": 2,
+        "strength": 9,
+        "crit_damage": 5,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 2,
+        "defence": 1,
+        "strength": 7,
+        "crit_damage": 4,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 1,
+        "defence": 1,
+        "strength": 5,
+        "crit_damage": 3,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      }
+    },
+    "lore_lines": [
+      "Gilded arena armor worn by",
+      "champions who never yield."
+    ]
+  },
+  "warlord": {
+    "class": "warrior",
+    "rarity": "legendary",
+    "display_name": "Warlord Set",
+    "armor_type": "medium",
+    "set_bonus": "+8% Melee Damage",
+    "pieces": [
+      "warlord_helmet",
+      "warlord_chestplate",
+      "warlord_leggings",
+      "warlord_boots"
+    ],
+    "lore": "Heavy regalia that commands armies and breaks siege lines.",
+    "stats": {
+      "helmet": {
+        "health": 2,
+        "defence": 1,
+        "strength": 8,
+        "crit_damage": 4,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 3,
+        "defence": 2,
+        "strength": 11,
+        "crit_damage": 6,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 3,
+        "defence": 2,
+        "strength": 10,
+        "crit_damage": 5,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 2,
+        "defence": 1,
+        "strength": 6,
+        "crit_damage": 3,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      }
+    },
+    "lore_lines": [
+      "Heavy regalia that commands armies",
+      "and breaks siege lines."
+    ]
+  },
+  "conqueror": {
+    "class": "warrior",
+    "rarity": "mythic",
+    "display_name": "Conqueror Set",
+    "armor_type": "medium",
+    "set_bonus": "+10% Melee Damage and +5% Attack Speed",
+    "pieces": [
+      "conqueror_helmet",
+      "conqueror_chestplate",
+      "conqueror_leggings",
+      "conqueror_boots"
+    ],
+    "lore": "Indomitable royal plating that has crushed empires underfoot.",
+    "stats": {
+      "helmet": {
+        "health": 3,
+        "defence": 2,
+        "strength": 11,
+        "crit_damage": 6,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 4,
+        "defence": 3,
+        "strength": 16,
+        "crit_damage": 9,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 4,
+        "defence": 2,
+        "strength": 13,
+        "crit_damage": 7,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 2,
+        "defence": 2,
+        "strength": 8,
+        "crit_damage": 5,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      }
+    },
+    "lore_lines": [
+      "Indomitable royal plating that has",
+      "crushed empires underfoot."
+    ]
+  },
+  "guard": {
+    "class": "tank",
+    "rarity": "common",
+    "display_name": "Guard Set",
+    "armor_type": "heavy",
+    "set_bonus": "+3% Defense",
+    "pieces": [
+      "guard_helmet",
+      "guard_chestplate",
+      "guard_leggings",
+      "guard_boots"
+    ],
+    "lore": "Solid garrison armor built to hold ramparts against the tide.",
+    "stats": {
+      "helmet": {
+        "health": 2,
+        "defence": 3,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 2,
+        "defence": 3,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 2,
+        "defence": 3,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 2,
+        "defence": 3,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      }
+    },
+    "lore_lines": [
+      "Solid garrison armor built to hold",
+      "ramparts against the tide."
+    ]
+  },
+  "sentinel": {
+    "class": "tank",
+    "rarity": "uncommon",
+    "display_name": "Sentinel Set",
+    "armor_type": "heavy",
+    "set_bonus": "+4% Max Health",
+    "pieces": [
+      "sentinel_helmet",
+      "sentinel_chestplate",
+      "sentinel_leggings",
+      "sentinel_boots"
+    ],
+    "lore": "Towering bulwark plate standing vigilant against impending doom.",
+    "stats": {
+      "helmet": {
+        "health": 2,
+        "defence": 3,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 3,
+        "defence": 4,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 2,
+        "defence": 4,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 2,
+        "defence": 3,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      }
+    },
+    "lore_lines": [
+      "Towering bulwark plate standing",
+      "vigilant against impending doom."
+    ]
+  },
+  "guardian": {
+    "class": "tank",
+    "rarity": "rare",
+    "display_name": "Guardian Set",
+    "armor_type": "heavy",
+    "set_bonus": "+5% Defense",
+    "pieces": [
+      "guardian_helmet",
+      "guardian_chestplate",
+      "guardian_leggings",
+      "guardian_boots"
+    ],
+    "lore": "Blessed bastion armor protecting allies with an unwavering resolve.",
+    "stats": {
+      "helmet": {
+        "health": 3,
+        "defence": 5,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 5,
+        "defence": 7,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 4,
+        "defence": 6,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 3,
+        "defence": 4,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      }
+    },
+    "lore_lines": [
+      "Blessed bastion armor protecting",
+      "allies with an unwavering resolve."
+    ]
+  },
+  "juggernaut": {
+    "class": "tank",
+    "rarity": "epic",
+    "display_name": "Juggernaut Set",
+    "armor_type": "heavy",
+    "set_bonus": "+6% Max Health",
+    "pieces": [
+      "juggernaut_helmet",
+      "juggernaut_chestplate",
+      "juggernaut_leggings",
+      "juggernaut_boots"
+    ],
+    "lore": "Unstoppable reinforced ironclad defense that shrugs off siege engines.",
+    "stats": {
+      "helmet": {
+        "health": 5,
+        "defence": 7,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 7,
+        "defence": 10,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 6,
+        "defence": 9,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 4,
+        "defence": 5,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      }
+    },
+    "lore_lines": [
+      "Unstoppable reinforced ironclad",
+      "defense that shrugs off siege engines."
+    ]
+  },
+  "fortress": {
+    "class": "tank",
+    "rarity": "legendary",
+    "display_name": "Fortress Set",
+    "armor_type": "heavy",
+    "set_bonus": "+8% Defense",
+    "pieces": [
+      "fortress_helmet",
+      "fortress_chestplate",
+      "fortress_leggings",
+      "fortress_boots"
+    ],
+    "lore": "Immovable stone-hard alloy transforming the wearer into a redoubt.",
+    "stats": {
+      "helmet": {
+        "health": 6,
+        "defence": 9,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 9,
+        "defence": 14,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 8,
+        "defence": 11,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 5,
+        "defence": 7,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      }
+    },
+    "lore_lines": [
+      "Immovable stone-hard alloy",
+      "transforming the wearer into a redoubt."
+    ]
+  },
+  "colossus": {
+    "class": "tank",
+    "rarity": "mythic",
+    "display_name": "Colossus Set",
+    "armor_type": "heavy",
+    "set_bonus": "+10% Max Health and +5% Defense",
+    "pieces": [
+      "colossus_helmet",
+      "colossus_chestplate",
+      "colossus_leggings",
+      "colossus_boots"
+    ],
+    "lore": "Ancient monolith plate said to withstand the collapse of mountains.",
+    "stats": {
+      "helmet": {
+        "health": 9,
+        "defence": 13,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 13,
+        "defence": 19,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 11,
+        "defence": 16,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 7,
+        "defence": 10,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      }
+    },
+    "lore_lines": [
+      "Ancient monolith plate said to",
+      "withstand the collapse of mountains."
+    ]
+  },
+  "hunter": {
+    "class": "archer",
+    "rarity": "common",
+    "display_name": "Hunter Set",
+    "armor_type": "ranged",
+    "set_bonus": "+3% Projectile Damage",
+    "pieces": [
+      "hunter_helmet",
+      "hunter_chestplate",
+      "hunter_leggings",
+      "hunter_boots"
+    ],
+    "lore": "Light woodland garb tailored for tracking prey through thick canopies.",
+    "stats": {
+      "helmet": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 2,
+        "crit_chance": 1,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 2,
+        "crit_chance": 1,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 2,
+        "crit_chance": 1,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 2,
+        "crit_chance": 1,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 1
+      }
+    },
+    "lore_lines": [
+      "Light woodland garb tailored for",
+      "tracking prey through thick canopies."
+    ]
+  },
+  "ranger": {
+    "class": "archer",
+    "rarity": "uncommon",
+    "display_name": "Ranger Set",
+    "armor_type": "ranged",
+    "set_bonus": "+4% Movement Speed",
+    "pieces": [
+      "ranger_helmet",
+      "ranger_chestplate",
+      "ranger_leggings",
+      "ranger_boots"
+    ],
+    "lore": "Supple leather treated to endure harsh wilderness and sudden ambushes.",
+    "stats": {
+      "helmet": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 2,
+        "crit_chance": 2,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 3,
+        "crit_chance": 2,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 3,
+        "crit_chance": 2,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 2,
+        "crit_chance": 1,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 1
+      }
+    },
+    "lore_lines": [
+      "Supple leather treated to endure",
+      "harsh wilderness and sudden ambushes."
+    ]
+  },
+  "marksman": {
+    "class": "archer",
+    "rarity": "rare",
+    "display_name": "Marksman Set",
+    "armor_type": "ranged",
+    "set_bonus": "+5% Projectile Damage",
+    "pieces": [
+      "marksman_helmet",
+      "marksman_chestplate",
+      "marksman_leggings",
+      "marksman_boots"
+    ],
+    "lore": "Tailored composite gear granting pinpoint precision under pressure.",
+    "stats": {
+      "helmet": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 4,
+        "crit_chance": 3,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 0,
+        "defence": 1,
+        "strength": 2,
+        "crit_damage": 5,
+        "crit_chance": 4,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 4,
+        "crit_chance": 3,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 3,
+        "crit_chance": 2,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 1
+      }
+    },
+    "lore_lines": [
+      "Tailored composite gear granting",
+      "pinpoint precision under pressure."
+    ]
+  },
+  "sharpshooter": {
+    "class": "archer",
+    "rarity": "epic",
+    "display_name": "Sharpshooter Set",
+    "armor_type": "ranged",
+    "set_bonus": "+6% Critical Chance",
+    "pieces": [
+      "sharpshooter_helmet",
+      "sharpshooter_chestplate",
+      "sharpshooter_leggings",
+      "sharpshooter_boots"
+    ],
+    "lore": "Fine-woven sniper mail designed for lethal strikes across vast horizons.",
+    "stats": {
+      "helmet": {
+        "health": 0,
+        "defence": 1,
+        "strength": 2,
+        "crit_damage": 5,
+        "crit_chance": 4,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 0,
+        "defence": 2,
+        "strength": 2,
+        "crit_damage": 8,
+        "crit_chance": 5,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 0,
+        "defence": 1,
+        "strength": 2,
+        "crit_damage": 7,
+        "crit_chance": 5,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 0,
+        "defence": 1,
+        "strength": 1,
+        "crit_damage": 4,
+        "crit_chance": 3,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 1
+      }
+    },
+    "lore_lines": [
+      "Fine-woven sniper mail designed for",
+      "lethal strikes across vast horizons."
+    ]
+  },
+  "deadeye": {
+    "class": "archer",
+    "rarity": "legendary",
+    "display_name": "Deadeye Set",
+    "armor_type": "ranged",
+    "set_bonus": "+8% Critical Damage",
+    "pieces": [
+      "deadeye_helmet",
+      "deadeye_chestplate",
+      "deadeye_leggings",
+      "deadeye_boots"
+    ],
+    "lore": "Whispering silken armor that never misses its fated target.",
+    "stats": {
+      "helmet": {
+        "health": 0,
+        "defence": 1,
+        "strength": 2,
+        "crit_damage": 7,
+        "crit_chance": 5,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 0,
+        "defence": 2,
+        "strength": 3,
+        "crit_damage": 10,
+        "crit_chance": 7,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 0,
+        "defence": 2,
+        "strength": 3,
+        "crit_damage": 9,
+        "crit_chance": 6,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 0,
+        "defence": 1,
+        "strength": 2,
+        "crit_damage": 6,
+        "crit_chance": 4,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 2
+      }
+    },
+    "lore_lines": [
+      "Whispering silken armor that never",
+      "misses its fated target."
+    ]
+  },
+  "predator": {
+    "class": "archer",
+    "rarity": "mythic",
+    "display_name": "Predator Set",
+    "armor_type": "ranged",
+    "set_bonus": "+10% Projectile Damage and +5% Critical Chance",
+    "pieces": [
+      "predator_helmet",
+      "predator_chestplate",
+      "predator_leggings",
+      "predator_boots"
+    ],
+    "lore": "Apex beast scales attuned to the heartbeat of every living creature.",
+    "stats": {
+      "helmet": {
+        "health": 0,
+        "defence": 2,
+        "strength": 3,
+        "crit_damage": 10,
+        "crit_chance": 7,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 0,
+        "defence": 3,
+        "strength": 4,
+        "crit_damage": 14,
+        "crit_chance": 10,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 0,
+        "defence": 2,
+        "strength": 4,
+        "crit_damage": 12,
+        "crit_chance": 8,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 0,
+        "defence": 2,
+        "strength": 2,
+        "crit_damage": 8,
+        "crit_chance": 5,
+        "evasion": 0,
+        "intelligence": 0,
+        "movement_speed": 2
+      }
+    },
+    "lore_lines": [
+      "Apex beast scales attuned to the",
+      "heartbeat of every living creature."
+    ]
+  },
+  "apprentice": {
+    "class": "mage",
+    "rarity": "common",
+    "display_name": "Apprentice Set",
+    "armor_type": "magic",
+    "set_bonus": "+3% Magic Damage",
+    "pieces": [
+      "apprentice_helmet",
+      "apprentice_chestplate",
+      "apprentice_leggings",
+      "apprentice_boots"
+    ],
+    "lore": "Simple linen robes imbued with faint traces of initial incantations.",
+    "stats": {
+      "helmet": {
+        "health": 1,
+        "defence": 1,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 2,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 1,
+        "defence": 1,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 2,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 1,
+        "defence": 1,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 2,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 1,
+        "defence": 1,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 2,
+        "movement_speed": 0
+      }
+    },
+    "lore_lines": [
+      "Simple linen robes imbued with faint",
+      "traces of initial incantations."
+    ]
+  },
+  "sorcerer": {
+    "class": "mage",
+    "rarity": "uncommon",
+    "display_name": "Sorcerer Set",
+    "armor_type": "magic",
+    "set_bonus": "+4% Mana",
+    "pieces": [
+      "sorcerer_helmet",
+      "sorcerer_chestplate",
+      "sorcerer_leggings",
+      "sorcerer_boots"
+    ],
+    "lore": "Inscribed with arcane sigils channeling raw elemental forces.",
+    "stats": {
+      "helmet": {
+        "health": 1,
+        "defence": 1,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 3,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 2,
+        "defence": 1,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 4,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 1,
+        "defence": 1,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 3,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 1,
+        "defence": 1,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 2,
+        "movement_speed": 0
+      }
+    },
+    "lore_lines": [
+      "Inscribed with arcane sigils channeling",
+      "raw elemental forces."
+    ]
+  },
+  "mystic": {
+    "class": "mage",
+    "rarity": "rare",
+    "display_name": "Mystic Set",
+    "armor_type": "magic",
+    "set_bonus": "+5% Magic Damage",
+    "pieces": [
+      "mystic_helmet",
+      "mystic_chestplate",
+      "mystic_leggings",
+      "mystic_boots"
+    ],
+    "lore": "Deep azure fabrics resonating with the cosmic hum of ley lines.",
+    "stats": {
+      "helmet": {
+        "health": 2,
+        "defence": 1,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 4,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 3,
+        "defence": 2,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 6,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 2,
+        "defence": 1,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 5,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 1,
+        "defence": 1,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 3,
+        "movement_speed": 0
+      }
+    },
+    "lore_lines": [
+      "Deep azure fabrics resonating with",
+      "the cosmic hum of ley lines."
+    ]
+  },
+  "enchanter": {
+    "class": "mage",
+    "rarity": "epic",
+    "display_name": "Enchanter Set",
+    "armor_type": "magic",
+    "set_bonus": "+6% Mana Regeneration",
+    "pieces": [
+      "enchanter_helmet",
+      "enchanter_chestplate",
+      "enchanter_leggings",
+      "enchanter_boots"
+    ],
+    "lore": "Flowing mantle woven with celestial runes that accelerate spellcraft.",
+    "stats": {
+      "helmet": {
+        "health": 3,
+        "defence": 2,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 6,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 4,
+        "defence": 2,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 9,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 3,
+        "defence": 2,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 8,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 2,
+        "defence": 1,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 5,
+        "movement_speed": 0
+      }
+    },
+    "lore_lines": [
+      "Flowing mantle woven with celestial",
+      "runes that accelerate spellcraft."
+    ]
+  },
+  "archmage": {
+    "class": "mage",
+    "rarity": "legendary",
+    "display_name": "Archmage Set",
+    "armor_type": "magic",
+    "set_bonus": "+8% Magic Damage",
+    "pieces": [
+      "archmage_helmet",
+      "archmage_chestplate",
+      "archmage_leggings",
+      "archmage_boots"
+    ],
+    "lore": "Grand spellbound vestments wielding command over high sorcery.",
+    "stats": {
+      "helmet": {
+        "health": 4,
+        "defence": 2,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 9,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 5,
+        "defence": 3,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 12,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 4,
+        "defence": 3,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 11,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 3,
+        "defence": 2,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 7,
+        "movement_speed": 0
+      }
+    },
+    "lore_lines": [
+      "Grand spellbound vestments wielding",
+      "command over high sorcery."
+    ]
+  },
+  "spellweaver": {
+    "class": "mage",
+    "rarity": "mythic",
+    "display_name": "Spellweaver Set",
+    "armor_type": "magic",
+    "set_bonus": "+10% Magic Damage and +5% Mana Regeneration",
+    "pieces": [
+      "spellweaver_helmet",
+      "spellweaver_chestplate",
+      "spellweaver_leggings",
+      "spellweaver_boots"
+    ],
+    "lore": "Tapestry of pure astral ether spinning reality to the caster's will.",
+    "stats": {
+      "helmet": {
+        "health": 5,
+        "defence": 3,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 12,
+        "movement_speed": 0
+      },
+      "chestplate": {
+        "health": 7,
+        "defence": 4,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 17,
+        "movement_speed": 0
+      },
+      "leggings": {
+        "health": 6,
+        "defence": 4,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 15,
+        "movement_speed": 0
+      },
+      "boots": {
+        "health": 4,
+        "defence": 2,
+        "strength": 0,
+        "crit_damage": 0,
+        "crit_chance": 0,
+        "evasion": 0,
+        "intelligence": 9,
+        "movement_speed": 0
+      }
+    },
+    "lore_lines": [
+      "Tapestry of pure astral ether spinning",
+      "reality to the caster's will."
+    ]
+  }
+}

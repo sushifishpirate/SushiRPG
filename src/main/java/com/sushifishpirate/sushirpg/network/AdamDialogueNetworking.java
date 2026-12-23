@@ -1,0 +1,59 @@
+package com.sushifishpirate.sushirpg.network;
+
+import com.sushifishpirate.sushirpg.quest.QuestManager;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+
+public final class AdamDialogueNetworking {
+
+    private AdamDialogueNetworking() {}
+
+    public static void register() {
+        PayloadTypeRegistry.clientboundPlay().register(OpenAdamDialoguePayload.TYPE, OpenAdamDialoguePayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(FinishAdamDialoguePayload.TYPE, FinishAdamDialoguePayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(OpenAdamQuest2Stage1Payload.TYPE, OpenAdamQuest2Stage1Payload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(FinishAdamQuest2Stage1Payload.TYPE, FinishAdamQuest2Stage1Payload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(OpenSebastianDialoguePayload.TYPE, OpenSebastianDialoguePayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(FinishSebastianDialoguePayload.TYPE, FinishSebastianDialoguePayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(OpenQuestLogPayload.TYPE, OpenQuestLogPayload.CODEC);
+
+        ServerPlayNetworking.registerGlobalReceiver(OpenQuestLogPayload.TYPE, (payload, context) -> {
+            context.server().execute(() -> com.sushifishpirate.sushirpg.quest.QuestLogMenu.openMain(context.player()));
+        });
+
+        ServerPlayNetworking.registerGlobalReceiver(FinishSebastianDialoguePayload.TYPE, (payload, context) -> {
+            context.server().execute(() -> {
+                var player = context.player();
+                player.addTag("SEBASTIAN_QUEST_1_COMPLETED");
+                QuestManager.assignQuest(player, "a_new_beginning");
+                com.sushifishpirate.sushirpg.npc.SebForgeShopMenu.open(player);
+            });
+        });
+
+        ServerPlayNetworking.registerGlobalReceiver(FinishAdamDialoguePayload.TYPE, (payload, context) -> {
+            context.server().execute(() -> {
+                var player = context.player();
+                player.addTag("ADAM_QUEST_1_COMPLETED");
+                QuestManager.assignQuest(player, "a_new_beginning");
+                var npcs = player.level().getEntitiesOfClass(
+                        com.sushifishpirate.sushirpg.entity.AdamNpcEntity.class,
+                        player.getBoundingBox().inflate(32.0));
+                var walkPath = com.sushifishpirate.sushirpg.npc.NpcPathManager.getSavedPath("adam_quest1_walk_to_seb_first_time");
+                for (var npc : npcs) {
+                    npc.setQuestStarted(true);
+                    if (!walkPath.isEmpty()) {
+                        npc.startTestWalk(walkPath);
+                    }
+                }
+            });
+        });
+
+        ServerPlayNetworking.registerGlobalReceiver(FinishAdamQuest2Stage1Payload.TYPE, (payload, context) -> {
+            context.server().execute(() -> {
+                var player = context.player();
+                player.addTag("ADAM_QUEST_2_STAGE1_COMPLETED");
+                QuestManager.assignQuest(player, "clearing_the_threat");
+            });
+        });
+    }
+}

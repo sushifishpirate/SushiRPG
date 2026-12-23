@@ -1,0 +1,77 @@
+{
+  "credit": "Made with Blockbench",
+  "textures": {
+    "0": "sushirpg:item/epic_crate",
+    "particle": "sushirpg:item/epic_crate"
+  },
+  "elements": [
+    {
+      "from": [
+        5.83,
+        6.4831,
+        -1.61
+      ],
+      "to": [
+        10.17,
+        12.6831,
+        2.11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            10.0,
+            6.5,
+            11.25
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            11.5,
+            11.0,
+            12.25,
+            12.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10.0,
+            6.75,
+            11.0,
+            8.0
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            11.75,
+            3.0,
+            12.5,
+            4.25
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.75,
+            13.0,
+            4.75,
+            12.25
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            13.25,
+            6.0,
+            12.25,
+            6.75
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.sushifishpirate.sushirpg.mixin.client",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "BossHealthOverlayMixin",
+    "CameraMixin",
+    "GuiScreenMixin",
+    "ItemEntityRenderStateMixin",
+    "ItemEntityRendererMixin",
+    "LevelLoadingScreenMixin",
+    "MinecraftMixin",
+    "MouseHandlerMixin",
+    "MusicManagerMixin",
+    "ScreenBackgroundMixin",
+    "TitleMusicScreenMixin",
+    "TooltipRarityMixin",
+    "TooltipRenderUtilMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "sushirpg",
+  "version": "${version}",
+  "name": "Sushi RPG",
+  "description": "An RPG adventure set on Legends Isle. Stage 1: reincarnation introduction.",
+  "authors": [
+    "sushifishpirate"
+  ],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "com.sushifishpirate.sushirpg.client.SushirpgDataGenerator"
+    ],
+    "client": [
+      "com.sushifishpirate.sushirpg.client.SushirpgClient"
+    ],
+    "main": [
+      "com.sushifishpirate.sushirpg.Sushirpg"
+    ]
+  },
+  "mixins": [
+    "sushirpg.mixins.json",
+    {
+      "config": "sushirpg.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "iris": ">=1.12.3"
+  }
+}

@@ -1,0 +1,870 @@
+{
+  "rusted_knife": {
+    "display_name": "Rusted Knife",
+    "class": "assassin",
+    "category": "DAGGER",
+    "rarity": "common",
+    "damage": 3.0,
+    "speed": -1.0,
+    "durability": 120,
+    "stats": {
+      "evasion": 2,
+      "movement_speed": 1,
+      "crit_damage": 1
+    },
+    "lore_lines": [
+      "A jagged, pitted blade that still bites deep",
+      "in the shadows of backstreets."
+    ]
+  },
+  "iron_dagger": {
+    "display_name": "Iron Dagger",
+    "class": "assassin",
+    "category": "DAGGER",
+    "rarity": "common",
+    "damage": 3.5,
+    "speed": -1.0,
+    "durability": 180,
+    "stats": {
+      "evasion": 3,
+      "movement_speed": 1,
+      "crit_damage": 2
+    },
+    "lore_lines": [
+      "Reliable cold iron shaped for swift thrusts",
+      "and silent takedowns."
+    ]
+  },
+  "steel_shiv": {
+    "display_name": "Steel Shiv",
+    "class": "assassin",
+    "category": "DAGGER",
+    "rarity": "uncommon",
+    "damage": 4.0,
+    "speed": -0.9,
+    "durability": 260,
+    "stats": {
+      "evasion": 4,
+      "movement_speed": 2,
+      "crit_chance": 2,
+      "crit_damage": 2
+    },
+    "lore_lines": [
+      "Lightweight carbon steel honed to slip past",
+      "enemy armor seams effortlessly."
+    ]
+  },
+  "bone_knife": {
+    "display_name": "Bone Knife",
+    "class": "assassin",
+    "category": "DAGGER",
+    "rarity": "uncommon",
+    "damage": 4.5,
+    "speed": -0.8,
+    "durability": 320,
+    "stats": {
+      "evasion": 5,
+      "movement_speed": 2,
+      "crit_chance": 3,
+      "crit_damage": 3
+    },
+    "lore_lines": [
+      "Carved from predatory beast bone, light as a feather",
+      "and thirsty for crimson."
+    ]
+  },
+  "twin_daggers": {
+    "display_name": "Twin Daggers",
+    "class": "assassin",
+    "category": "DAGGER",
+    "rarity": "rare",
+    "damage": 5.0,
+    "speed": -0.7,
+    "durability": 450,
+    "stats": {
+      "evasion": 7,
+      "movement_speed": 3,
+      "crit_chance": 4,
+      "crit_damage": 5
+    },
+    "lore_lines": [
+      "A matched pair of balanced blades allowing a flurry",
+      "of lightning-fast strikes."
+    ]
+  },
+  "serrated_blade": {
+    "display_name": "Serrated Blade",
+    "class": "assassin",
+    "category": "DAGGER",
+    "rarity": "rare",
+    "damage": 5.5,
+    "speed": -0.7,
+    "durability": 550,
+    "stats": {
+      "evasion": 8,
+      "movement_speed": 3,
+      "crit_chance": 5,
+      "crit_damage": 6
+    },
+    "lore_lines": [
+      "Barbed cruel teeth tear flesh upon withdrawal,",
+      "leaving agonizing wounds."
+    ]
+  },
+  "silver_stiletto": {
+    "display_name": "Silver Stiletto",
+    "class": "assassin",
+    "category": "DAGGER",
+    "rarity": "epic",
+    "damage": 6.5,
+    "speed": -0.6,
+    "durability": 750,
+    "stats": {
+      "evasion": 10,
+      "movement_speed": 4,
+      "crit_chance": 7,
+      "crit_damage": 8
+    },
+    "lore_lines": [
+      "Quicksilver needle-point steel designed for precision",
+      "strikes between ribs."
+    ]
+  },
+  "hunters_dagger": {
+    "display_name": "Hunter's Dagger",
+    "class": "assassin",
+    "category": "DAGGER",
+    "rarity": "epic",
+    "damage": 7.0,
+    "speed": -0.6,
+    "durability": 900,
+    "stats": {
+      "evasion": 12,
+      "movement_speed": 5,
+      "crit_chance": 8,
+      "crit_damage": 10
+    },
+    "lore_lines": [
+      "Seasoned stalker armament that turns agile evasion",
+      "into lethal momentum."
+    ]
+  },
+  "blacksteel_dagger": {
+    "display_name": "Blacksteel Dagger",
+    "class": "assassin",
+    "category": "DAGGER",
+    "rarity": "legendary",
+    "damage": 8.5,
+    "speed": -0.5,
+    "durability": 1300,
+    "stats": {
+      "evasion": 15,
+      "movement_speed": 6,
+      "crit_chance": 10,
+      "crit_damage": 14
+    },
+    "lore_lines": [
+      "Forged from void-tempered ore, it swallows sound",
+      "and strikes with ghostlike fury."
+    ]
+  },
+  "assassins_blade": {
+    "display_name": "Assassin's Blade",
+    "class": "assassin",
+    "category": "DAGGER",
+    "rarity": "mythic",
+    "damage": 10.0,
+    "speed": -0.4,
+    "durability": 1800,
+    "stats": {
+      "evasion": 20,
+      "movement_speed": 8,
+      "crit_chance": 15,
+      "crit_damage": 20
+    },
+    "lore_lines": [
+      "The legendary pinnacle of assassin craftsmanship,",
+      "dancing through foes unseen."
+    ]
+  },
+  "rusted_sword": {
+    "display_name": "Rusted Sword",
+    "class": "warrior",
+    "category": "BROADSWORD",
+    "rarity": "common",
+    "damage": 4.5,
+    "speed": -2.4,
+    "durability": 130,
+    "stats": {
+      "strength": 1,
+      "crit_damage": 2
+    },
+    "lore_lines": [
+      "A battered militia blade, notched from countless clashes",
+      "on the front lines."
+    ]
+  },
+  "iron_broadsword": {
+    "display_name": "Iron Broadsword",
+    "class": "warrior",
+    "category": "BROADSWORD",
+    "rarity": "common",
+    "damage": 5.5,
+    "speed": -2.4,
+    "durability": 220,
+    "stats": {
+      "strength": 2,
+      "crit_damage": 3
+    },
+    "lore_lines": [
+      "A sturdy double-edged sword packing dependable heft",
+      "behind every sweeping slash."
+    ]
+  },
+  "steel_longsword": {
+    "display_name": "Steel Longsword",
+    "class": "warrior",
+    "category": "BROADSWORD",
+    "rarity": "uncommon",
+    "damage": 6.5,
+    "speed": -2.3,
+    "durability": 320,
+    "stats": {
+      "strength": 3,
+      "crit_damage": 4
+    },
+    "lore_lines": [
+      "Tempered longsword offering superior reach and cleaving",
+      "force in skirmishes."
+    ]
+  },
+  "heavy_cleaver": {
+    "display_name": "Heavy Cleaver",
+    "class": "warrior",
+    "category": "BATTLEAXE",
+    "rarity": "uncommon",
+    "damage": 7.5,
+    "speed": -2.6,
+    "durability": 380,
+    "stats": {
+      "strength": 4,
+      "crit_damage": 6
+    },
+    "lore_lines": [
+      "Massive brutal blade built to chop through wood,",
+      "shield, and bone alike."
+    ]
+  },
+  "battleaxe": {
+    "display_name": "Battleaxe",
+    "class": "warrior",
+    "category": "BATTLEAXE",
+    "rarity": "rare",
+    "damage": 8.5,
+    "speed": -2.7,
+    "durability": 500,
+    "stats": {
+      "strength": 6,
+      "crit_damage": 8
+    },
+    "lore_lines": [
+      "Two-handed war axe delivering earth-shattering strikes",
+      "that shatter guard stances."
+    ]
+  },
+  "greatsword": {
+    "display_name": "Greatsword",
+    "class": "warrior",
+    "category": "BROADSWORD",
+    "rarity": "rare",
+    "damage": 9.5,
+    "speed": -2.5,
+    "durability": 620,
+    "stats": {
+      "strength": 7,
+      "crit_damage": 9
+    },
+    "lore_lines": [
+      "Colossal war sword that demands all your might,",
+      "mowing down enemy ranks."
+    ]
+  },
+  "steel_greatsword": {
+    "display_name": "Steel Greatsword",
+    "class": "warrior",
+    "category": "BROADSWORD",
+    "rarity": "epic",
+    "damage": 11.0,
+    "speed": -2.4,
+    "durability": 850,
+    "stats": {
+      "strength": 10,
+      "crit_damage": 12
+    },
+    "lore_lines": [
+      "Expertly counterbalanced titan steel, carving",
+      "wide arcs of devastation."
+    ]
+  },
+  "warblade": {
+    "display_name": "Warblade",
+    "class": "warrior",
+    "category": "BROADSWORD",
+    "rarity": "epic",
+    "damage": 12.0,
+    "speed": -2.3,
+    "durability": 1050,
+    "stats": {
+      "strength": 12,
+      "crit_damage": 14
+    },
+    "lore_lines": [
+      "A veteran champion's sword drenched in battle fury,",
+      "growing deadlier each swing."
+    ]
+  },
+  "heavy_executioner": {
+    "display_name": "Heavy Executioner",
+    "class": "warrior",
+    "category": "BATTLEAXE",
+    "rarity": "legendary",
+    "damage": 14.5,
+    "speed": -2.6,
+    "durability": 1400,
+    "stats": {
+      "strength": 16,
+      "crit_damage": 18
+    },
+    "lore_lines": [
+      "Grim wide-headed executioner plate that splits",
+      "fortified monstrosities in two."
+    ]
+  },
+  "royal_greatsword": {
+    "display_name": "Royal Greatsword",
+    "class": "warrior",
+    "category": "BROADSWORD",
+    "rarity": "mythic",
+    "damage": 17.0,
+    "speed": -2.2,
+    "durability": 2000,
+    "stats": {
+      "strength": 22,
+      "crit_damage": 25
+    },
+    "lore_lines": [
+      "Sovereign war relic that pulverizes battlefields,",
+      "the ultimate instrument of carnage."
+    ]
+  },
+  "wooden_club": {
+    "display_name": "Wooden Club",
+    "class": "tank",
+    "category": "MACE",
+    "rarity": "common",
+    "damage": 3.5,
+    "speed": -2.8,
+    "durability": 150,
+    "stats": {
+      "defence": 2,
+      "health": 2
+    },
+    "lore_lines": [
+      "A dense knotty club meant for breaking charges",
+      "and holding the perimeter."
+    ]
+  },
+  "iron_mace": {
+    "display_name": "Iron Mace",
+    "class": "tank",
+    "category": "MACE",
+    "rarity": "common",
+    "damage": 4.5,
+    "speed": -2.8,
+    "durability": 250,
+    "stats": {
+      "defence": 3,
+      "health": 3
+    },
+    "lore_lines": [
+      "Flanged iron head delivering blunt concussive blows",
+      "through heavy armor."
+    ]
+  },
+  "heavy_club": {
+    "display_name": "Heavy Club",
+    "class": "tank",
+    "category": "MACE",
+    "rarity": "uncommon",
+    "damage": 5.0,
+    "speed": -2.9,
+    "durability": 350,
+    "stats": {
+      "defence": 4,
+      "health": 5
+    },
+    "lore_lines": [
+      "Weighted reinforced log banded in iron, standing",
+      "as an immovable defensive pivot."
+    ]
+  },
+  "steel_mace": {
+    "display_name": "Steel Mace",
+    "class": "tank",
+    "category": "MACE",
+    "rarity": "uncommon",
+    "damage": 6.0,
+    "speed": -2.8,
+    "durability": 420,
+    "stats": {
+      "defence": 6,
+      "health": 6
+    },
+    "lore_lines": [
+      "Hardened steel weapon built for garrison defenders",
+      "who hold the breach."
+    ]
+  },
+  "spiked_mace": {
+    "display_name": "Spiked Mace",
+    "class": "tank",
+    "category": "MACE",
+    "rarity": "rare",
+    "damage": 7.0,
+    "speed": -2.8,
+    "durability": 600,
+    "stats": {
+      "defence": 8,
+      "health": 8
+    },
+    "lore_lines": [
+      "Brutal studs punch through plate armor, rattling",
+      "attackers to their core."
+    ]
+  },
+  "iron_hammer": {
+    "display_name": "Iron Hammer",
+    "class": "tank",
+    "category": "WARHAMMER",
+    "rarity": "rare",
+    "damage": 7.5,
+    "speed": -3.0,
+    "durability": 700,
+    "stats": {
+      "defence": 10,
+      "health": 10
+    },
+    "lore_lines": [
+      "Massive forged hammer head that dents stone gates",
+      "and stops beastly charges."
+    ]
+  },
+  "heavy_warhammer": {
+    "display_name": "Heavy Warhammer",
+    "class": "tank",
+    "category": "WARHAMMER",
+    "rarity": "epic",
+    "damage": 8.5,
+    "speed": -3.0,
+    "durability": 950,
+    "stats": {
+      "defence": 13,
+      "health": 14
+    },
+    "lore_lines": [
+      "An imposing slab of fortified steel converting sheer",
+      "inertia into an impenetrable wall."
+    ]
+  },
+  "reinforced_hammer": {
+    "display_name": "Reinforced Hammer",
+    "class": "tank",
+    "category": "WARHAMMER",
+    "rarity": "epic",
+    "damage": 9.5,
+    "speed": -2.9,
+    "durability": 1150,
+    "stats": {
+      "defence": 16,
+      "health": 18
+    },
+    "lore_lines": [
+      "Double-banded masterwork warhammer capable of anchoring",
+      "an entire frontline."
+    ]
+  },
+  "steel_maul": {
+    "display_name": "Steel Maul",
+    "class": "tank",
+    "category": "WARHAMMER",
+    "rarity": "legendary",
+    "damage": 11.5,
+    "speed": -3.0,
+    "durability": 1600,
+    "stats": {
+      "defence": 22,
+      "health": 24
+    },
+    "lore_lines": [
+      "Crushing siege maul that shrugs off blows while",
+      "crumpling anything beneath it."
+    ]
+  },
+  "royal_warhammer": {
+    "display_name": "Royal Warhammer",
+    "class": "tank",
+    "category": "WARHAMMER",
+    "rarity": "mythic",
+    "damage": 13.5,
+    "speed": -2.8,
+    "durability": 2200,
+    "stats": {
+      "defence": 30,
+      "health": 32
+    },
+    "lore_lines": [
+      "Grand imperial bulwark weapon that turns the wielder",
+      "into an indestructible walking castle."
+    ]
+  },
+  "old_shortbow": {
+    "display_name": "Old Shortbow",
+    "class": "archer",
+    "category": "SHORTBOW",
+    "rarity": "common",
+    "damage": 3.0,
+    "speed": -2.0,
+    "durability": 140,
+    "stats": {
+      "crit_chance": 2,
+      "crit_damage": 4
+    },
+    "lore_lines": [
+      "Weathered string and bent yew wood that still",
+      "sends arrows true across meadows."
+    ]
+  },
+  "hunting_bow": {
+    "display_name": "Hunting Bow",
+    "class": "archer",
+    "category": "SHORTBOW",
+    "rarity": "common",
+    "damage": 3.5,
+    "speed": -2.0,
+    "durability": 220,
+    "stats": {
+      "crit_chance": 3,
+      "crit_damage": 6
+    },
+    "lore_lines": [
+      "Nimble recurve bow favored by frontier scouts",
+      "tracking dangerous game."
+    ]
+  },
+  "reinforced_bow": {
+    "display_name": "Reinforced Bow",
+    "class": "archer",
+    "category": "LONGBOW",
+    "rarity": "uncommon",
+    "damage": 4.5,
+    "speed": -2.2,
+    "durability": 320,
+    "stats": {
+      "crit_chance": 4,
+      "crit_damage": 8
+    },
+    "lore_lines": [
+      "Banded with treated sinew for heavier draw weight",
+      "and deeper arrow penetration."
+    ]
+  },
+  "oak_longbow": {
+    "display_name": "Oak Longbow",
+    "class": "archer",
+    "category": "LONGBOW",
+    "rarity": "uncommon",
+    "damage": 5.0,
+    "speed": -2.3,
+    "durability": 400,
+    "stats": {
+      "crit_chance": 5,
+      "crit_damage": 10
+    },
+    "lore_lines": [
+      "Traditional archer's tall stave delivering lethal",
+      "punishment over extreme distances."
+    ]
+  },
+  "composite_bow": {
+    "display_name": "Composite Bow",
+    "class": "archer",
+    "category": "SHORTBOW",
+    "rarity": "rare",
+    "damage": 6.0,
+    "speed": -2.1,
+    "durability": 550,
+    "stats": {
+      "crit_chance": 7,
+      "crit_damage": 14
+    },
+    "lore_lines": [
+      "Layered horn, wood, and sinew snapping with thunderous",
+      "velocity and devastating force."
+    ]
+  },
+  "hunters_longbow": {
+    "display_name": "Hunter's Longbow",
+    "class": "archer",
+    "category": "LONGBOW",
+    "rarity": "rare",
+    "damage": 6.5,
+    "speed": -2.3,
+    "durability": 680,
+    "stats": {
+      "crit_chance": 8,
+      "crit_damage": 16
+    },
+    "lore_lines": [
+      "Apex woodsman armament engineered to pin down",
+      "and execute behemoths at range."
+    ]
+  },
+  "recurve_bow": {
+    "display_name": "Recurve Bow",
+    "class": "archer",
+    "category": "SHORTBOW",
+    "rarity": "epic",
+    "damage": 7.5,
+    "speed": -2.0,
+    "durability": 900,
+    "stats": {
+      "crit_chance": 11,
+      "crit_damage": 20
+    },
+    "lore_lines": [
+      "Masterfully arched limbs storing immense kinetic tension",
+      "for armor-piercing volleys."
+    ]
+  },
+  "steel_crossbow": {
+    "display_name": "Steel Crossbow",
+    "class": "archer",
+    "category": "LONGBOW",
+    "rarity": "epic",
+    "damage": 9.0,
+    "speed": -2.5,
+    "durability": 1100,
+    "stats": {
+      "crit_chance": 13,
+      "crit_damage": 24
+    },
+    "lore_lines": [
+      "Mechanized steel prod releasing bolts with siege-engine",
+      "impact and bone-crushing burst."
+    ]
+  },
+  "war_longbow": {
+    "display_name": "War Longbow",
+    "class": "archer",
+    "category": "LONGBOW",
+    "rarity": "legendary",
+    "damage": 10.5,
+    "speed": -2.2,
+    "durability": 1500,
+    "stats": {
+      "crit_chance": 17,
+      "crit_damage": 30
+    },
+    "lore_lines": [
+      "Legendary military bow whose whistling arrows blot out",
+      "the sun and shatter shield walls."
+    ]
+  },
+  "royal_longbow": {
+    "display_name": "Royal Longbow",
+    "class": "archer",
+    "category": "LONGBOW",
+    "rarity": "mythic",
+    "damage": 13.0,
+    "speed": -2.0,
+    "durability": 2000,
+    "stats": {
+      "crit_chance": 22,
+      "crit_damage": 40
+    },
+    "lore_lines": [
+      "Gilded celestial bow whose pinpoint burst damage vaporizes",
+      "distant targets in an eye blink."
+    ]
+  },
+  "wooden_wand": {
+    "display_name": "Wooden Wand",
+    "class": "mage",
+    "category": "WAND",
+    "rarity": "common",
+    "damage": 3.0,
+    "speed": -2.0,
+    "durability": 140,
+    "stats": {
+      "intelligence": 3,
+      "health": 1
+    },
+    "lore_lines": [
+      "A carved willow rod that faintly hums with dormant",
+      "primordial arcana."
+    ]
+  },
+  "oak_wand": {
+    "display_name": "Oak Wand",
+    "class": "mage",
+    "category": "WAND",
+    "rarity": "common",
+    "damage": 3.5,
+    "speed": -2.0,
+    "durability": 200,
+    "stats": {
+      "intelligence": 5,
+      "health": 2
+    },
+    "lore_lines": [
+      "Sturdy core oak channeling elementary spells with",
+      "consistent, steady precision."
+    ]
+  },
+  "apprentice_staff": {
+    "display_name": "Apprentice Staff",
+    "class": "mage",
+    "category": "STAFF",
+    "rarity": "uncommon",
+    "damage": 4.0,
+    "speed": -2.2,
+    "durability": 300,
+    "stats": {
+      "intelligence": 8,
+      "health": 3
+    },
+    "lore_lines": [
+      "Standard scholarly staff gifted to initiates learning",
+      "the arts of warding and mending."
+    ]
+  },
+  "crystal_wand": {
+    "display_name": "Crystal Wand",
+    "class": "mage",
+    "category": "WAND",
+    "rarity": "uncommon",
+    "damage": 4.5,
+    "speed": -1.9,
+    "durability": 380,
+    "stats": {
+      "intelligence": 11,
+      "health": 4
+    },
+    "lore_lines": [
+      "Topped with a faceted quartz that amplifies magical",
+      "radiance and spell potency."
+    ]
+  },
+  "birch_staff": {
+    "display_name": "Birch Staff",
+    "class": "mage",
+    "category": "STAFF",
+    "rarity": "rare",
+    "damage": 5.5,
+    "speed": -2.2,
+    "durability": 520,
+    "stats": {
+      "intelligence": 15,
+      "health": 6
+    },
+    "lore_lines": [
+      "Clean enchanted pale wood that purifies arcane backlash",
+      "and nurtures restorative energy."
+    ]
+  },
+  "enchanted_staff": {
+    "display_name": "Enchanted Staff",
+    "class": "mage",
+    "category": "STAFF",
+    "rarity": "rare",
+    "damage": 6.0,
+    "speed": -2.1,
+    "durability": 650,
+    "stats": {
+      "intelligence": 19,
+      "health": 7
+    },
+    "lore_lines": [
+      "Pulsing with radiant glyphs that supercharge elemental",
+      "damage and allied warding."
+    ]
+  },
+  "runic_staff": {
+    "display_name": "Runic Staff",
+    "class": "mage",
+    "category": "STAFF",
+    "rarity": "epic",
+    "damage": 7.5,
+    "speed": -2.0,
+    "durability": 900,
+    "stats": {
+      "intelligence": 25,
+      "health": 10
+    },
+    "lore_lines": [
+      "Etched in ancient celestial runes that draw deep power",
+      "from ambient ley lines."
+    ]
+  },
+  "crystal_staff": {
+    "display_name": "Crystal Staff",
+    "class": "mage",
+    "category": "STAFF",
+    "rarity": "epic",
+    "damage": 8.5,
+    "speed": -1.9,
+    "durability": 1100,
+    "stats": {
+      "intelligence": 30,
+      "health": 12
+    },
+    "lore_lines": [
+      "A colossal resonating geode casting incandescent waves",
+      "of cataclysmic spellfire."
+    ]
+  },
+  "elder_staff": {
+    "display_name": "Elder Staff",
+    "class": "mage",
+    "category": "STAFF",
+    "rarity": "legendary",
+    "damage": 10.0,
+    "speed": -1.8,
+    "durability": 1500,
+    "stats": {
+      "intelligence": 40,
+      "health": 16
+    },
+    "lore_lines": [
+      "Grown from world tree roots, commanding absolute dominion",
+      "over life, death, and ether."
+    ]
+  },
+  "arcane_staff": {
+    "display_name": "Arcane Staff",
+    "class": "mage",
+    "category": "STAFF",
+    "rarity": "mythic",
+    "damage": 12.5,
+    "speed": -1.6,
+    "durability": 2100,
+    "stats": {
+      "intelligence": 55,
+      "health": 22
+    },
+    "lore_lines": [
+      "Pure condensed cosmic starlight, reality itself ripples",
+      "at the archmage's command."
+    ]
+  }
+}
