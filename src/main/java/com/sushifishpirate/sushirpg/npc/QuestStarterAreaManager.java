@@ -49,6 +49,14 @@ public final class QuestStarterAreaManager {
         "clearing_the_threat:stage_1", sp -> net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(
             sp, new com.sushifishpirate.sushirpg.network.OpenAdamQuest2Stage1Payload())
     );
+    private static final Map<String, java.util.function.Predicate<ServerPlayer>> STAGE_PREREQUISITES = Map.of(
+        "a_new_beginning:stage_2", sp -> sp.entityTags().contains("ADAM_QUEST_1_COMPLETED"),
+        "a_new_beginning:stage_3", sp -> sp.entityTags().contains("ADAM_QUEST_1_COMPLETED"),
+        "a_new_beginning:stage_4", sp -> sp.entityTags().contains("SEBASTIAN_QUEST_1_COMPLETED"),
+        "clearing_the_threat:stage_1", sp -> sp.entityTags().contains("QUEST_1_COMPLETED"),
+        "clearing_the_threat:stage_2", sp -> sp.entityTags().contains("ADAM_QUEST_2_STAGE1_COMPLETED"),
+        "clearing_the_threat:stage_3", sp -> sp.entityTags().contains("clearing_the_threat_stage_2")
+    );
     private static int tickCounter = 0;
 
     private QuestStarterAreaManager() {}
@@ -98,16 +106,24 @@ public final class QuestStarterAreaManager {
                     }
 
                     if (stepped) {
+                        String qLower = data.quest.toLowerCase(Locale.ROOT);
+                        String sLower = data.stage.toLowerCase(Locale.ROOT).replaceAll("^(stage)(\\d+)$", "$1_$2");
+                        String stageKey = qLower + ":" + sLower;
+
+                        // Do not activate (or consume/unglow) if prerequisite quest/stage is not met
+                        var prereq = STAGE_PREREQUISITES.get(stageKey);
+                        if (prereq != null && !prereq.test(sp)) {
+                            continue;
+                        }
+
                         sp.addTag(tag);
                         // Unglow all blocks in this area
                         for (int[] b : data.blocks) {
                             removeGlow(sl, new BlockPos(b[0], b[1], b[2]));
                         }
                         // Start or continue the quest & stage (trigger dialogues first for any quest+stage that has one)
-                        String qLower = data.quest.toLowerCase(Locale.ROOT);
-                        String sLower = data.stage.toLowerCase(Locale.ROOT).replaceAll("^(stage)(\\d+)$", "$1_$2");
                         sp.addTag(qLower + "_" + sLower);
-                        var dialogueTrigger = STAGE_DIALOGUE_TRIGGERS.get(qLower + ":" + sLower);
+                        var dialogueTrigger = STAGE_DIALOGUE_TRIGGERS.get(stageKey);
                         if (dialogueTrigger != null) {
                             dialogueTrigger.accept(sp);
                         } else {

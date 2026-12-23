@@ -12,3 +12,11 @@
 ## Quest 1 Unification & Dialogue-First Triggers
 - Removed `a_new_beginning_part2` from `QuestRegistry` and `AdamDialogueNetworking`; Quest 1 is now a single quest (`a_new_beginning`) with stages (Stage 1: Adam's dialogue, Stage 2: Walk to Sebastian, Stage 3: Sebastian's dialogue, Stage 4: Starter Gear).
 - Stepping on a Quest Starter Area block for `a_new_beginning` + `Stage_3` triggers `OpenSebastianDialoguePayload` (Sebastian's newcomer dialogue) first; `clearing_the_threat` + `Stage_1` triggers `OpenAdamQuest2Stage1Payload`.
+
+## Prerequisite Checks (2026-12-23)
+- Added `STAGE_PREREQUISITES` map in `QuestStarterAreaManager.java` so stepping on a Quest Starter Area block will **not** activate, consume (`qsa_<area>`), or unglow the area until the player has completed its prerequisite quest/stage:
+  - `a_new_beginning:stage_2` / `stage_3` → requires `ADAM_QUEST_1_COMPLETED`
+  - `a_new_beginning:stage_4` → requires `SEBASTIAN_QUEST_1_COMPLETED`
+  - `clearing_the_threat:stage_1` → requires `QUEST_1_COMPLETED`
+  - `clearing_the_threat:stage_2` → requires `ADAM_QUEST_2_STAGE1_COMPLETED`
+  - `clearing_the_threat:stage_3` → requires `clearing_the_threat_stage_2`
