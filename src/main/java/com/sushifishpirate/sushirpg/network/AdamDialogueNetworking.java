@@ -59,7 +59,7 @@ public final class AdamDialogueNetworking {
                 var lookingPath = com.sushifishpirate.sushirpg.npc.NpcPathManager.getSavedPath("adam_quest1_looking_at_monster_camp");
                 var walkCampPath = com.sushifishpirate.sushirpg.npc.NpcPathManager.getSavedPath("adam_quest1_walk_to_monster_camp");
                 for (var npc : npcs) {
-                    npc.startChainedPaths(lookingPath, 0.26 * 1.30, walkCampPath, 0.26);
+                    npc.startChainedPaths(walkCampPath, 0.26, lookingPath, 0.26 * 1.30);
                 }
             });
         });
