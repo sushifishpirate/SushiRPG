@@ -60,23 +60,23 @@ public abstract class CameraMixin {
         if (MonsterCampCutsceneClient.isActive()) {
             float p = MonsterCampCutsceneClient.getProgress();
             double camX, camY, camZ, targetX, targetY, targetZ;
-            if (p < 0.55f) {
-                float u = p / 0.55f;
-                // Pan across the 5 goblins
-                camX = 246.0 + u * 8.0;
-                camY = 104.5 - u * 0.8;
-                camZ = 82.0 - u * 18.0;
-                targetX = 257.5 + u * 3.0;
+            if (p < 0.56f) {
+                // Shot 1: Smooth pan over the 5 normal goblins
+                float u = p / 0.56f;
+                camX = 247.0 + u * 6.0;
+                camY = 104.2 - u * 0.4;
+                camZ = 82.5 - u * 21.0;
+                targetX = 258.0 + u * 2.5;
                 targetY = 101.2;
-                targetZ = 70.5;
+                targetZ = 71.0 - u * 2.5;
             } else {
-                float u = (p - 0.55f) / 0.45f;
-                // Glide in toward the waiting Goblin King at (278.5, 100, 66.5)
-                camX = 254.0 + u * 16.0;
-                camY = 103.7 - u * 1.2;
-                camZ = 64.0 + u * 3.0;
+                // Shot 2: Hard CUT to low-angle pan UP to the Goblin King at (278.5, 100, 66.5)
+                float u = (p - 0.56f) / 0.44f;
+                camX = 270.0 + u * 2.5;
+                camY = 100.6 + u * 2.8;
+                camZ = 69.5 - u * 1.5;
                 targetX = 278.5;
-                targetY = 101.8;
+                targetY = 100.8 + u * 1.6;
                 targetZ = 66.5;
             }
             this.setPosition(camX, camY, camZ);

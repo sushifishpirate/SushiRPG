@@ -23,3 +23,11 @@
 - **Cutscene Behavior:**
   - All 5 goblins are frozen during the 6-second (`120` tick) camera pan (`setCutsceneFreezeTicks(120)`) and have `FOLLOW_RANGE = 7.0` so they only aggro within 7 blocks.
   - Client camera (`CameraMixin` + `MonsterCampCutsceneClient`) pans smoothly over the 5 goblins, then glides toward the waiting Goblin King with cinematic black letterbox bars.
+
+## Cutscene & Balance Updates (2026-12-24)
+- Added `/sushirpg cutscene monstercamp` to replay the Monster Camp cutscene anytime for tweaks.
+- Removed all text from the Monster Camp cutscene (letterbox bars only).
+- Extended cutscene to **9 seconds (180 ticks)** with a hard **CUT** between shots:
+  - Shot 1 (`0–56%`): smooth pan across the 5 normal goblins.
+  - Shot 2 (`56–100%`): hard cut to a low-angle upward pan revealing the Goblin King at `(278.5, 100, 66.5)`.
+- Reduced all goblin damage by **25%** (melee stats in `SushirpgEntities.java`, plus Archer arrow, Shaman magic bolt, and King slam in `GoblinMobEntity.java`).

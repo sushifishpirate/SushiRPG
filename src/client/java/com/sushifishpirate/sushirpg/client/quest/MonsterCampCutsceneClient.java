@@ -13,7 +13,7 @@ import net.minecraft.client.Minecraft;
  */
 public final class MonsterCampCutsceneClient {
 
-    public static final int TOTAL_TICKS = 120; // 6 seconds
+    public static final int TOTAL_TICKS = 180; // 9 seconds (5s goblins pan + cut + 4s Goblin King pan up)
     private static boolean active = false;
     private static int ticksRemaining = 0;
 
@@ -42,17 +42,9 @@ public final class MonsterCampCutsceneClient {
             int w = graphics.guiWidth();
             int h = graphics.guiHeight();
             int barH = Math.max(24, h / 8);
+            // Cinematic black letterbox bars only (no text)
             graphics.fill(0, 0, w, barH, 0xFF000000);
             graphics.fill(0, h - barH, w, h, 0xFF000000);
-
-            float p = getProgress();
-            if (p < 0.55f) {
-                graphics.centeredText(mc.font, "§c§lThe Monster Camp", w / 2, h - barH + 6, 0xFFFFFFFF);
-                graphics.centeredText(mc.font, "§eEliminate all 5 goblins!", w / 2, h - barH + 18, 0xFFFFE082);
-            } else {
-                graphics.centeredText(mc.font, "§4§lGoblin King", w / 2, h - barH + 6, 0xFFFFFFFF);
-                graphics.centeredText(mc.font, "§7Watches from the shadows...", w / 2, h - barH + 18, 0xFFCCCCCC);
-            }
         });
     }
 

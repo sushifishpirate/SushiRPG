@@ -224,6 +224,20 @@ public final class SushirpgCommands {
             Commands.literal("sushirpg")
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 
+                // ── /sushirpg cutscene monstercamp ──
+                .then(Commands.literal("cutscene")
+                    .then(Commands.literal("monstercamp")
+                        .executes(ctx -> {
+                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                            net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(
+                                player, new com.sushifishpirate.sushirpg.network.StartMonsterCampCutscenePayload()
+                            );
+                            ctx.getSource().sendSuccess(() -> Component.literal("§a[SushiRPG] Playing Monster Camp cutscene."), false);
+                            return 1;
+                        })
+                    )
+                )
+
                 // ── /sushirpg region <wand|create|list|remove|message|bypass> ──
                 .then(Commands.literal("region")
                     .then(Commands.literal("wand")

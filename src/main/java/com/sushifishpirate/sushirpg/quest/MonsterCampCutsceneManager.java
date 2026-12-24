@@ -25,7 +25,7 @@ import java.util.*;
  */
 public final class MonsterCampCutsceneManager {
 
-    private static final int CUTSCENE_TICKS = 120;
+    private static final int CUTSCENE_TICKS = 180;
 
     private static final class CampInstance {
         final UUID playerId;

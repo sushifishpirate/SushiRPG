@@ -121,7 +121,7 @@ public class GoblinMobEntity extends Monster implements RangedAttackMob {
             double dy = target.getY(0.55) - arrow.getY();
             double dz = target.getZ() - this.getZ();
             double dist = Math.sqrt(dx * dx + dz * dz);
-            arrow.setBaseDamage(3.5 + velocity * 1.5);
+            arrow.setBaseDamage((3.5 + velocity * 1.5) * 0.75);
             arrow.shoot(dx, dy + dist * 0.2, dz, 1.6F, 5.0F);
             this.playSound(SoundEvents.SKELETON_SHOOT, 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
             sl.addFreshEntity(arrow);
@@ -220,7 +220,7 @@ public class GoblinMobEntity extends Monster implements RangedAttackMob {
                 );
             }
             sl.sendParticles(ParticleTypes.WITCH, to.x, to.y, to.z, 18, 0.4, 0.4, 0.4, 0.08);
-            target.hurtServer(sl, this.damageSources().magic(), 5.0F);
+            target.hurtServer(sl, this.damageSources().magic(), 3.75F);
             target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 0));
             target.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0));
             this.playSound(SoundEvents.EVOKER_CAST_SPELL, 1.0F, 1.1F);
@@ -242,7 +242,7 @@ public class GoblinMobEntity extends Monster implements RangedAttackMob {
 
         AABB slamBox = this.getBoundingBox().inflate(4.5, 2.0, 4.5);
         for (LivingEntity hit : sl.getEntitiesOfClass(LivingEntity.class, slamBox, e -> e instanceof Player && e.isAlive())) {
-            hit.hurtServer(sl, this.damageSources().mobAttack(this), 14.0F);
+            hit.hurtServer(sl, this.damageSources().mobAttack(this), 10.5F);
             double dx = hit.getX() - this.getX();
             double dz = hit.getZ() - this.getZ();
             double len = Math.max(0.01, Math.sqrt(dx * dx + dz * dz));
