@@ -70,14 +70,14 @@ public abstract class CameraMixin {
                 targetY = 101.2;
                 targetZ = 71.0 - u * 2.5;
             } else {
-                // Shot 2: Hard CUT to low-angle pan UP to the Goblin King at (278.5, 100, 66.5)
+                // Shot 2: Hard CUT to low-angle pan UP to the Goblin King at (278.5, 96, 72.5)
                 float u = (p - 0.56f) / 0.44f;
                 camX = 270.0 + u * 2.5;
-                camY = 100.6 + u * 2.8;
-                camZ = 69.5 - u * 1.5;
+                camY = 96.6 + u * 2.8;
+                camZ = 75.5 - u * 1.5;
                 targetX = 278.5;
-                targetY = 100.8 + u * 1.6;
-                targetZ = 66.5;
+                targetY = 96.8 + u * 1.6;
+                targetZ = 72.5;
             }
             this.setPosition(camX, camY, camZ);
             double dx = targetX - camX;

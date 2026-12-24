@@ -19,7 +19,7 @@
   - Goblin Archer at `(261.5, 100, 64.5)`
   - Goblin Shaman at `(253.5, 100, 67.5)`
   - Undead Goblin at `(252.5, 100, 75.5)`
-  - **Goblin King** at `(278.5, 100, 66.5)` (starts `NoAI` static until all 5 goblins die, then roars and engages).
+  - **Goblin King** at `(278.5, 96, 72.5)` (starts `NoAI` static until all 5 goblins die, then roars and engages).
 - **Cutscene Behavior:**
   - All 5 goblins are frozen during the 6-second (`120` tick) camera pan (`setCutsceneFreezeTicks(120)`) and have `FOLLOW_RANGE = 7.0` so they only aggro within 7 blocks.
   - Client camera (`CameraMixin` + `MonsterCampCutsceneClient`) pans smoothly over the 5 goblins, then glides toward the waiting Goblin King with cinematic black letterbox bars.
