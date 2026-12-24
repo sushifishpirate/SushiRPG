@@ -10,3 +10,16 @@
 - Added `startChainedPaths(first, firstSpeed, second, secondSpeed)` in `AdamNpcEntity.java` with a per-segment `currentWalkSpeed`.
 - In `AdamDialogueNetworking.java` (`FinishAdamQuest2Stage1Payload`), Adam now walks `adam_quest2_walk_to_monster_camp` at **+30% speed** (`0.26 * 1.30 = 0.338`) and then seamlessly transitions into `adam_quest2_looking_at_monster_camp` at normal speed (`0.26`).
 - Fixed mismatched `"name"` keys inside `adam_quest2_walk_to_monster_camp.json` and `adam_quest2_looking_at_monster_camp.json` so `NpcPathManager.getSavedPath(...)` resolves both paths correctly (and expanded Adam search radius to `128.0`). Removed the `Follow me!` chat message.
+
+## Monster Camp Cutscene & Encounter (2026-12-24)
+- **Trigger:** Right after Adam finishes `adam_quest2_looking_at_monster_camp` (`AdamNpcEntity.setOnPathsFinished(...)`), `MonsterCampCutsceneManager.triggerCamp(...)` runs once per player (`monster_camp_triggered` tag).
+- **Spawns:**
+  - Goblin Clubber at `(260.5, 100, 76.5)`
+  - Goblin Swordsman at `(263.5, 100, 70.5)`
+  - Goblin Archer at `(261.5, 100, 64.5)`
+  - Goblin Shaman at `(253.5, 100, 67.5)`
+  - Undead Goblin at `(252.5, 100, 75.5)`
+  - **Goblin King** at `(278.5, 100, 66.5)` (starts `NoAI` static until all 5 goblins die, then roars and engages).
+- **Cutscene Behavior:**
+  - All 5 goblins are frozen during the 6-second (`120` tick) camera pan (`setCutsceneFreezeTicks(120)`) and have `FOLLOW_RANGE = 7.0` so they only aggro within 7 blocks.
+  - Client camera (`CameraMixin` + `MonsterCampCutsceneClient`) pans smoothly over the 5 goblins, then glides toward the waiting Goblin King with cinematic black letterbox bars.

@@ -80,6 +80,7 @@ public class SushirpgClient implements ClientModInitializer {
         com.sushifishpirate.sushirpg.client.animation.ClientChestAnimationHandler.register();
         // Dungeon Boss Cutscene
         com.sushifishpirate.sushirpg.client.dungeon.DungeonCutsceneManager.register();
+        com.sushifishpirate.sushirpg.client.quest.MonsterCampCutsceneClient.register();
         // Shadowburst Ability 2 Cutscene
         com.sushifishpirate.sushirpg.client.ability.ShadowburstCutsceneManager.register();
 

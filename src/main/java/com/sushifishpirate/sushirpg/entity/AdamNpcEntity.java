@@ -32,6 +32,11 @@ public class AdamNpcEntity extends Monster {
     private double currentWalkSpeed = WALK_SPEED;
     private final Queue<BlockPos> pathQueue = new ArrayDeque<>();
     private final Queue<java.util.AbstractMap.SimpleEntry<List<BlockPos>, Double>> nextPaths = new ArrayDeque<>();
+    private Runnable onPathsFinished = null;
+
+    public void setOnPathsFinished(Runnable callback) {
+        this.onPathsFinished = callback;
+    }
 
     public AdamNpcEntity(EntityType<? extends Monster> entityType, Level level) {
         super(entityType, level);
@@ -206,6 +211,11 @@ public class AdamNpcEntity extends Monster {
                 } else {
                     this.currentWalkSpeed = WALK_SPEED;
                     this.entityData.set(DATA_WALKING_PATH, false);
+                    if (this.onPathsFinished != null) {
+                        Runnable cb = this.onPathsFinished;
+                        this.onPathsFinished = null;
+                        cb.run();
+                    }
                 }
             }
             return;

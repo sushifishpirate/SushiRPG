@@ -53,6 +53,11 @@ public class GoblinMobEntity extends Monster implements RangedAttackMob {
     private int specialCooldown = 80;
     private int pendingSpellTicks = 0;
     private int pendingSlamTicks = 0;
+    private int cutsceneFreezeTicks = 0;
+
+    public void setCutsceneFreezeTicks(int ticks) {
+        this.cutsceneFreezeTicks = ticks;
+    }
 
     public GoblinMobEntity(EntityType<? extends Monster> type, Level level, String attackAnim, boolean passiveLoot) {
         this(type, level, attackAnim, passiveLoot ? Behavior.TREASURE : Behavior.MELEE);
@@ -162,6 +167,13 @@ public class GoblinMobEntity extends Monster implements RangedAttackMob {
         if (!(this.level() instanceof ServerLevel sl)) return;
 
         if (this.specialCooldown > 0) this.specialCooldown--;
+        if (this.cutsceneFreezeTicks > 0) {
+            this.cutsceneFreezeTicks--;
+            this.getNavigation().stop();
+            this.setDeltaMovement(Vec3.ZERO);
+            this.setTarget(null);
+            return;
+        }
 
         int left = this.entityData.get(DATA_ACTION_TICKS);
         if (left > 0) {

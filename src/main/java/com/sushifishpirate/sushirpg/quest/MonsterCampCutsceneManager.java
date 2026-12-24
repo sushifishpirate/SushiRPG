@@ -1,0 +1,136 @@
+package com.sushifishpirate.sushirpg.quest;
+
+import com.sushifishpirate.sushirpg.entity.GoblinMobEntity;
+import com.sushifishpirate.sushirpg.entity.SushirpgEntities;
+import com.sushifishpirate.sushirpg.network.StartMonsterCampCutscenePayload;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+
+import java.util.*;
+
+/**
+ * Manages the Quest 2 Monster Camp encounter:
+ * - Spawns 5 goblins at exact coordinates (frozen during cutscene, 7-block aggro range)
+ * - Spawns the static Goblin King at (278.5, 100, 66.5)
+ * - Triggers the client camera pan cutscene
+ * - Unlocks the Goblin King to fight once all 5 goblins die
+ */
+public final class MonsterCampCutsceneManager {
+
+    private static final int CUTSCENE_TICKS = 120;
+
+    private static final class CampInstance {
+        final UUID playerId;
+        final Set<UUID> goblinIds = new HashSet<>();
+        UUID kingId;
+        boolean kingReleased = false;
+        int tickCheck = 0;
+
+        CampInstance(UUID playerId) {
+            this.playerId = playerId;
+        }
+    }
+
+    private static final Map<UUID, CampInstance> ACTIVE_CAMPS = new HashMap<>();
+
+    private MonsterCampCutsceneManager() {}
+
+    public static void register() {
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            if (ACTIVE_CAMPS.isEmpty()) return;
+            var it = ACTIVE_CAMPS.entrySet().iterator();
+            while (it.hasNext()) {
+                CampInstance camp = it.next().getValue();
+                camp.tickCheck++;
+                if (camp.tickCheck % 10 != 0) continue;
+
+                ServerPlayer player = server.getPlayerList().getPlayer(camp.playerId);
+                ServerLevel level = player != null ? player.level() : server.overworld();
+
+                // Remove dead/missing goblins
+                camp.goblinIds.removeIf(id -> {
+                    Entity e = level.getEntity(id);
+                    return e == null || !e.isAlive();
+                });
+
+                // When all 5 goblins are dead, release the Goblin King!
+                if (!camp.kingReleased && camp.goblinIds.isEmpty()) {
+                    camp.kingReleased = true;
+                    Entity kingEnt = camp.kingId != null ? level.getEntity(camp.kingId) : null;
+                    if (kingEnt instanceof GoblinMobEntity king && king.isAlive()) {
+                        king.setNoAi(false);
+                        king.playSound(SoundEvents.RAVAGER_ROAR, 1.2F, 0.75F);
+                        if (player != null) {
+                            king.setTarget(player);
+                            player.sendSystemMessage(Component.literal(
+                                "§4§lGoblin King §7> §cYou dare slay my warriors?! Face me!"
+                            ));
+                        }
+                    }
+                    it.remove();
+                }
+            }
+        });
+    }
+
+    public static void triggerCamp(ServerLevel level, ServerPlayer player) {
+        if (player.entityTags().contains("monster_camp_triggered")) return;
+        player.addTag("monster_camp_triggered");
+
+        CampInstance camp = new CampInstance(player.getUUID());
+
+        // 5 Goblins (exact coordinates)
+        double[][] coords = {
+            {260.5, 100.0, 76.5},
+            {263.5, 100.0, 70.5},
+            {261.5, 100.0, 64.5},
+            {253.5, 100.0, 67.5},
+            {252.5, 100.0, 75.5}
+        };
+        EntityType<GoblinMobEntity>[] types = new EntityType[]{
+            SushirpgEntities.GOBLIN_CLUB,
+            SushirpgEntities.GOBLIN_SWORD,
+            SushirpgEntities.GOBLIN_ARCHER,
+            SushirpgEntities.GOBLIN_SHAMAN,
+            SushirpgEntities.GOBLIN_UNDEAD
+        };
+
+        for (int i = 0; i < coords.length; i++) {
+            GoblinMobEntity g = types[i].create(level, EntitySpawnReason.EVENT);
+            if (g != null) {
+                g.setPos(coords[i][0], coords[i][1], coords[i][2]);
+                g.setYRot(90.0f);
+                g.setYHeadRot(90.0f);
+                g.setCutsceneFreezeTicks(CUTSCENE_TICKS);
+                var follow = g.getAttribute(Attributes.FOLLOW_RANGE);
+                if (follow != null) {
+                    follow.setBaseValue(7.0);
+                }
+                level.addFreshEntity(g);
+                camp.goblinIds.add(g.getUUID());
+            }
+        }
+
+        // Goblin King at (278.5, 100, 66.5) — static until all 5 goblins die
+        GoblinMobEntity king = SushirpgEntities.GOBLIN_KING.create(level, EntitySpawnReason.EVENT);
+        if (king != null) {
+            king.setPos(278.5, 100.0, 66.5);
+            king.setYRot(90.0f);
+            king.setYHeadRot(90.0f);
+            king.setNoAi(true);
+            level.addFreshEntity(king);
+            camp.kingId = king.getUUID();
+        }
+
+        ACTIVE_CAMPS.put(player.getUUID(), camp);
+        ServerPlayNetworking.send(player, new StartMonsterCampCutscenePayload());
+    }
+}
