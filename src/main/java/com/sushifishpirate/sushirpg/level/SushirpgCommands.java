@@ -224,6 +224,54 @@ public final class SushirpgCommands {
             Commands.literal("sushirpg")
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 
+                // ── /sushirpg biome <wand|set|list|remove> ──
+                .then(Commands.literal("biome")
+                    .then(Commands.literal("wand")
+                        .executes(ctx -> {
+                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                            com.sushifishpirate.sushirpg.world.BiomeSetterManager.giveWand(player);
+                            return 1;
+                        })
+                    )
+                    .then(Commands.literal("set")
+                        .then(Commands.argument("area_name", StringArgumentType.word())
+                            .then(Commands.argument("biome_name", StringArgumentType.word())
+                                .suggests((ctx, builder) -> {
+                                    var biomes = ctx.getSource().getServer().registryAccess()
+                                            .lookupOrThrow(net.minecraft.core.registries.Registries.BIOME)
+                                            .listElementIds()
+                                            .map(k -> k.identifier().getPath());
+                                    return SharedSuggestionProvider.suggest(biomes, builder);
+                                })
+                                .executes(ctx -> {
+                                    ServerPlayer player = ctx.getSource().getPlayerOrException();
+                                    String area = StringArgumentType.getString(ctx, "area_name");
+                                    String biome = StringArgumentType.getString(ctx, "biome_name");
+                                    return com.sushifishpirate.sushirpg.world.BiomeSetterManager.setBiome(player, area, biome);
+                                })
+                            )
+                        )
+                    )
+                    .then(Commands.literal("list")
+                        .executes(ctx -> {
+                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                            return com.sushifishpirate.sushirpg.world.BiomeSetterManager.listAreas(player);
+                        })
+                    )
+                    .then(Commands.literal("remove")
+                        .then(Commands.argument("area_name", StringArgumentType.word())
+                            .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
+                                    com.sushifishpirate.sushirpg.world.BiomeSetterManager.getAreaNames(), builder
+                            ))
+                            .executes(ctx -> {
+                                ServerPlayer player = ctx.getSource().getPlayerOrException();
+                                String area = StringArgumentType.getString(ctx, "area_name");
+                                return com.sushifishpirate.sushirpg.world.BiomeSetterManager.removeArea(player, area);
+                            })
+                        )
+                    )
+                )
+
                 // ── /sushirpg waypoint <create|remove|list> ──
                 .then(Commands.literal("waypoint")
                     .then(Commands.literal("create")
