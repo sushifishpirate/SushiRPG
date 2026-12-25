@@ -3,8 +3,10 @@ package com.sushifishpirate.sushirpg.client.entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import com.sushifishpirate.sushirpg.Sushirpg;
 import com.sushifishpirate.sushirpg.entity.WaypointBeamEntity;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
@@ -13,6 +15,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.phys.AABB;
 
 /**
  * Renders a smooth, fullbright, translucent double-layer vertical Waypoint Beam
@@ -20,11 +23,29 @@ import net.minecraft.resources.Identifier;
  */
 public class WaypointBeamRenderer extends EntityRenderer<WaypointBeamEntity, WaypointBeamRenderer.BeamState> {
 
-    private static final Identifier BEAM_TEX = Identifier.withDefaultNamespace("textures/entity/beacon_beam.png");
-    private static final RenderType INNER_TYPE = RenderTypes.beaconBeam(BEAM_TEX, false);
+    private static final Identifier BEAM_TEX = Sushirpg.id("textures/entity/waypoint_beam.png");
+    private static final RenderType INNER_TYPE = RenderTypes.beaconBeam(BEAM_TEX, true);
     private static final RenderType OUTER_TYPE = RenderTypes.beaconBeam(BEAM_TEX, true);
     private static final float BEAM_HEIGHT = 256.0F;
     private static final int FULL_BRIGHT = 0x00F000F0;
+
+    @Override
+    public boolean shouldRender(WaypointBeamEntity entity, Frustum frustum, double camX, double camY, double camZ, float partialTick) {
+        return true;
+    }
+
+    @Override
+    protected boolean affectedByCulling(WaypointBeamEntity entity) {
+        return false;
+    }
+
+    @Override
+    protected AABB getBoundingBoxForCulling(WaypointBeamEntity entity, float partialTick) {
+        double x = entity.getX();
+        double y = entity.getY();
+        double z = entity.getZ();
+        return new AABB(x - 1.0, y - 4.0, z - 1.0, x + 1.0, y + BEAM_HEIGHT, z + 1.0);
+    }
 
     public static final class BeamState extends EntityRenderState {
         public int color = 0x55FF55;
