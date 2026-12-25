@@ -24,7 +24,7 @@ import java.util.Map;
  */
 public final class AxiomBlueprintPaster {
 
-    private static final boolean PASTE_ENABLED = false; // Temp disabled while using "Temp RPG World"
+    private static final boolean PASTE_ENABLED = true;
     private static final String RESOURCE_PATH = "/data/sushirpg/structures/valehart_kingdom.schem";
     private static final BlockPos ORIGIN = new BlockPos(0, 100, 0);
     private static final java.util.Queue<BlockPos> PENDING_LIGHT_BLOCKS = new java.util.ArrayDeque<>();
