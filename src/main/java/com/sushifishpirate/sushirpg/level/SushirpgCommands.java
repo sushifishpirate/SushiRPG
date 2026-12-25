@@ -224,6 +224,44 @@ public final class SushirpgCommands {
             Commands.literal("sushirpg")
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 
+                // ── /sushirpg waypoint <create|remove|list> ──
+                .then(Commands.literal("waypoint")
+                    .then(Commands.literal("create")
+                        .then(Commands.argument("name", StringArgumentType.word())
+                            .then(Commands.argument("color", StringArgumentType.word())
+                                .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
+                                        com.sushifishpirate.sushirpg.waypoint.WaypointBeamManager.getColorNames(), builder
+                                ))
+                                .executes(ctx -> {
+                                    ServerPlayer p = ctx.getSource().getPlayerOrException();
+                                    return com.sushifishpirate.sushirpg.waypoint.WaypointBeamManager.createWaypoint(
+                                            p,
+                                            StringArgumentType.getString(ctx, "name"),
+                                            p.getX(), p.getY(), p.getZ(),
+                                            StringArgumentType.getString(ctx, "color")
+                                    );
+                                })
+                            )
+                        )
+                    )
+                    .then(Commands.literal("remove")
+                        .then(Commands.argument("name", StringArgumentType.word())
+                            .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
+                                    com.sushifishpirate.sushirpg.waypoint.WaypointBeamManager.getWaypointNames(), builder
+                            ))
+                            .executes(ctx -> com.sushifishpirate.sushirpg.waypoint.WaypointBeamManager.removeWaypoint(
+                                    ctx.getSource().getPlayerOrException(),
+                                    StringArgumentType.getString(ctx, "name")
+                            ))
+                        )
+                    )
+                    .then(Commands.literal("list")
+                        .executes(ctx -> com.sushifishpirate.sushirpg.waypoint.WaypointBeamManager.listWaypoints(
+                                ctx.getSource().getPlayerOrException()
+                        ))
+                    )
+                )
+
                 // ── /sushirpg cutscenearea create <area> <cutscene> ──
                 .then(Commands.literal("cutscenearea")
                     .then(Commands.literal("create")
