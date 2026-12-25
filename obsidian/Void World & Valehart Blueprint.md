@@ -33,3 +33,7 @@
   - Sky/block relight `spawnArea`: `Y = 65` → `Y = 101`
   - Adam NPC spawn: `(9.5, 64.0, 22.5)` → `(9.5, 100.0, 22.5)`
   - Sebastian NPC spawn: `(-12.324, 64.0, 72.501)` → `(-12.324, 100.0, 72.501)`
+
+## Map Update: Valehart_V1.schem (2026-12-25)
+- Replaced `src/main/resources/data/sushirpg/structures/valehart_kingdom.schem` with `f:\Downloads\Valehart_V1.schem` (`4,257,782` bytes).
+- Kept all coordinates unchanged (`ORIGIN = (0, 100, 0)`, NPC spawns unchanged).
