@@ -6,6 +6,7 @@
   "client": [
     "BossHealthOverlayMixin",
     "CameraMixin",
+    "FirstPersonHandsMixin",
     "GuiScreenMixin",
     "ItemEntityRenderStateMixin",
     "ItemEntityRendererMixin",

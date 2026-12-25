@@ -119,10 +119,10 @@ public final class MonsterCampCutsceneManager {
             }
         }
 
-        // Goblin King at (278.5, 96, 72.5) — static until all 5 goblins die
+        // Goblin King at (278.5, 100, 72.5) — static on the ground until all 5 goblins die
         GoblinMobEntity king = SushirpgEntities.GOBLIN_KING.create(level, EntitySpawnReason.EVENT);
         if (king != null) {
-            king.setPos(278.5, 96.0, 72.5);
+            king.setPos(278.5, 100.0, 72.5);
             king.setYRot(90.0f);
             king.setYHeadRot(90.0f);
             king.setNoAi(true);

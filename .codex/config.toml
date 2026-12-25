@@ -1,0 +1,10 @@
+[shell_environment_policy]
+inherit = "core"
+
+[shell_environment_policy.set]
+ANTHROPIC_BASE_URL = "http://localhost:20128/"
+ANTHROPIC_AUTH_TOKEN = "sk-22bb957fa1afeff5-951ff2-be2b374f"
+ANTHROPIC_MODEL = "OmniRoute"
+ANTHROPIC_DEFAULT_OPUS_MODEL = "OmniRoute"
+ANTHROPIC_DEFAULT_SONNET_MODEL = "OmniRoute"
+ANTHROPIC_DEFAULT_HAIKU_MODEL = "OmniRoute"
