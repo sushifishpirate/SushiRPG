@@ -3,6 +3,7 @@ package com.sushifishpirate.sushirpg.level;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.LongArgumentType;
+import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.sushifishpirate.sushirpg.quest.Quest;
 import com.sushifishpirate.sushirpg.quest.QuestManager;
@@ -217,6 +218,31 @@ public final class SushirpgCommands {
                             })
                         )
                     )
+                )
+        );
+
+        dispatcher.register(
+            Commands.literal("flyspeed")
+                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .then(Commands.literal("normal")
+                    .executes(ctx -> {
+                        ServerPlayer player = ctx.getSource().getPlayerOrException();
+                        player.getAbilities().setFlyingSpeed(0.05f);
+                        player.onUpdateAbilities();
+                        ctx.getSource().sendSuccess(() -> Component.literal("§a[FlySpeed] §fReset to normal (§e0.05§f)."), false);
+                        return 1;
+                    })
+                )
+                .then(Commands.argument("speed", FloatArgumentType.floatArg(0.1f, 100.0f))
+                    .executes(ctx -> {
+                        ServerPlayer player = ctx.getSource().getPlayerOrException();
+                        float speed = FloatArgumentType.getFloat(ctx, "speed");
+                        float actual = Math.max(0.005f, Math.min(1.0f, speed * 0.01f));
+                        player.getAbilities().setFlyingSpeed(actual);
+                        player.onUpdateAbilities();
+                        ctx.getSource().sendSuccess(() -> Component.literal("§a[FlySpeed] §fSet to §e" + speed + " §7(internal: " + String.format("%.3f", actual) + ")"), false);
+                        return 1;
+                    })
                 )
         );
 
