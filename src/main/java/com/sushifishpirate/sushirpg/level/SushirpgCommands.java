@@ -224,6 +224,30 @@ public final class SushirpgCommands {
             Commands.literal("sushirpg")
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 
+                // ── /sushirpg cutscenearea create <area> <cutscene> ──
+                .then(Commands.literal("cutscenearea")
+                    .then(Commands.literal("create")
+                        .then(Commands.argument("area", StringArgumentType.word())
+                            .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
+                                    com.sushifishpirate.sushirpg.quest.CutsceneStarterAreaManager.getAreaNames().isEmpty()
+                                            ? java.util.List.of("camp1")
+                                            : com.sushifishpirate.sushirpg.quest.CutsceneStarterAreaManager.getAreaNames(),
+                                    builder
+                            ))
+                            .then(Commands.argument("cutscene", StringArgumentType.word())
+                                .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
+                                        java.util.List.of("camp1", "monstercamp"), builder
+                                ))
+                                .executes(ctx -> com.sushifishpirate.sushirpg.quest.CutsceneStarterAreaManager.createArea(
+                                        ctx.getSource().getPlayerOrException(),
+                                        StringArgumentType.getString(ctx, "area"),
+                                        StringArgumentType.getString(ctx, "cutscene")
+                                ))
+                            )
+                        )
+                    )
+                )
+
                 // ── /sushirpg cutscene monstercamp ──
                 .then(Commands.literal("cutscene")
                     .then(Commands.literal("monstercamp")

@@ -32,3 +32,9 @@
   - Shot 1 (`0–56%`): smooth pan across the 5 normal goblins.
   - Shot 2 (`56–100%`): hard cut to a low-angle upward pan revealing the Goblin King at `(278.5, 100, 66.5)`.
 - Reduced all goblin damage by **25%** (melee stats in `SushirpgEntities.java`, plus Archer arrow, Shaman magic bolt, and King slam in `GoblinMobEntity.java`).
+
+## Cutscene Starter Stick & 8-Block Goblin Hold (2026-12-25)
+- **New Item:** `sushirpg:cutscene_starter_stick` (`Cutscene Starter Stick`). Left-click blocks to select them with a lime-green glow (`block_display` + `0x55FF55`).
+- **Command:** `/sushirpg cutscenearea create <area> <cutscene>` (tab-completed, e.g. `camp1` / `monstercamp`). Saves to `config/sushirpg_cutscene_areas.json` (and loads bundled `data/sushirpg/cutscene_areas.json`), then resets stick selection to 0 blocks.
+- **Removed Auto-Trigger:** Removed `npc.setOnPathsFinished(...)` from `AdamDialogueNetworking.java` so the Camp 1 cutscene only plays when triggered via the Cutscene Starter Stick area (or replay command).
+- **8-Block Goblin Hold:** Updated `GoblinMobEntity.tick()` so non-King, non-Treasure goblins stop navigating and stay put until a player is within **8 blocks** (preventing them from wandering away before the player arrives).

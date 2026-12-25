@@ -59,15 +59,7 @@ public final class AdamDialogueNetworking {
                         player.getBoundingBox().inflate(128.0));
                 var lookingPath = com.sushifishpirate.sushirpg.npc.NpcPathManager.getSavedPath("adam_quest2_looking_at_monster_camp");
                 var walkCampPath = com.sushifishpirate.sushirpg.npc.NpcPathManager.getSavedPath("adam_quest2_walk_to_monster_camp");
-                var serverLevel = (net.minecraft.server.level.ServerLevel) player.level();
-                var playerId = player.getUUID();
                 for (var npc : npcs) {
-                    npc.setOnPathsFinished(() -> {
-                        var sp = serverLevel.getServer().getPlayerList().getPlayer(playerId);
-                        if (sp != null) {
-                            com.sushifishpirate.sushirpg.quest.MonsterCampCutsceneManager.triggerCamp(serverLevel, sp);
-                        }
-                    });
                     npc.startChainedPaths(walkCampPath, 0.26 * 1.30, lookingPath, 0.26);
                 }
             });

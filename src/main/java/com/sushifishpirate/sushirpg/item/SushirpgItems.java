@@ -58,6 +58,13 @@ public final class SushirpgItems {
             )
     );
 
+    public static final Item CUTSCENE_STARTER_STICK = register("cutscene_starter_stick",
+            new Item(new Item.Properties()
+                    .setId(ResourceKey.create(Registries.ITEM, Sushirpg.id("cutscene_starter_stick")))
+                    .stacksTo(1)
+            )
+    );
+
     // ── 4 Tiered Crates (Full Models & Sub-parts) ───────────────────
     public static final Item COMMON_CRATE = register("common_crate",
             new Item(new Item.Properties()

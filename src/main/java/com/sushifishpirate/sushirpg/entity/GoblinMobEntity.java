@@ -174,6 +174,15 @@ public class GoblinMobEntity extends Monster implements RangedAttackMob {
             this.setTarget(null);
             return;
         }
+        // Stay in place until a player is within 8 blocks
+        if (this.behavior != Behavior.TREASURE && this.behavior != Behavior.KING) {
+            Player nearest = sl.getNearestPlayer(this, 8.0);
+            if (nearest == null && this.getTarget() == null) {
+                this.getNavigation().stop();
+                this.setDeltaMovement(Vec3.ZERO);
+                return;
+            }
+        }
 
         int left = this.entityData.get(DATA_ACTION_TICKS);
         if (left > 0) {

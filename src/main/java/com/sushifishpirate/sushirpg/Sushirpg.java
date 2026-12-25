@@ -39,6 +39,7 @@ public class Sushirpg implements ModInitializer {
         com.sushifishpirate.sushirpg.npc.NpcPathManager.register();
         com.sushifishpirate.sushirpg.npc.QuestStarterAreaManager.register();
         com.sushifishpirate.sushirpg.quest.MonsterCampCutsceneManager.register();
+        com.sushifishpirate.sushirpg.quest.CutsceneStarterAreaManager.register();
         com.sushifishpirate.sushirpg.region.RegionBarrierManager.register();
         com.sushifishpirate.sushirpg.world.AxiomBlueprintPaster.registerTick();
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(server -> {
