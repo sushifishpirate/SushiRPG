@@ -44,6 +44,8 @@ public final class MonsterCampCutsceneManager {
         final float origYaw, origPitch;
         final boolean wasInvisible, wasNoGravity;
         int ticksRemaining = CUTSCENE_TICKS;
+        int delayBeforeSend = 10; // Give client 0.5s to receive/mesh camp chunks before camera cuts
+        boolean payloadSent = false;
 
         CutsceneAnchor(ServerPlayer player) {
             this.origX = player.getX();
@@ -69,12 +71,20 @@ public final class MonsterCampCutsceneManager {
                 while (ait.hasNext()) {
                     var entry = ait.next();
                     CutsceneAnchor anchor = entry.getValue();
-                    anchor.ticksRemaining--;
                     ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
                     if (player == null) {
                         ait.remove();
                         continue;
                     }
+                    if (!anchor.payloadSent) {
+                        anchor.delayBeforeSend--;
+                        if (anchor.delayBeforeSend <= 0) {
+                            anchor.payloadSent = true;
+                            ServerPlayNetworking.send(player, new StartMonsterCampCutscenePayload());
+                        }
+                        continue;
+                    }
+                    anchor.ticksRemaining--;
                     if (anchor.ticksRemaining <= 0) {
                         player.setInvisible(anchor.wasInvisible);
                         player.setNoGravity(anchor.wasNoGravity);
@@ -123,6 +133,13 @@ public final class MonsterCampCutsceneManager {
     }
 
     public static void startCutsceneForPlayer(ServerPlayer player) {
+        ServerLevel level = player.level();
+        // Force-load 5x5 chunk area around the monster camp (260, 72) so chunks are always ready
+        for (int cx = 14; cx <= 18; cx++) {
+            for (int cz = 2; cz <= 6; cz++) {
+                level.setChunkForced(cx, cz, true);
+            }
+        }
         if (!ACTIVE_ANCHORS.containsKey(player.getUUID())) {
             ACTIVE_ANCHORS.put(player.getUUID(), new CutsceneAnchor(player));
             player.setInvisible(true);
@@ -130,9 +147,11 @@ public final class MonsterCampCutsceneManager {
             player.setDeltaMovement(0.0, 0.0, 0.0);
             player.teleportTo(260.0, 106.0, 72.0);
         } else {
-            ACTIVE_ANCHORS.get(player.getUUID()).ticksRemaining = CUTSCENE_TICKS;
+            CutsceneAnchor anchor = ACTIVE_ANCHORS.get(player.getUUID());
+            anchor.ticksRemaining = CUTSCENE_TICKS;
+            anchor.delayBeforeSend = 10;
+            anchor.payloadSent = false;
         }
-        ServerPlayNetworking.send(player, new StartMonsterCampCutscenePayload());
     }
 
     public static void triggerCamp(ServerLevel level, ServerPlayer player) {
