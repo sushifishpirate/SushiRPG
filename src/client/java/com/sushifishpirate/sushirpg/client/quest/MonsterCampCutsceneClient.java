@@ -16,12 +16,17 @@ public final class MonsterCampCutsceneClient {
     public static final int TOTAL_TICKS = 180; // 9 seconds (5s goblins pan + cut + 4s Goblin King pan up)
     private static boolean active = false;
     private static int ticksRemaining = 0;
+    private static boolean prevSmartCull = true;
 
     private MonsterCampCutsceneClient() {}
 
     public static void register() {
         ClientPlayNetworking.registerGlobalReceiver(StartMonsterCampCutscenePayload.TYPE, (payload, context) -> {
             context.client().execute(() -> {
+                if (!active) {
+                    prevSmartCull = context.client().smartCull;
+                }
+                context.client().smartCull = false;
                 active = true;
                 ticksRemaining = TOTAL_TICKS;
             });
@@ -32,6 +37,7 @@ public final class MonsterCampCutsceneClient {
                 ticksRemaining--;
                 if (ticksRemaining <= 0) {
                     active = false;
+                    client.smartCull = prevSmartCull;
                 }
             }
         });
