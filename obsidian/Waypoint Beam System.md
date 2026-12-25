@@ -16,4 +16,11 @@ Admin-only **full translucent beacon-style** colored vertical waypoint beams. No
 
 ## Persistence
 - Saved at runtime to `config/sushirpg_waypoints.json` (and loads bundled `data/sushirpg/waypoints.json` if present).
-- On `SERVER_STARTED`, all saved global beams are spawned automatically.
+- On `SERVER_STARTED`, only waypoints with `globalVisible: true` are spawned automatically.
+
+## Quest-Driven Waypoint Transitions
+- `WaypointBeamManager.showWaypoint(level, name)` and `hideWaypoint(level, name)` dynamically spawn/despawn waypoint beams during quest progression.
+- **Adam's Quest 1 → Quest 2 Flow** (`AdamDialogueNetworking.java`):
+  1. Server start: `test` (aqua, Adam's spawn) is visible; the two later waypoints start hidden (`globalVisible: false`).
+  2. Adam's first dialogue finishes / starts walking to Sebastian: hides `test`, shows `adam_waypoint_after_walking_up_to_sebastian` (aqua).
+  3. Adam & Sebastian dialogues end / Adam starts walking to monster camp 1: hides `adam_waypoint_after_walking_up_to_sebastian`, shows `adam_waypoint_after_walking_up_to_monster_camp1` (red).

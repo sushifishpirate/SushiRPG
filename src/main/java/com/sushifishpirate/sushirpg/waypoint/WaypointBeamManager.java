@@ -143,6 +143,18 @@ public final class WaypointBeamManager {
         return 1;
     }
 
+    public static void showWaypoint(ServerLevel level, String name) {
+        String key = name.toLowerCase(Locale.ROOT);
+        WaypointData wp = WAYPOINTS.get(key);
+        if (wp != null) {
+            spawnBeamEntity(level, wp);
+        }
+    }
+
+    public static void hideWaypoint(ServerLevel level, String name) {
+        removeBeamEntity(level, name.toLowerCase(Locale.ROOT));
+    }
+
     public static void showForPlayer(ServerPlayer player, String name) {
         PLAYER_VISIBLE.computeIfAbsent(player.getUUID(), k -> ConcurrentHashMap.newKeySet())
                 .add(name.toLowerCase(Locale.ROOT));
