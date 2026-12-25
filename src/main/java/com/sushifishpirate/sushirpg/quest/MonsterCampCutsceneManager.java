@@ -44,7 +44,7 @@ public final class MonsterCampCutsceneManager {
         final float origYaw, origPitch;
         final boolean wasInvisible, wasNoGravity;
         int ticksRemaining = CUTSCENE_TICKS;
-        int delayBeforeSend = 10; // Give client 0.5s to receive/mesh camp chunks before camera cuts
+        int delayBeforeSend = 20; // Give client 1s to receive/mesh camp chunks before camera cuts
         boolean payloadSent = false;
 
         CutsceneAnchor(ServerPlayer player) {
@@ -149,7 +149,7 @@ public final class MonsterCampCutsceneManager {
         } else {
             CutsceneAnchor anchor = ACTIVE_ANCHORS.get(player.getUUID());
             anchor.ticksRemaining = CUTSCENE_TICKS;
-            anchor.delayBeforeSend = 10;
+            anchor.delayBeforeSend = 20;
             anchor.payloadSent = false;
         }
     }
