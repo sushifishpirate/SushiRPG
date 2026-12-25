@@ -30,7 +30,7 @@ public class LevelHudElement implements HudElement {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || IntroManager.isActive()) {
+        if (mc.player == null || IntroManager.isActive() || mc.debugEntries.isOverlayVisible()) {
             return;
         }
 
