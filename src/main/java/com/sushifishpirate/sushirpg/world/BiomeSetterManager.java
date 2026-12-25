@@ -197,6 +197,17 @@ public final class BiomeSetterManager {
         return Collections.unmodifiableSet(AREAS.keySet());
     }
 
+    public static String getAreaNameAt(int x, int y, int z) {
+        for (BiomeAreaData a : AREAS.values()) {
+            if (x >= a.minX && x <= a.maxX
+                    && y >= a.minY && y <= a.maxY
+                    && z >= a.minZ && z <= a.maxZ) {
+                return a.name;
+            }
+        }
+        return null;
+    }
+
     private static int applyArea(ServerLevel level, BiomeAreaData area) {
         Identifier biomeId = Identifier.tryParse(area.biome);
         if (biomeId == null) return 0;
