@@ -1,0 +1,13 @@
+***How to install product***
+
+1. Drag and drop all the components from each plugin folder into your own plugin folder
+2. Reload ModelEngine, drag and drop the modelengine resource pack files into resourcepack (for players) or the generated resource pack if you use ItemsAdder/Oraxen/Nexo. You can just use the generated ModelEngine resourcepack.zip itself too.
+3. Equip your resource pack and enjoy!
+
+Requirements: ModelEngine, MythicMobs
+
+***Command Examples***
+
+MythicMobs:
+/mm m spawn <Mob name>
+/mm egg get <Mob name>

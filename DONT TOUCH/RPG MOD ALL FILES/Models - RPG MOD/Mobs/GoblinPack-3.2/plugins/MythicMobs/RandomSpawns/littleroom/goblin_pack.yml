@@ -1,0 +1,30 @@
+
+RandomGoblinKing:
+  MobType: goblinking
+  Worlds: world
+  Chance: .025
+  Priority: 1
+  Action: REPLACE
+  Conditions:
+  - outside{} true
+  - onblock {b=WATER} false
+  
+Randomgoblinwarrior_sword:
+  MobType: goblinwarrior_sword
+  Worlds: world
+  Chance: .05
+  Priority: 1
+  Action: REPLACE
+  Conditions:
+  - outside{} true
+  - onblock {b=WATER} false  
+  
+Randomgoblinwarrior_club:
+  MobType: goblinwarrior_club
+  Worlds: world
+  Chance: .05
+  Priority: 1
+  Action: REPLACE
+  Conditions:
+  - outside{} true
+  - onblock {b=WATER} false

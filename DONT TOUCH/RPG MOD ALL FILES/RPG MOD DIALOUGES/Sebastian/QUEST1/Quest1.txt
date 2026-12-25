@@ -1,0 +1,13 @@
+Sebastian_Dialogue_1: Well, well... who's this you've brought me, Adam?
+
+Sebastian_Dialogue_2-_and_adam: This is the one I told you about. They'll need proper equipment if they're going to survive out there.
+
+Sebastian_Dialogue_3: Ah, I see. Another newcomer, eh?
+
+Sebastian_Dialogue_4: Name's Sebastian. I'm the Master Smith around here. Weapons, armor, repairs... you name it, I can make it.
+
+Sebastian_Dialogue_5: Out there, your equipment can mean the difference between life and death.
+
+Sebastian_Dialogue_6: Before you go wandering into the wild, you'll need something better than whatever you're carrying now.
+
+Sebastian_Dialogue_7: Let's see what we can do for you.

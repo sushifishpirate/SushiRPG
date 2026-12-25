@@ -1,0 +1,34 @@
+barrel_chestplate:
+  slot: BACKPACK
+  permission: "hmccosmetics.barrel_knight_chestplate"
+  dyeable: true
+  item:
+    material: itemsadder:barrel_chestplate
+    name: "<white>Barrel"
+    amount: 1
+  firstperson-item:
+    material: itemsadder:barrel_chestplate_thirdperson
+    amount: 1
+wooden_bucket:
+  slot: HELMET
+  permission: "hmccosmetics.wooden_bucket"
+  item:
+    material: itemsadder:wooden_bucket
+    name: "<white>Wooden bucket"
+    amount: 1
+pitchfork:
+  slot: OFFHAND
+  permission: "hmccosmetics.barrel_knight_pitchfork"
+  dyeable: true
+  item:
+    material: itemsadder:pitchfork
+    name: "<white>Pitchfork"
+    amount: 1
+wooden_wheel:
+  slot: OFFHAND
+  permission: "hmccosmetics.wooden_wheel"
+  item:
+    material: itemsadder:wooden_wheel_cosmetic
+    name: "<white>Wooden wheel"
+    amount: 1
+#5cc3e9d985d15159c0550c2e96962d08

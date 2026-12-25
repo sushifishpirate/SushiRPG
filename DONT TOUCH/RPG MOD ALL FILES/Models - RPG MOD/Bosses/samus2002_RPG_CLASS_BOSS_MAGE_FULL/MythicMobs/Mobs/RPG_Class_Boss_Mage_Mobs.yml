@@ -1,0 +1,88 @@
+Mage:
+  Type: SKELETON
+  Display: '&fMage'
+  Health: 400
+  Damage: 4
+  Faction: Boss
+  BossBar:
+    Enabled: true
+    Title: '&4Mage'
+    Range: 35
+    Color: RED
+    Style: SEGMENTED_12
+    DarkenSky: false
+  Options:
+    MovementSpeed: 0.25
+    ShowHealth: false
+    PreventRandomEquipment: true
+    AlwaysShowName: true
+    Despawn: PERSISTENT
+    PreventOtherDrops: true
+    FollowRange: 40
+    Silent: true
+    KnockbackResistance: 1
+    PreventSunburn: true
+  Equipment:
+  - bow:HAND
+  Modules:
+    ThreatTable: true
+  AIGoalSelectors:
+  - clear
+  - meleeAttack
+  - lookAtTarget{r=25}
+  AITargetSelectors:
+  - clear
+  - players
+  Variables:
+    ModelName: boss_mage
+  Skills:
+  - model{mid="<caster.var.ModelName>";step=1;tint=true;usm=true;save=true} @self ~onSpawn
+  - model{mid="<caster.var.ModelName>";step=1;tint=true;usm=true;save=true} @self ~onLoad
+  - brightness{p=eye;em=false;b=15;s=15} @self ~onSpawn
+  - brightness{p=ball;em=true;b=15;s=15} @self ~onSpawn
+  - BodyRotation{mh=0;mb=75;player=true} @self ~onSpawn
+  - skill{s=Changetarget} ~onTimer:160 <99%
+  - skill{s=Cancelattack;sync=true} ~onAttack
+  - skill{s=Cancelattack;sync=true} ~onShoot
+  - syncyaw{target=yaw;body=false} @self ~onTimer:1
+
+  - segment{m="<caster.var.ModelName>";p=lace2;em=true;roll=true;extend=0.1} @self ~onSpawn
+  - segment{m="<caster.var.ModelName>";p=lace5;em=true;roll=true;extend=0.1} @self ~onSpawn
+  - segment{m="<caster.var.ModelName>";p=lace3;em=true;roll=true;extend=0.6} @self ~onSpawn
+  - segment{m="<caster.var.ModelName>";p=lace4;em=true;roll=true;extend=0.6} @self ~onSpawn
+
+  - defaultstate{mid="<caster.var.ModelName>";type=idle;state=idle_prebattle;speed=1} @self ~onSpawn
+  - setstance{stance=Rest} @self ~onSpawn
+  - skill{s=Mage_WAKE} ~onTimer:10
+  - skill{s=Mage_SLEEP} ~onTimer:30
+
+  - skill{s=BOSS_Mage_SKILL_P1} ~onTimer:5 >60%
+  - skill{s=BOSS_Mage_SKILL_P2} ~onTimer:5 <60%
+
+  - skill{s=Mage_Dash} ~onTimer:30
+  - skill{s=Mage_QUICKSWITCH_TO_WALK} ~onTimer:5
+
+  - skill{s=BOSS_Mage_Stepdash} ~onTimer:20 0.5
+
+  - setspeed{speed=0.6;type=WALK;delay=1} @self ~onSpawn
+
+
+  - effect:sound{s=entity.goat.ram_impact;volume=0.7;pitch=0.7} @self ~onDamaged
+  - skill{s=BOSS_Mage_Flinch} ~onDamaged 0.07
+
+  - skill{s=BOSS_Mage_Death} ~onDeath
+
+BOSS_VFX_AwakenedMage_Glacial_Spikes:
+  Type: block_display
+  DisplayOptions:
+    Block: AIR
+    Billboard: FIXED
+  Options:
+    Invincible: true
+    Collidable: false
+  Skills:
+  - model{usestatemachine=true;mid=glacial_spike} @self ~onSpawn
+  - brightness{b=15;s=15} @self ~onSpawn
+  - BodyRotation{playermode=true;stable=0;rdelay=0;rduration=0} @self ~onSpawn
+  - state{s=animation2;speed=1} @self ~onSpawn
+  - remove{delay=20} @self ~onSpawn

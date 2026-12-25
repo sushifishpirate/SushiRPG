@@ -1,0 +1,44 @@
+wooden_bucket:
+  itemname: Wooden bucket
+  material: PAPER
+  permission: barrel_knight.cosmetics
+  Pack:
+    generate_model: false
+    model: cosmetics:wooden_bucket
+pitchfork:
+  itemname: Pitchfork
+  material: LEATHER_HORSE_ARMOR
+  permission: barrel_knight.cosmetics
+  Pack:
+    generate_model: false
+    model: cosmetics:pitchfork
+wooden_wheel_cosmetic:
+  itemname: Wooden wheel [Cosmetic]
+  material: PAPER
+  permission: barrel_knight.cosmetics
+  Pack:
+    generate_model: false
+    model: cosmetics:wooden_wheel
+wooden_wheel:
+  itemname: Wooden wheel [Cosmetic]
+  material: SHIELD
+  permission: barrel_knight.cosmetics
+  Pack:
+    generate_model: false
+    model: cosmetics:wooden_wheel
+    blocking_model: cosmetics:wooden_wheel_blocking
+barrel_chestplate:
+  itemname: Barrel
+  material: LEATHER_HORSE_ARMOR
+  permission: barrel_knight.cosmetics
+  Pack:
+    generate_model: false
+    model: cosmetics:barrel
+barrel_chestplate_thirdperson:
+  itemname: Barrel thirdperson
+  material: LEATHER_HORSE_ARMOR
+  permission: barrel_knight.cosmetics
+  Pack:
+    generate_model: false
+    model: cosmetics:barrel_thirdperson
+#5cc3e9d985d15159c0550c2e96962d08

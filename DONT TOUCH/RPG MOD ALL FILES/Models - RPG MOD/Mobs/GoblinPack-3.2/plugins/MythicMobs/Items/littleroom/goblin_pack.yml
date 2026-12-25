@@ -1,0 +1,34 @@
+goblinkingaxe:
+  Id: golden_axe
+  Display: '&eGoblin Kings Axe&r'
+  Model: 1
+  Attributes:
+    MainHand:
+      Damage: 10-12
+      MovementSpeed: 0.01-0.02
+  Lore:
+    - '&rSOLID GOLD!'
+
+goblinkingcrown:
+  Id: carved_pumpkin
+  Display: '&eGoblin Kings Crown&r'
+  Model: 1
+  Lore:
+    - '&rSOLID GOLD!'
+  PotionEffects:
+    - LUCK 20 1
+  Hide:
+    - ENCHANTS
+    - POTION_EFFECTS
+    
+shamanstick:
+  Id: golden_axe
+  Display: 'Shaman Mask'
+  Model: 2
+
+shamanmask:
+  Id: carved_pumpkin
+  Display: 'Shaman Stick'
+  Model: 2
+
+# 072784IMA9NQZ3J5OHZ2TBZ6NTR

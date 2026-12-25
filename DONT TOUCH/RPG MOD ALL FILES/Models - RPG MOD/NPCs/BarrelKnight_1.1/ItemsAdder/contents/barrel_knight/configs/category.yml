@@ -1,0 +1,15 @@
+info:
+  namespace: barrel_knight
+categories:
+  barrel_knight:
+    name: "Barrel knight cosmetics"
+    enabled: true
+    icon: cosmetics:barrel_chestplate
+    permission: ia.menu.barrel_knight
+    items:
+    - cosmetics:wooden_bucket
+    - cosmetics:barrel_chestplate
+    - cosmetics:pitchfork
+    - cosmetics:wooden_wheel
+    - cosmetics:wooden_wheel_cosmetic
+#5cc3e9d985d15159c0550c2e96962d08

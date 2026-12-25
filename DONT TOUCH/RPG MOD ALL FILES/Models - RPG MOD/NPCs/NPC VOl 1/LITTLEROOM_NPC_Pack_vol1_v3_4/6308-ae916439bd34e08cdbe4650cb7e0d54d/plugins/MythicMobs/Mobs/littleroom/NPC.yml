@@ -1,0 +1,753 @@
+#########################################################
+## Developed by Little Room, patreon.com/littleroomdev ##
+#########################################################
+
+NPCGREETFX:
+  Type: SILVERFISH
+  Display: "GREETFX"
+  AIGoalSelectors:
+  - 0 clear
+  - 1 lookatplayers
+  AITargetSelectors:
+  - 0 clear
+  Skills:
+  - model{mid=npcgreeting;d=false;n=false} @self ~onSpawn
+  - skill{s=NPCgreetfx} @self ~onSpawn
+  Options:
+    PreventBlockInfection: true
+    Invincible: true
+    Silent: true
+    NoGravity: true
+    
+blacksmith_lookhelper:
+  Type: ARMOR_STAND
+  Options:
+    Marker: true
+    Invisible: true
+    
+blacksmithNPC:
+  Type: IRON_GOLEM
+  Display: "Blacksmith"
+  Health: 5
+  Damage: 0
+  DamageModifiers:
+  - DROWNING 0
+  - BLOCK_EXPLOSION 0
+  - ENTITY_EXPLOSION 0
+  - VOID 0
+  - LIGHTNING 0
+  - SUICIDE 0
+  - STARVATION 0
+  - POISON 0
+  - MAGIC 0
+  - DRAGON_BREATH 0
+  - WITHER 0
+  - FALLING_BLOCK 0
+  - THORNS 0
+  - CUSTOM 0
+  - LAVA 0
+  - MELTING 0
+  - FIRE_TICK 0
+  - FIRE 0
+  - HOT_FLOOR 0
+  - FALL 0
+  - SUFFOCATION 0
+  - PROJECTILE 0
+  - ENTITY_ATTACK 0
+  - CONTACT 0
+  AIGoalSelectors:
+  - 0 clear
+  - 1 lookatplayers
+  AITargetSelectors:
+  - 0 clear
+  Options:
+    Despawn: true
+    Collidable: false
+    KnockbackResistance: 1
+    Persistent: false
+  Skills:
+  #- skill{s=blacksmithLOOKATANVIL} @BlocksNearOrigin{radius=3;radiusy=3;noise=0;shape=cube;onlyair=false;noair=true} ~onTimer:20
+  - throw{v=1;yv=0} @PIR{r=1} ~onTimer:1
+  - look{headOnly=true;immediately=true} @NearestPlayer{r=3} ~onTimer:5
+  - velocity{m=set;x=0;y=0;z=0} @self ~onSpawn
+  - setstance{s=alone} @self ~onSpawn
+  - skill{s=NPCplayercheck} @self ~onTimer:40
+  - skill{s=blacksmithNPCAlone} @self ~onTimer:20
+  - skill{s=blacksmithNPCGreet} @self ~onTimer:20
+  - skill{s=blacksmithNPCInteract} @self ~onDamaged
+  - model{mid=blacksmith;n=false;d=false} @self ~onSpawn
+  - model{mid=blacksmith;n=false;d=false} @self ~onLoad
+  - bodyclamp{m=blacksmith;c=0} @self ~onSpawn  
+  - bodyclamp{m=blacksmith;c=0} @self ~onLoad  
+  - skill{s=NPCfidget} @self ~onTimer:120 .1
+  
+wizardNPC:
+  Type: PIG
+  Display: "Wizard"
+  Health: 5
+  Damage: 0
+  DamageModifiers:
+  - DROWNING 0
+  - BLOCK_EXPLOSION 0
+  - ENTITY_EXPLOSION 0
+  - VOID 0
+  - LIGHTNING 0
+  - SUICIDE 0
+  - STARVATION 0
+  - POISON 0
+  - MAGIC 0
+  - DRAGON_BREATH 0
+  - WITHER 0
+  - FALLING_BLOCK 0
+  - THORNS 0
+  - CUSTOM 0
+  - LAVA 0
+  - MELTING 0
+  - FIRE_TICK 0
+  - FIRE 0
+  - HOT_FLOOR 0
+  - FALL 0
+  - SUFFOCATION 0
+  - PROJECTILE 0
+  - ENTITY_ATTACK 0
+  - CONTACT 0
+  AIGoalSelectors:
+  - 0 clear
+  - 1 lookatplayers
+  AITargetSelectors:
+  - 0 clear
+  Options:
+    Despawn: true
+    Collidable: false
+    Silent: true
+    KnockbackResistance: 1
+    Persistent: false
+  Skills:
+  - throw{v=1;yv=0} @PIR{r=1} ~onTimer:1
+  - effect:particles{particle=end_rod;amount=1;hS=.1;vS=.1;speed=0.01} @ModelPart{m=wizard;p=righthand;offset=LOCAL;x=0;y=-0.5;z=1.2} ~onTimer:15
+  - setstance{s=alone} @self ~onSpawn
+  - skill{s=NPCplayercheck} @self ~onTimer:40
+  - skill{s=wizardNPCAlone} @self ~onTimer:80
+  - skill{s=wizardNPCGreet} @self ~onTimer:20
+  - skill{s=wizardNPCInteract} @self ~onDamaged
+  - model{mid=wizard;n=false;d=false} @self ~onSpawn
+  - model{mid=wizard;n=false;d=false} @self ~onLoad
+  - skill{s=NPCfidget} @self ~onTimer:120 .1
+  
+  
+butcherNPC:
+  Type: PIG
+  Display: "Butcher"
+  Health: 5
+  Damage: 0
+  DamageModifiers:
+  - DROWNING 0
+  - BLOCK_EXPLOSION 0
+  - ENTITY_EXPLOSION 0
+  - VOID 0
+  - LIGHTNING 0
+  - SUICIDE 0
+  - STARVATION 0
+  - POISON 0
+  - MAGIC 0
+  - DRAGON_BREATH 0
+  - WITHER 0
+  - FALLING_BLOCK 0
+  - THORNS 0
+  - CUSTOM 0
+  - LAVA 0
+  - MELTING 0
+  - FIRE_TICK 0
+  - FIRE 0
+  - HOT_FLOOR 0
+  - FALL 0
+  - SUFFOCATION 0
+  - PROJECTILE 0
+  - ENTITY_ATTACK 0
+  - CONTACT 0
+  AIGoalSelectors:
+  - 0 clear
+  - 1 lookatplayers
+  AITargetSelectors:
+  - 0 clear
+  Options:
+    Despawn: true
+    Collidable: false
+    Silent: true
+    KnockbackResistance: 1
+    Persistent: false
+  Skills:
+  - throw{v=1;yv=0} @PIR{r=1} ~onTimer:1
+  - setstance{s=alone} @self ~onSpawn
+  - skill{s=NPCplayercheck} @self ~onTimer:40
+  - skill{s=butcherNPCAlone} @self ~onTimer:60
+  - skill{s=butcherNPCGreet} @self ~onTimer:20
+  - skill{s=butcherNPCInteract} @self ~onDamaged
+  - model{mid=butcher;n=false;d=false} @self ~onSpawn
+  - model{mid=butcher;n=false;d=false} @self ~onLoad
+  - skill{s=NPCfidget} @self ~onTimer:120 .1
+  
+archerNPC:
+  Type: PIG
+  Display: "Archer"
+  Health: 5
+  Damage: 0  
+  DamageModifiers:
+  - DROWNING 0
+  - BLOCK_EXPLOSION 0
+  - ENTITY_EXPLOSION 0
+  - VOID 0
+  - LIGHTNING 0
+  - SUICIDE 0
+  - STARVATION 0
+  - POISON 0
+  - MAGIC 0
+  - DRAGON_BREATH 0
+  - WITHER 0
+  - FALLING_BLOCK 0
+  - THORNS 0
+  - CUSTOM 0
+  - LAVA 0
+  - MELTING 0
+  - FIRE_TICK 0
+  - FIRE 0
+  - HOT_FLOOR 0
+  - FALL 0
+  - SUFFOCATION 0
+  - PROJECTILE 0
+  - ENTITY_ATTACK 0
+  - CONTACT 0
+  AIGoalSelectors:
+  - 0 clear
+  - 1 lookatplayers
+  AITargetSelectors:
+  - 0 clear
+  Options:
+    Despawn: true
+    Collidable: false
+    Silent: true
+    KnockbackResistance: 1
+    Persistent: false
+  Skills:
+  - throw{v=1;yv=0} @PIR{r=1} ~onTimer:1
+  - setstance{s=alone} @self ~onSpawn
+  - skill{s=NPCplayercheck} @self ~onTimer:40
+  - skill{s=archerNPCAlone} @self ~onTimer:80
+  - skill{s=archerNPCGreet} @self ~onTimer:20
+  - skill{s=archerNPCInteract} @self ~onDamaged
+  - model{mid=archer;n=false;d=false} @self ~onSpawn
+  - model{mid=archer;n=false;d=false} @self ~onLoad
+  - skill{s=NPCfidget} @self ~onTimer:120 .2
+  
+  
+farmerNPC:
+  Type: PIG
+  Display: "Farmer"
+  Health: 5
+  Damage: 0
+  DamageModifiers:
+  - DROWNING 0
+  - BLOCK_EXPLOSION 0
+  - ENTITY_EXPLOSION 0
+  - VOID 0
+  - LIGHTNING 0
+  - SUICIDE 0
+  - STARVATION 0
+  - POISON 0
+  - MAGIC 0
+  - DRAGON_BREATH 0
+  - WITHER 0
+  - FALLING_BLOCK 0
+  - THORNS 0
+  - CUSTOM 0
+  - LAVA 0
+  - MELTING 0
+  - FIRE_TICK 0
+  - FIRE 0
+  - HOT_FLOOR 0
+  - FALL 0
+  - SUFFOCATION 0
+  - PROJECTILE 0
+  - ENTITY_ATTACK 0
+  - CONTACT 0
+  AIGoalSelectors:
+  - 0 clear
+  - 1 lookatplayers
+  AITargetSelectors:
+  - 0 clear
+  Options:
+    Despawn: true
+    Collidable: false
+    Silent: true
+    KnockbackResistance: 1
+    Persistent: false
+  Skills:
+  - throw{v=1;yv=0} @PIR{r=1} ~onTimer:1
+  - setstance{s=alone} @self ~onSpawn
+  - skill{s=NPCplayercheck} @self ~onTimer:40
+  - skill{s=farmerNPCAlone} @self ~onTimer:60
+  - skill{s=farmerNPCGreet} @self ~onTimer:20
+  - skill{s=farmerNPCInteract} @self ~onDamaged
+  - model{mid=farmer;n=false;d=false} @self ~onSpawn
+  - model{mid=farmer;n=false;d=false} @self ~onLoad
+  - skill{s=farmerNPCfidget} @self ~onTimer:120 .5
+
+  
+
+  
+guardNPC:
+  Type: IRON_GOLEM
+  Display: "Guard"
+  Health: 5
+  Damage: 0
+  DamageModifiers:
+  - DROWNING 0
+  - BLOCK_EXPLOSION 0
+  - ENTITY_EXPLOSION 0
+  - VOID 0
+  - LIGHTNING 0
+  - SUICIDE 0
+  - STARVATION 0
+  - POISON 0
+  - MAGIC 0
+  - DRAGON_BREATH 0
+  - WITHER 0
+  - FALLING_BLOCK 0
+  - THORNS 0
+  - CUSTOM 0
+  - LAVA 0
+  - MELTING 0
+  - FIRE_TICK 0
+  - FIRE 0
+  - HOT_FLOOR 0
+  - FALL 0
+  - SUFFOCATION 0
+  - PROJECTILE 0
+  - ENTITY_ATTACK 0
+  - CONTACT 0
+  AITargetSelectors:
+  - 0 clear
+  - 1 monsters
+  Modules:
+    ThreatTable: true
+  Options:
+    Despawn: true
+    MovementSpeed: 0.3
+    Silent: true
+    Invincible: true
+    KnockbackResistance: 1
+    PreventMobKillDrops: true
+    Persistent: false
+  Skills:
+  - randomskill{skills=guardNPCdialogue1,guardNPCdialogue2,guardNPCdialogue3} @self ~onDamaged
+  - skill{s=guardNPCattack;sync=true} @self ~onAttack
+  - skill{s=guardNPCsheathsword} @self ~onDropCombat
+  - skill{s=guardNPCdrawsword} @self ~onEnterCombat	
+  - potion{type=INVISIBILITY;duration=130;level=0;p=false} @self ~onTimer:120
+  - skill{s=guardNPConspawn} @self ~onSpawn
+  - skill{s=guardNPCnight} @self ~onTimer:20
+  - skill{s=guardNPCtorchFX} @self ~onTimer:5
+  - skill{s=guardNPCday} @self ~onTimer:20
+  - model{mid=guard;n=false;d=false;i=false} @self ~onSpawn
+  - model{mid=guard;n=false;d=false;i=false} @self ~onLoad
+  
+guardNPC_cyan:
+  Type: IRON_GOLEM
+  Display: "Guard"
+  Health: 5
+  Damage: 0
+  DamageModifiers:
+  - DROWNING 0
+  - BLOCK_EXPLOSION 0
+  - ENTITY_EXPLOSION 0
+  - VOID 0
+  - LIGHTNING 0
+  - SUICIDE 0
+  - STARVATION 0
+  - POISON 0
+  - MAGIC 0
+  - DRAGON_BREATH 0
+  - WITHER 0
+  - FALLING_BLOCK 0
+  - THORNS 0
+  - CUSTOM 0
+  - LAVA 0
+  - MELTING 0
+  - FIRE_TICK 0
+  - FIRE 0
+  - HOT_FLOOR 0
+  - FALL 0
+  - SUFFOCATION 0
+  - PROJECTILE 0
+  - ENTITY_ATTACK 0
+  - CONTACT 0
+  AITargetSelectors:
+  - 0 clear
+  - 1 monsters
+  Modules:
+    ThreatTable: true
+  Options:
+    Despawn: true
+    MovementSpeed: 0.3
+    Silent: true
+    Invincible: true
+    KnockbackResistance: 1
+    PreventMobKillDrops: true
+    Persistent: false
+  Skills:
+  - randomskill{skills=guardNPCdialogue1,guardNPCdialogue2,guardNPCdialogue3} @self ~onDamaged
+  - skill{s=guardNPCattack;sync=true} @self ~onAttack
+  - skill{s=guardNPCsheathsword} @self ~onDropCombat
+  - skill{s=guardNPCdrawsword} @self ~onEnterCombat	
+  - potion{type=INVISIBILITY;duration=130;level=0;p=false} @self ~onTimer:120
+  - skill{s=guardNPConspawn} @self ~onSpawn
+  - skill{s=guardNPCnight} @self ~onTimer:20
+  - skill{s=guardNPCtorchFX} @self ~onTimer:5
+  - skill{s=guardNPCday} @self ~onTimer:20
+  - model{mid=guardcyan;n=false;d=false;i=false} @self ~onSpawn
+  - model{mid=guardcyan;n=false;d=false;i=false} @self ~onLoad
+  
+guardNPC_green:
+  Type: IRON_GOLEM
+  Display: "Guard"
+  Health: 5
+  Damage: 0
+  DamageModifiers:
+  - DROWNING 0
+  - BLOCK_EXPLOSION 0
+  - ENTITY_EXPLOSION 0
+  - VOID 0
+  - LIGHTNING 0
+  - SUICIDE 0
+  - STARVATION 0
+  - POISON 0
+  - MAGIC 0
+  - DRAGON_BREATH 0
+  - WITHER 0
+  - FALLING_BLOCK 0
+  - THORNS 0
+  - CUSTOM 0
+  - LAVA 0
+  - MELTING 0
+  - FIRE_TICK 0
+  - FIRE 0
+  - HOT_FLOOR 0
+  - FALL 0
+  - SUFFOCATION 0
+  - PROJECTILE 0
+  - ENTITY_ATTACK 0
+  - CONTACT 0
+  AITargetSelectors:
+  - 0 clear
+  - 1 monsters
+  Modules:
+    ThreatTable: true
+  Options:
+    Despawn: true
+    MovementSpeed: 0.3
+    Silent: true
+    Invincible: true
+    KnockbackResistance: 1
+    PreventMobKillDrops: true
+    Persistent: false
+  Skills:
+  - randomskill{skills=guardNPCdialogue1,guardNPCdialogue2,guardNPCdialogue3} @self ~onDamaged
+  - skill{s=guardNPCattack;sync=true} @self ~onAttack
+  - skill{s=guardNPCsheathsword} @self ~onDropCombat
+  - skill{s=guardNPCdrawsword} @self ~onEnterCombat	
+  - potion{type=INVISIBILITY;duration=130;level=0;p=false} @self ~onTimer:120
+  - skill{s=guardNPConspawn} @self ~onSpawn
+  - skill{s=guardNPCnight} @self ~onTimer:20
+  - skill{s=guardNPCtorchFX} @self ~onTimer:5
+  - skill{s=guardNPCday} @self ~onTimer:20
+  - model{mid=guardgreen;n=false;d=false;i=false} @self ~onSpawn 
+  - model{mid=guardgreen;n=false;d=false;i=false} @self ~onLoad 
+  
+guardNPC_orange:
+  Type: IRON_GOLEM
+  Display: "Guard"
+  Health: 5
+  Damage: 0
+  DamageModifiers:
+  - DROWNING 0
+  - BLOCK_EXPLOSION 0
+  - ENTITY_EXPLOSION 0
+  - VOID 0
+  - LIGHTNING 0
+  - SUICIDE 0
+  - STARVATION 0
+  - POISON 0
+  - MAGIC 0
+  - DRAGON_BREATH 0
+  - WITHER 0
+  - FALLING_BLOCK 0
+  - THORNS 0
+  - CUSTOM 0
+  - LAVA 0
+  - MELTING 0
+  - FIRE_TICK 0
+  - FIRE 0
+  - HOT_FLOOR 0
+  - FALL 0
+  - SUFFOCATION 0
+  - PROJECTILE 0
+  - ENTITY_ATTACK 0
+  - CONTACT 0
+  AITargetSelectors:
+  - 0 clear
+  - 1 monsters
+  Modules:
+    ThreatTable: true
+  Options:
+    Despawn: true
+    MovementSpeed: 0.3
+    Silent: true
+    Invincible: true
+    KnockbackResistance: 1
+    PreventMobKillDrops: true
+    Persistent: false
+  Skills:
+  - randomskill{skills=guardNPCdialogue1,guardNPCdialogue2,guardNPCdialogue3} @self ~onDamaged
+  - skill{s=guardNPCattack;sync=true} @self ~onAttack
+  - skill{s=guardNPCsheathsword} @self ~onDropCombat
+  - skill{s=guardNPCdrawsword} @self ~onEnterCombat	
+  - potion{type=INVISIBILITY;duration=130;level=0;p=false} @self ~onTimer:120
+  - skill{s=guardNPConspawn} @self ~onSpawn
+  - skill{s=guardNPCnight} @self ~onTimer:20
+  - skill{s=guardNPCtorchFX} @self ~onTimer:5
+  - skill{s=guardNPCday} @self ~onTimer:20
+  - model{mid=guardorange;n=false;d=false;i=false} @self ~onSpawn
+  - model{mid=guardorange;n=false;d=false;i=false} @self ~onLoad
+  
+  
+guardNPC_pink:
+  Type: IRON_GOLEM
+  Display: "Guard"
+  Health: 5
+  Damage: 0
+  DamageModifiers:
+  - DROWNING 0
+  - BLOCK_EXPLOSION 0
+  - ENTITY_EXPLOSION 0
+  - VOID 0
+  - LIGHTNING 0
+  - SUICIDE 0
+  - STARVATION 0
+  - POISON 0
+  - MAGIC 0
+  - DRAGON_BREATH 0
+  - WITHER 0
+  - FALLING_BLOCK 0
+  - THORNS 0
+  - CUSTOM 0
+  - LAVA 0
+  - MELTING 0
+  - FIRE_TICK 0
+  - FIRE 0
+  - HOT_FLOOR 0
+  - FALL 0
+  - SUFFOCATION 0
+  - PROJECTILE 0
+  - ENTITY_ATTACK 0
+  - CONTACT 0
+  AITargetSelectors:
+  - 0 clear
+  - 1 monsters
+  Modules:
+    ThreatTable: true
+  Options:
+    Despawn: true
+    MovementSpeed: 0.3
+    Silent: true
+    Invincible: true
+    KnockbackResistance: 1
+    PreventMobKillDrops: true
+    Persistent: false
+  Skills:
+  - randomskill{skills=guardNPCdialogue1,guardNPCdialogue2,guardNPCdialogue3} @self ~onDamaged
+  - skill{s=guardNPCattack;sync=true} @self ~onAttack
+  - skill{s=guardNPCsheathsword} @self ~onDropCombat
+  - skill{s=guardNPCdrawsword} @self ~onEnterCombat	
+  - potion{type=INVISIBILITY;duration=130;level=0;p=false} @self ~onTimer:120
+  - skill{s=guardNPConspawn} @self ~onSpawn
+  - skill{s=guardNPCnight} @self ~onTimer:20
+  - skill{s=guardNPCtorchFX} @self ~onTimer:5
+  - skill{s=guardNPCday} @self ~onTimer:20
+  - model{mid=guardpink;n=false;d=false;i=false} @self ~onSpawn
+  - model{mid=guardpink;n=false;d=false;i=false} @self ~onLoad
+  
+  
+  
+guardNPC_purple:
+  Type: IRON_GOLEM
+  Display: "Guard"
+  Health: 5
+  Damage: 0
+  DamageModifiers:
+  - DROWNING 0
+  - BLOCK_EXPLOSION 0
+  - ENTITY_EXPLOSION 0
+  - VOID 0
+  - LIGHTNING 0
+  - SUICIDE 0
+  - STARVATION 0
+  - POISON 0
+  - MAGIC 0
+  - DRAGON_BREATH 0
+  - WITHER 0
+  - FALLING_BLOCK 0
+  - THORNS 0
+  - CUSTOM 0
+  - LAVA 0
+  - MELTING 0
+  - FIRE_TICK 0
+  - FIRE 0
+  - HOT_FLOOR 0
+  - FALL 0
+  - SUFFOCATION 0
+  - PROJECTILE 0
+  - ENTITY_ATTACK 0
+  - CONTACT 0
+  AITargetSelectors:
+  - 0 clear
+  - 1 monsters
+  Modules:
+    ThreatTable: true
+  Options:
+    Despawn: true
+    MovementSpeed: 0.3
+    Silent: true
+    Invincible: true
+    KnockbackResistance: 1
+    PreventMobKillDrops: true
+    Persistent: false
+  Skills:
+  - randomskill{skills=guardNPCdialogue1,guardNPCdialogue2,guardNPCdialogue3} @self ~onDamaged
+  - skill{s=guardNPCattack;sync=true} @self ~onAttack
+  - skill{s=guardNPCsheathsword} @self ~onDropCombat
+  - skill{s=guardNPCdrawsword} @self ~onEnterCombat	
+  - potion{type=INVISIBILITY;duration=130;level=0;p=false} @self ~onTimer:120
+  - skill{s=guardNPConspawn} @self ~onSpawn
+  - skill{s=guardNPCnight} @self ~onTimer:20
+  - skill{s=guardNPCtorchFX} @self ~onTimer:5
+  - skill{s=guardNPCday} @self ~onTimer:20
+  - model{mid=guardpurple;n=false;d=false;i=false} @self ~onSpawn
+  - model{mid=guardpurple;n=false;d=false;i=false} @self ~onLoad
+  
+  
+  
+guardNPC_red:
+  Type: IRON_GOLEM
+  Display: "Guard"
+  Health: 5
+  Damage: 0
+  DamageModifiers:
+  - DROWNING 0
+  - BLOCK_EXPLOSION 0
+  - ENTITY_EXPLOSION 0
+  - VOID 0
+  - LIGHTNING 0
+  - SUICIDE 0
+  - STARVATION 0
+  - POISON 0
+  - MAGIC 0
+  - DRAGON_BREATH 0
+  - WITHER 0
+  - FALLING_BLOCK 0
+  - THORNS 0
+  - CUSTOM 0
+  - LAVA 0
+  - MELTING 0
+  - FIRE_TICK 0
+  - FIRE 0
+  - HOT_FLOOR 0
+  - FALL 0
+  - SUFFOCATION 0
+  - PROJECTILE 0
+  - ENTITY_ATTACK 0
+  - CONTACT 0
+  AITargetSelectors:
+  - 0 clear
+  - 1 monsters
+  Modules:
+    ThreatTable: true
+  Options:
+    Despawn: true
+    MovementSpeed: 0.3
+    Silent: true
+    Invincible: true
+    KnockbackResistance: 1
+    PreventMobKillDrops: true
+    Persistent: false
+  Skills:
+  - randomskill{skills=guardNPCdialogue1,guardNPCdialogue2,guardNPCdialogue3} @self ~onDamaged
+  - skill{s=guardNPCattack;sync=true} @self ~onAttack
+  - skill{s=guardNPCsheathsword} @self ~onDropCombat
+  - skill{s=guardNPCdrawsword} @self ~onEnterCombat	
+  - potion{type=INVISIBILITY;duration=130;level=0;p=false} @self ~onTimer:120
+  - skill{s=guardNPConspawn} @self ~onSpawn
+  - skill{s=guardNPCnight} @self ~onTimer:20
+  - skill{s=guardNPCtorchFX} @self ~onTimer:5
+  - skill{s=guardNPCday} @self ~onTimer:20
+  - model{mid=guardred;n=false;d=false;i=false} @self ~onSpawn
+  - model{mid=guardred;n=false;d=false;i=false} @self ~onLoad
+  
+  
+  
+guardNPC_yellow:
+  Type: IRON_GOLEM
+  Display: "Guard"
+  Health: 5
+  Damage: 0
+  DamageModifiers:
+  - DROWNING 0
+  - BLOCK_EXPLOSION 0
+  - ENTITY_EXPLOSION 0
+  - VOID 0
+  - LIGHTNING 0
+  - SUICIDE 0
+  - STARVATION 0
+  - POISON 0
+  - MAGIC 0
+  - DRAGON_BREATH 0
+  - WITHER 0
+  - FALLING_BLOCK 0
+  - THORNS 0
+  - CUSTOM 0
+  - LAVA 0
+  - MELTING 0
+  - FIRE_TICK 0
+  - FIRE 0
+  - HOT_FLOOR 0
+  - FALL 0
+  - SUFFOCATION 0
+  - PROJECTILE 0
+  - ENTITY_ATTACK 0
+  - CONTACT 0
+  AITargetSelectors:
+  - 0 clear
+  - 1 monsters
+  Modules:
+    ThreatTable: true
+  Options:
+    Despawn: true
+    MovementSpeed: 0.3
+    Silent: true
+    Invincible: true
+    KnockbackResistance: 1
+    PreventMobKillDrops: true
+    Persistent: false
+  Skills:
+  - randomskill{skills=guardNPCdialogue1,guardNPCdialogue2,guardNPCdialogue3} @self ~onDamaged
+  - skill{s=guardNPCattack;sync=true} @self ~onAttack
+  - skill{s=guardNPCsheathsword} @self ~onDropCombat
+  - skill{s=guardNPCdrawsword} @self ~onEnterCombat	
+  - potion{type=INVISIBILITY;duration=130;level=0;p=false} @self ~onTimer:120
+  - skill{s=guardNPConspawn} @self ~onSpawn
+  - skill{s=guardNPCnight} @self ~onTimer:20
+  - skill{s=guardNPCtorchFX} @self ~onTimer:5
+  - skill{s=guardNPCday} @self ~onTimer:20
+  - model{mid=guardyellow;n=false;d=false;i=false} @self ~onSpawn
+  - model{mid=guardyellow;n=false;d=false;i=false} @self ~onLoad
+  
+#Q3TQlFNjZ2cIB3TsljdOZmMKpmWyoERNZlRENFeBpWTRpUMiFDSI1CMQZmdyI1bxgEMQVVV

@@ -1,0 +1,1029 @@
+Changetarget:
+  Cooldown: 0
+  Skills:
+  - runaitargetselector{target=clear}
+  - runaitargetselector{target=players}
+Cancelattack:
+  Skills:
+  - CancelEvent
+
+
+Mage_SLEEP:
+  Conditions:
+  - stance{s=Rest} true
+  Skills:
+  - setAI{AI=false} @self
+  - onDamaged{auraName=damageResist;d=40;cE=true;deflectProjectiles=true} @self
+
+Mage_WAKE:
+  Cooldown: 99999
+  Conditions:
+  - playerwithin{d=10} true
+  - stance{s=Rest} true
+  Skills:
+  - onDamaged{auraName=damageResist;d=76;cE=true;deflectProjectiles=true} @self
+  - state{s=start_combat;li=3;lo=5;speed=1} @self
+  - delay 20
+  - defaultstate{mid=boss_mage;type=idle;state=idle;speed=1} @self
+  - delay 20
+  - effect:sound{s=block.trial_spawner.ominous_activate;volume=1.5;pitch=<randomfloat.1.1to1.2>} @self
+  - delay 35
+  - setstance{stance=Walking} @self
+  - delay 1
+  - setAI{AI=true} @self
+
+
+Mage_LOOK:
+  Conditions:
+  - hasaura{n=PARRIED} false
+  - hasaura{n=AI_OFF} false
+  - stance{s=Rest} false
+  - hasAI true
+  Skills:
+  - look{headOnly=false;immediately=true;force=false;repeat=20;repeati=1} @target
+
+BOSS_BLOCK:
+  Skills:
+  - effect:sound{s=item.shield.block;volume=2;pitch=<randomfloat.0.8to0.9>}
+
+
+Mage_Dash:
+  Conditions:
+  - offgcd
+  - stance{s=Rest} false
+  - hasaura{n=PARRIED} false
+  Skills:
+  - randomskill{skills=Mage_Walk 30,Mage_Run 70}
+Mage_Walk:
+  Cooldown: 99999
+  Skills:
+  - setSkillCooldown{skill=Mage_Run;seconds=0} @self
+  - defaultstate{t=walk;s=walk;li=5;lo=5} @self
+  - setspeed{speed=0.6;type=walking} @self
+  - setstance{stance=Walking} @self
+Mage_Run:
+  Cooldown: 99999
+  Conditions:
+  - playerwithin{d=15} false
+  Skills:
+  - setSkillCooldown{skill=Mage_Walk;seconds=0} @self
+  - defaultstate{t=walk;s=run;li=5;lo=5} @self
+  - setspeed{speed=1.7;type=walking} @self
+  - setstance{stance=Running} @self
+Mage_QUICKSWITCH_TO_WALK:
+  Conditions:
+  - offgcd
+  - playerwithin{d=15} true
+  - stance{s=Running} true
+  - hasaura{n=PARRIED} false
+  Skills:
+  - setSkillCooldown{skill=Mage_Run;seconds=0} @self
+  - defaultstate{t=walk;s=walk;li=5;lo=5} @self
+  - setspeed{speed=0.6;type=walking} @self
+  - setstance{stance=Walking} @self
+
+
+BOSS_Mage_Flinch:
+  Cooldown: 12
+  Conditions:
+  - hasAura{aura=NOFLINCH} false
+  Skills:
+  - gcd{ticks=50}
+  - aura{auraName=FLINCHED;duration=50} @self
+  - setspeed{speed=0;type=walking} @self
+  - state{s=flinch;speed=1;lo=10} @self
+
+  - lunge{velocity=0.1;velocityY=0;repeat=7;repeatInterval=1} @forward{forward=-5;sideoffset=0}
+
+  - delay 8
+
+  - setAI{ai=false} @self
+
+  - delay 42
+
+  - setAI{ai=true} @self
+  - BodyRotation{mh=0;mb=75;player=true} @self
+  - setSkillCooldown{skill=Mage_Walk;seconds=0} @self
+  - skill{s=Mage_Walk;delay=1}
+
+
+BOSS_Mage_Stepdash:
+  Skills:
+  - randomskill{skills=BOSS_Mage_Stepdash_FRONT,BOSS_Mage_Stepdash_LEFT,BOSS_Mage_Stepdash_RIGHT,BOSS_Mage_Stepdash_BACK}
+BOSS_Mage_Stepdash_FRONT:
+  Cooldown: 1
+  Conditions:
+  - offgcd
+  - stance{s=Rest} false
+  - (targetwithin{d=7} true && targetnotwithin{d=3} true) true
+  Skills:
+  - gcd{ticks=10}
+  - state{s=dash_front;lo=5;speed=1} @self
+  - lunge{velocity=0.3;velocityY=0;repeat=8;repeatInterval=1} @forward{forward=5;sideoffset=0}
+  - effect:sound{s=item.armor.equip_leather;volume=2;pitch=0.7;delay=2} @self
+BOSS_Mage_Stepdash_LEFT:
+  Cooldown: 1
+  Conditions:
+  - offgcd
+  - stance{s=Rest} false
+  - targetwithin{d=5} true
+  Skills:
+  - gcd{ticks=10}
+  - state{s=dash_left;lo=5;speed=1} @self
+  - lunge{velocity=0.3;velocityY=0;repeat=8;repeatInterval=1} @forward{forward=0;sideoffset=-5}
+  - effect:sound{s=item.armor.equip_leather;volume=2;pitch=0.7;delay=2} @self
+BOSS_Mage_Stepdash_RIGHT:
+  Cooldown: 1
+  Conditions:
+  - offgcd
+  - stance{s=Rest} false
+  - targetwithin{d=5} true
+  Skills:
+  - gcd{ticks=10}
+  - state{s=dash_right;lo=5;speed=1} @self
+  - lunge{velocity=0.3;velocityY=0;repeat=8;repeatInterval=1} @forward{forward=0;sideoffset=5}
+  - effect:sound{s=item.armor.equip_leather;volume=2;pitch=0.7;delay=2} @self
+BOSS_Mage_Stepdash_BACK:
+  Cooldown: 1
+  Conditions:
+  - offgcd
+  - stance{s=Rest} false
+  - targetwithin{d=4} true
+  Skills:
+  - gcd{ticks=10}
+  - state{s=dash_back;lo=5;speed=1} @self
+  - lunge{velocity=0.3;velocityY=0;repeat=8;repeatInterval=1} @forward{forward=-5;sideoffset=0}
+  - effect:sound{s=item.armor.equip_leather;volume=2;pitch=0.7;delay=2} @self
+
+
+BOSS_Mage_REMOVESKILLAURA:
+  Skills:
+  - auraremove{aura=SKILL_NEXT} @self
+
+BOSS_Mage_SKILL_BA_P1:
+  Conditions:
+  - hasaura{n=SKILL_NEXT} castinstead BOSS_Mage_SKILL_SKILL_P1
+  Skills:
+  - randomskill{skills=BOSS_Sorcery_Combo_ST_1,BOSS_Sorcery_Combo_ST_2,BOSS_Sorcery_Combo_ST_3}
+  - skill{s=BOSS_Mage_SKILL_P1_SKILLNEXT} 0.17
+BOSS_Mage_SKILL_P1_SKILLNEXT:
+  Skills:
+  - aura{auraName=SKILL_NEXT;duration=30} @self
+  - setSkillCooldown{skill=BOSS_Mage_SKILL_SKILL_P1;seconds=0} @self
+
+BOSS_Mage_SKILL_BA_P2:
+  Conditions:
+  - hasaura{n=SKILL_NEXT} castinstead BOSS_Mage_SKILL_SKILL_P2
+  Skills:
+  - randomskill{skills=BOSS_Sorcery_Combo_ST_1,BOSS_Sorcery_Combo_ST_2,BOSS_Sorcery_Combo_ST_3,BOSS_Sorcery_Combo_ST_4}
+  - skill{s=BOSS_Mage_SKILL_P2_SKILLNEXT} 0.17
+BOSS_Mage_SKILL_P2_SKILLNEXT:
+  Skills:
+  - aura{auraName=SKILL_NEXT;duration=30} @self
+  - setSkillCooldown{skill=BOSS_Mage_SKILL_SKILL_P2;seconds=0} @self
+
+BOSS_Mage_SKILL_SKILL_P1:
+  Cooldown: 1
+  Skills:
+  - randomskill{fallbackskill=BOSS_Mage_REMOVESKILLAURA;skills=BOSS_Mana_Barrier,BOSS_Teleport_Strike,BOSS_Blazing_Barrage_1,BOSS_Cryo_Prison,BOSS_Hailpiercer_1}
+  - setSkillCooldown{skill=BOSS_Mage_SKILL_SKILL_P1;seconds=0;delay=5} @self 0.17
+BOSS_Mage_SKILL_SKILL_P2:
+  Cooldown: 1
+  Skills:
+  - randomskill{fallbackskill=BOSS_Mage_REMOVESKILLAURA;skills=BOSS_Mana_Barrier,BOSS_Teleport_Strike,BOSS_Blazing_Barrage_1,BOSS_Blazing_Barrage_1-2,BOSS_Cryo_Prison,BOSS_Hailpiercer_1-2,BOSS_Meteor_Of_Doom}
+  - setSkillCooldown{skill=BOSS_Mage_SKILL_SKILL_P2;seconds=0;delay=5} @self 0.17
+
+BOSS_Mage_SKILL_P1:
+  Skills:
+  - randomskill{skills=BOSS_Mage_SKILL_BA_P1,BOSS_Mage_SKILL_SKILL_P1}
+BOSS_Mage_SKILL_P2:
+  Skills:
+  - randomskill{skills=BOSS_Mage_SKILL_BA_P2,BOSS_Mage_SKILL_SKILL_P2}
+
+
+BOSS_Mana_Barrier:
+  Cooldown: 15
+  Conditions:
+  - offgcd
+  - stance{s=Walking}
+  - targetwithin{d=20} true
+  Skills:
+  - terminable{auraName=STOPSKILL;oS=BOSS_Mana_Barrier_SKILL;d=20;conditions=[ - hasaura{n=FLINCHED} true ]} @self
+
+BOSS_Mana_Barrier_SKILL:
+  Skills:
+  - BodyRotation{mh=0;mb=0;player=true} @self
+  - gcd{ticks=35}
+  - setspeed{speed=0;type=walking} @self
+  - state{s=mana_barrier;speed=1;lo=10} @self
+
+  - effect:sound{s=universal_sounds:samus.universal.move;volume=0.6;pitch=<random.float.1.1to1.2>} @self
+  - lunge{velocity=0;velocityY=0.2} @Forward{f=0;y=2;lockpitch=true;sideOffset=0}
+  - potion{type=LEVITATION;duration=8;level=2;hasParticles=false} @self
+  - lunge{velocity=0;velocityY=0.01;repeat=14;repeati=1;delay=8} @Forward{f=0;y=2;lockpitch=true;sideOffset=0}
+
+  - delay 18
+
+  - effect:sound{s=entity.ender_eye.death;volume=1;pitch=<random.float.0.9to1.1>} @self
+  - onDamaged{auraName=Mana_Barrier;c=3;oH=BOSS_Mana_Barrier_HIT;oE=BOSS_Mana_Barrier_END;cE=true;deflectProjectiles=false} @self
+
+  - orbital{aura=MB1;reversed=true;onTick=BOSS_Mana_Barrier_FX;r=0.8;points=30;i=1;duration=100;oy=1;rx=0;ry=0;rz=0;avx=0;avy=0;avz=0;cooldown=0.75} @self
+  - orbital{aura=MB2;reversed=true;startingpoint=15;onTick=BOSS_Mana_Barrier_FX;r=0.8;points=30;i=1;duration=100;oy=1;rx=0;ry=0;rz=0;avx=0;avy=0;avz=0;cooldown=0.75} @self
+  - orbital{aura=MB3;reversed=true;startingpoint=30;onTick=BOSS_Mana_Barrier_FX;r=0.8;points=30;i=1;duration=100;oy=1;rx=0;ry=0;rz=0;avx=0;avy=0;avz=0;cooldown=0.75} @self
+
+  - orbital{aura=MB4;onTick=BOSS_Mana_Barrier_FX;r=0.8;points=30;i=1;duration=100;oy=1.3;rx=0;ry=0;rz=0;avx=0;avy=0;avz=0;cooldown=0.75} @self
+  - orbital{aura=MB5;startingpoint=15;onTick=BOSS_Mana_Barrier_FX;r=0.8;points=30;i=1;duration=100;oy=1.3;rx=0;ry=0;rz=0;avx=0;avy=0;avz=0;cooldown=0.75} @self
+  - orbital{aura=MB6;startingpoint=30;onTick=BOSS_Mana_Barrier_FX;r=0.8;points=30;i=1;duration=100;oy=1.3;rx=0;ry=0;rz=0;avx=0;avy=0;avz=0;cooldown=0.75} @self
+
+  - orbital{aura=MB7;onTick=BOSS_Mana_Barrier_FX;r=0.8;points=30;i=1;duration=100;oy=0.7;rx=0;ry=0;rz=0;avx=0;avy=0;avz=0;cooldown=0.75} @self
+  - orbital{aura=MB8;startingpoint=15;onTick=BOSS_Mana_Barrier_FX;r=0.8;points=30;i=1;duration=100;oy=0.7;rx=0;ry=0;rz=0;avx=0;avy=0;avz=0;cooldown=0.75} @self
+  - orbital{aura=MB9;startingpoint=30;onTick=BOSS_Mana_Barrier_FX;r=0.8;points=30;i=1;duration=100;oy=0.7;rx=0;ry=0;rz=0;avx=0;avy=0;avz=0;cooldown=0.75} @self
+
+  - delay 17
+
+  - BodyRotation{mh=0;mb=75;player=true} @self
+  - setSkillCooldown{skill=Mage_Walk;seconds=0} @self
+  - skill{s=Mage_Walk;delay=1}
+
+BOSS_Mana_Barrier_FX:
+  Skills:
+  - effect:particles{p=dust_color_transition;color1=#84d8ff;color2=#7913ff;size=0.45;amount=2;hS=0.02;vS=0.02;speed=0} @origin
+
+BOSS_Mana_Barrier_HIT:
+  Skills:
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.mana_barrier_break;volume=0.5;pitch=<random.float.0.9to1.1>} @self
+
+BOSS_Mana_Barrier_END:
+  Skills:
+  - auraremove{aura=MB1} @self
+  - auraremove{aura=MB2} @self
+  - auraremove{aura=MB3} @self
+  - auraremove{aura=MB4} @self
+  - auraremove{aura=MB5} @self
+  - auraremove{aura=MB6} @self
+  - auraremove{aura=MB7} @self
+  - auraremove{aura=MB8} @self
+  - auraremove{aura=MB9} @self
+
+
+
+
+
+BOSS_Awakened_Mage_BURN:
+  TargetConditions:
+  - entitytype{t=ARMOR_STAND} false
+  - hasaura{n=FW_BURN} false
+  Skills:
+  - aura{auraName=FW_BURN;duration=<skill.burnduration> * 20}
+  - delay 1
+  - effect:sound{s=entity.player.hurt_on_fire;volume=0.6;pitch=1;repeat=<skill.burnduration> - 1;repeati=20} @TargetedTarget{conditions=[ - isLiving true - hasaura{n=FW_FREEZE} false - hasaura{n=FW_BURN} true ]}
+  - effect:sound{s=entity.generic.burn;volume=0.5;pitch=1.4;repeat=<skill.burnduration> - 1;repeati=20} @TargetedTarget{conditions=[ - isLiving true - hasaura{n=FW_FREEZE} false - hasaura{n=FW_BURN} true ]}
+  - basedamage{m=0.2;pkb=true;repeat=<skill.burnduration> - 1;repeati=20} @TargetedTarget{conditions=[ - isLiving true - hasaura{n=FW_FREEZE} false - hasaura{n=FW_BURN} true ]}
+  - ignite{ticks=<skill.burnduration> * 20}
+  - particles{p=small_flame;amount=10;hS=0.3;vS=0.7;y=1;size=1;speed=0.03;repeat=<skill.burnduration> - 1;repeati=20} @TargetedTarget{conditions=[ - isLiving true - hasaura{n=FW_FREEZE} false - hasaura{n=FW_BURN} true ]}
+BOSS_Awakened_Mage_FREEZE:
+  TargetConditions:
+  - entitytype{t=ARMOR_STAND} false
+  - hasaura{n=FW_FREEZE} false
+  Skills:
+  - effect:sound{s=block.glass.break;volume=1;pitch=1.2}
+  - stun{stopai=true;d=<skill.freezeduration> * 20;g=false;f=true;CancelOnTakeDamage=true;CancelOnDeath=true;noknockback=true}
+
+  - particles{p=block_crack;m=ICE;amount=15;hS=0.45;vS=0.9;y=1;size=1;speed=0.03;repeat=1;repeati=3}
+  - particles{p=snowflake;amount=8;hS=0.45;vS=0.9;y=1;size=1;speed=0.03;repeat=1;repeati=3}
+  - orbital{rotate=false;cancelontakedamage=true;oE=BOSS_FREEZE_BREAK;auraName=FW_FREEZE;bulletType=MOB;mob=VFX_AwakenedMage_Cryo_Prison_Cage;hr=0;vr=0;hp=false;hnp=false;r=0;points=1;i=1;duration=<skill.freezeduration> * 20;oy=1.3;rx=0;ry=0;rz=0;avx=0;avy=0;avz=0}
+
+  - auraremove{aura=FW_BURN}
+  - extinguish
+BOSS_FREEZE_BREAK:
+  Skills:
+  - damage{a=<skill.freezedamage>;pkb=true;hnp=true;hp=true}
+  - effect:sound{s=block.glass.break;volume=1;pitch=1.2}
+  - particles{p=block_crack;m=ICE;amount=15;hS=0.45;vS=0.9;y=1;size=1;speed=0.03;repeat=1;repeati=3}
+  - particles{p=snowflake;amount=8;hS=0.45;vS=0.9;y=1;size=1;speed=0.03;repeat=1;repeati=3}
+
+BOSS_Awakened_Mage_SLOW:
+  TargetConditions:
+  - entitytype{t=ARMOR_STAND} false
+  - hasaura{n=FW_SLOW} false
+  Skills:
+  - effect:sound{s=block.respawn_anchor.deplete;volume=1;pitch=1.2}
+  - potion{type=SLOW;duration=<skill.slowduration> * 20;level=1;hasParticles=false} @TargetedTarget{conditions=[ - isLiving true ]}
+
+  - particles{p=block_crack;m=ICE;amount=10;hS=0.4;vS=0.1;y=0.1;size=0.7;speed=0.03;repeat=(<skill.slowduration> * 4) - 1;repeati=5} @TargetedTarget{conditions=[ - isLiving true ]}
+
+
+
+
+BOSS_Sorcery_Combo_ST_1:
+  Cooldown: 5
+  Conditions:
+  - offgcd
+  - stance{s=Walking}
+  - targetwithin{d=20} true
+  Skills:
+  - terminable{auraName=STOPSKILL;oS=BOSS_Sorcery_Combo_ST_1_SKILL;d=20;conditions=[ - hasaura{n=FLINCHED} true ]} @self
+
+BOSS_Sorcery_Combo_ST_1_SKILL:
+  Skills:
+  - BodyRotation{mh=0;mb=0;player=true} @self
+  - gcd{ticks=20}
+  - setspeed{speed=0;type=walking} @self
+  - state{s=c1;speed=1;lo=10} @self
+
+  - look{force=true;repeat=10;repeati=1} @target #LOCKON
+
+  - delay 7
+
+  - skill{s=BOSS_Sorcery_Combo_ST_1_SHOOT}
+
+  - delay 13
+
+  - BodyRotation{mh=0;mb=75;player=true} @self
+  - setSkillCooldown{skill=Mage_Walk;seconds=0} @self
+  - skill{s=Mage_Walk;delay=1}
+
+BOSS_Sorcery_Combo_ST_1_SHOOT:
+  Skills:
+  - projectile{bmd=true;bulletType=MOB;mob=VFX_AwakenedMage_Fireball;oH=BOSS_Sorcery_Combo_DAMAGE_D;ohb=BOSS_Sorcery_Combo_DAMAGE_D;v=21;i=1;hR=1;vR=1;mr=30;hnp=false;hO=0;sE=true;sB=true;hs=false;hfs=0;sfo=0;syo=0;tyo=0;sso=0;fo=true;hitConditions=[- isLiving true];byo=0;drawhitbox=false;ham=true} @target
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.fire_ball;volume=1;pitch=<random.float.0.9to1.1>} @forward{f=1;y=0}
+BOSS_Sorcery_Combo_DAMAGE_D:
+  Cooldown: 0.001
+  Skills:
+  - skill{s=BOSS_Sorcery_Combo_DAMAGE_DD} @PlayersNearOrigin{r=3;limit=5;sort=NEAREST}
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.fire_explode;volume=0.7;pitch=<random.float.0.9to1.1>} @origin
+  - summon{type=VFX_AwakenedMage_Fireball_Explosion_FULL;amount=1;radius=0;yRadius=0;onSurface=true} @origin
+  - particles{p=campfire_cosy_smoke;amount=4;hS=0.3;vS=0.3;y=0;size=1;speed=0.05} @origin
+BOSS_Sorcery_Combo_DAMAGE_DD:
+  Skills:
+  - skill{s=BOSS_Sorcery_Combo_DAMAGE} @TargetedTarget{conditions=[ - isLiving true ]}
+BOSS_Sorcery_Combo_DAMAGE:
+  TargetConditions:
+  - isblocking castinstead BOSS_BLOCK
+  Skills:
+  - basedamage{m=1;pkb=true}
+  - projectile{targetisorigin=true;bulletType=MOB;mob=VFX_AwakenedMage_Impact;v=0;i=1;hR=0;vR=0;mr=2;hnp=false;hO=0;sE=false;sB=false;hs=false;hfs=0;sfo=0;syo=1.2;tyo=1.2;sso=0;fo=true;byo=0;ham=true}
+  - effect:sound{s=universal_sounds:samus.universal.hit_impact_thud;volume=0.45;pitch=<random.float.1.1to1.2>} @self
+  - skill{s=BOSS_Awakened_Mage_BURN;burnduration=3} 1
+
+
+
+
+
+BOSS_Sorcery_Combo_ST_2:
+  Cooldown: 5
+  Conditions:
+  - offgcd
+  - stance{s=Walking}
+  - targetwithin{d=20} true
+  Skills:
+  - terminable{auraName=STOPSKILL;oS=BOSS_Sorcery_Combo_ST_2_SKILL;d=20;conditions=[ - hasaura{n=FLINCHED} true ]} @self
+
+BOSS_Sorcery_Combo_ST_2_SKILL:
+  Skills:
+  - BodyRotation{mh=0;mb=0;player=true} @self
+  - gcd{ticks=20}
+  - setspeed{speed=0;type=walking} @self
+  - state{s=c2;speed=1;lo=10} @self
+
+  - look{force=true;repeat=10;repeati=1} @target #LOCKON
+
+  - delay 7
+
+  - skill{s=BOSS_Sorcery_Combo_ST_1_SHOOT}
+
+  - delay 13
+
+  - BodyRotation{mh=0;mb=75;player=true} @self
+  - setSkillCooldown{skill=Mage_Walk;seconds=0} @self
+  - skill{s=Mage_Walk;delay=1}
+
+
+
+
+BOSS_Sorcery_Combo_ST_3:
+  Cooldown: 7
+  Conditions:
+  - offgcd
+  - stance{s=Walking}
+  - targetwithin{d=10} true
+  Skills:
+  - terminable{auraName=STOPSKILL;oS=BOSS_Sorcery_Combo_ST_3_SKILL;d=38;conditions=[ - hasaura{n=FLINCHED} true ]} @self
+
+BOSS_Sorcery_Combo_ST_3_SKILL:
+  Skills:
+  - BodyRotation{mh=0;mb=0;player=true} @self
+  - gcd{ticks=38}
+  - setspeed{speed=0;type=walking} @self
+  - state{s=c3;speed=1;lo=10} @self
+
+  - delay 21
+
+  - skill{s=BOSS_Sorcery_Combo_GLACIAL}
+
+  - delay 17
+
+  - BodyRotation{mh=0;mb=75;player=true} @self
+  - setSkillCooldown{skill=Mage_Walk;seconds=0} @self
+  - skill{s=Mage_Walk;delay=1}
+
+BOSS_Sorcery_Combo_GLACIAL:
+  Skills:
+  - summon{type=BOSS_VFX_AwakenedMage_Glacial_Spikes;amount=1;radius=0;yRadius=0;onSurface=false} @forward{f=0.5;y=0.7}
+  - skill{s=BOSS_Sorcery_Combo_GLACIAL_PRO} @target
+BOSS_Sorcery_Combo_GLACIAL_PRO:
+  Skills:
+  - projectile{delay=12;bmd=true;onHit=BOSS_Sorcery_Combo_GLACIAL_DAMAGE_D;v=25;i=1;hR=0.6;vR=0.6;mr=8;hnp=false;hO=-45;sE=false;sB=true;hs=false;hfs=0;sfo=0;syo=0;tyo=0;sso=0;fo=true;hitConditions=[- isLiving true];byo=0;drawhitbox=false;ham=true}
+  - projectile{delay=9;bmd=true;onHit=BOSS_Sorcery_Combo_GLACIAL_DAMAGE_D;v=25;i=1;hR=0.6;vR=0.6;mr=8;hnp=false;hO=-22.5;sE=false;sB=true;hs=false;hfs=0;sfo=0;syo=0;tyo=0;sso=0;fo=true;hitConditions=[- isLiving true];byo=0;drawhitbox=false;ham=true}
+  - projectile{delay=6;bmd=true;onHit=BOSS_Sorcery_Combo_GLACIAL_DAMAGE_D;v=25;i=1;hR=0.6;vR=0.6;mr=8;hnp=false;hO=0;sE=false;sB=true;hs=false;hfs=0;sfo=0;syo=0;tyo=0;sso=0;fo=true;hitConditions=[- isLiving true];byo=0;drawhitbox=false;ham=true}
+  - projectile{delay=3;bmd=true;onHit=BOSS_Sorcery_Combo_GLACIAL_DAMAGE_D;v=25;i=1;hR=0.6;vR=0.6;mr=8;hnp=false;hO=22.5;sE=false;sB=true;hs=false;hfs=0;sfo=0;syo=0;tyo=0;sso=0;fo=true;hitConditions=[- isLiving true];byo=0;drawhitbox=false;ham=true}
+  - projectile{delay=0;bmd=true;onHit=BOSS_Sorcery_Combo_GLACIAL_DAMAGE_D;v=25;i=1;hR=0.6;vR=0.6;mr=8;hnp=false;hO=45;sE=false;sB=true;hs=false;hfs=0;sfo=0;syo=0;tyo=0;sso=0;fo=true;hitConditions=[- isLiving true];byo=0;drawhitbox=false;ham=true}
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.glacial_spikes_shoot;volume=1;pitch=<random.float.0.9to1.1>;repeat=4;repeati=3} @self
+
+BOSS_Sorcery_Combo_GLACIAL_DAMAGE_D:
+  Cooldown: 0.001
+  Skills:
+  - skill{s=BOSS_Sorcery_Combo_GLACIAL_DAMAGE_DD} @PlayersNearOrigin{r=3;limit=3;sort=NEAREST}
+BOSS_Sorcery_Combo_GLACIAL_DAMAGE_DD:
+  Skills:
+  - skill{s=BOSS_Sorcery_Combo_GLACIAL_DAMAGE} @TargetedTarget{conditions=[ - isLiving true - hasaura{aura=immunedelay} false ]}
+BOSS_Sorcery_Combo_GLACIAL_DAMAGE:
+  TargetConditions:
+  - isblocking castinstead BOSS_BLOCK
+  Skills:
+  - basedamage{m=1;pkb=true}
+  - projectile{targetisorigin=true;bulletType=MOB;mob=VFX_AwakenedMage_Impact;v=0;i=1;hR=0;vR=0;mr=2;hnp=false;hO=0;sE=false;sB=false;hs=false;hfs=0;sfo=0;syo=1.2;tyo=1.2;sso=0;fo=true;byo=0;ham=true}
+  - effect:sound{s=universal_sounds:samus.universal.hit_impact_thud;volume=0.45;pitch=<random.float.1.1to1.2>} @self
+  - skill{s=BOSS_Awakened_Mage_SLOW;slowduration=2} 1
+
+
+
+
+BOSS_Sorcery_Combo_ST_4:
+  Cooldown: 5
+  Conditions:
+  - offgcd
+  - stance{s=Walking}
+  - targetwithin{d=20} true
+  Skills:
+  - terminable{auraName=STOPSKILL;oS=BOSS_Sorcery_Combo_ST_4_SKILL;d=26;conditions=[ - hasaura{n=FLINCHED} true ]} @self
+
+BOSS_Sorcery_Combo_ST_4_SKILL:
+  Skills:
+  - BodyRotation{mh=0;mb=0;player=true} @self
+  - gcd{ticks=26}
+  - setspeed{speed=0;type=walking} @self
+  - state{s=c4;speed=1;lo=10} @self
+
+  - delay 15
+
+  - skill{s=BOSS_Sorcery_Combo_THUNDERSTRIKE}
+
+  - delay 11
+
+  - BodyRotation{mh=0;mb=75;player=true} @self
+  - setSkillCooldown{skill=Mage_Walk;seconds=0} @self
+  - skill{s=Mage_Walk;delay=1}
+
+BOSS_Sorcery_Combo_THUNDERSTRIKE:
+  Skills:
+  - summon{type=VFX_AwakenedMage_Thunder_Strike1;amount=1;radius=0;yRadius=0;onSurface=true} @targetlocation
+  - summon{type=VFX_AwakenedMage_Thunder_Strike2;amount=1;radius=0;yRadius=0;onSurface=true;delay=2} @targetlocation
+  - summon{type=VFX_AwakenedMage_Thunder_Strike3;amount=1;radius=0;yRadius=0;onSurface=true;delay=1} @targetlocation
+  - summon{type=VFX_AwakenedMage_Rupture_Small;amount=1;radius=0;yRadius=0;onSurface=true;delay=2} @targetlocation
+  - summon{type=VFX_AwakenedMage_Rubbles_Small;amount=1;radius=0;yRadius=0;onSurface=true;delay=2} @targetlocation
+  - particles{p=Campfire_Cosy_Smoke;amount=7;hS=1;vS=0.1;y=0;size=1;speed=0.07;delay=2} @targetlocation
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.thunder_strike;volume=1;pitch=<random.float.0.9to1.1>;delay=1} @targetlocation
+  - effect:sound{s=universal_sounds:samus.universal.rupture_quick;volume=0.7;pitch=<random.float.0.9to1.1>;delay=3} @targetlocation
+  - skill{s=BOSS_Sorcery_Combo_THUNDERSTRIKE_DAMAGE_DD;delay=2;origin=@targetlocation} @PlayersNearOrigin{r=5;limit=7;sort=NEAREST}
+BOSS_Sorcery_Combo_THUNDERSTRIKE_DAMAGE_DD:
+  Skills:
+  - skill{s=BOSS_Sorcery_Combo_THUNDERSTRIKE_DAMAGE} @TargetedTarget{conditions=[ - isLiving true ]}
+BOSS_Sorcery_Combo_THUNDERSTRIKE_DAMAGE:
+  TargetConditions:
+  - isblocking castinstead BOSS_BLOCK
+  Skills:
+  - basedamage{m=1;pkb=true}
+  - projectile{targetisorigin=true;bulletType=MOB;mob=VFX_AwakenedMage_Impact;v=0;i=1;hR=0;vR=0;mr=2;hnp=false;hO=0;sE=false;sB=false;hs=false;hfs=0;sfo=0;syo=1.2;tyo=1.2;sso=0;fo=true;byo=0;ham=true}
+  - effect:sound{s=universal_sounds:samus.universal.hit_impact_thud;volume=0.45;pitch=<random.float.1.1to1.2>} @self
+
+
+
+BOSS_Teleport_Strike:
+  Cooldown: 15
+  Conditions:
+  - offgcd
+  - stance{s=Walking}
+  - targetwithin{d=25} true
+  Skills:
+  - terminable{auraName=STOPSKILL;oS=BOSS_Teleport_Strike_SKILL;d=40;conditions=[ - hasaura{n=FLINCHED} true ]} @self
+
+BOSS_Teleport_Strike_SKILL:
+  Skills:
+  - BodyRotation{mh=0;mb=0;player=true} @self
+  - gcd{ticks=40}
+  - setspeed{speed=0;type=walking} @self
+  - state{s=teleport_strike;speed=1;li=3;lo=10} @self
+
+  - delay 3
+  - delay 18
+
+  - skill{s=BOSS_Teleport_Strike_CAST}
+
+  - delay 19
+
+  - BodyRotation{mh=0;mb=75;player=true} @self
+  - setSkillCooldown{skill=Mage_Walk;seconds=0} @self
+  - skill{s=Mage_Walk;delay=1}
+
+
+BOSS_Teleport_Strike_CAST:
+  Skills:
+  - summon{type=VFX_AwakenedMage_Thunder_Teleport;amount=1;radius=0;yRadius=0;onSurface=false} @self
+
+  - delay 1
+
+  - teleport{spreadh=5;spreadv=0} @target
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.thunder_teleport;volume=1;pitch=<random.float.0.9to1.1>;delay=1} @self
+
+  - delay 4
+
+  - summon{type=VFX_AwakenedMage_Thunder_Teleport;amount=1;radius=0;yRadius=0;onSurface=false} @self
+  - summon{type=VFX_AwakenedMage_Thunder_Explosion;amount=1;radius=0;yRadius=0;onSurface=false} @self
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.thunder_strike;volume=1;pitch=<random.float.0.6to0.8>} @self
+  - skill{s=BOSS_Sorcery_Combo_Teleport_Strike_DAMAGE_DD} @PIR{r=5;limit=7;sort=NEAREST}
+BOSS_Sorcery_Combo_Teleport_Strike_DAMAGE_DD:
+  Skills:
+  - skill{s=BOSS_Sorcery_Combo_Teleport_Strike_DAMAGE} @TargetedTarget{conditions=[ - isLiving true ]}
+BOSS_Sorcery_Combo_Teleport_Strike_DAMAGE:
+  TargetConditions:
+  - isblocking castinstead BOSS_BLOCK
+  Skills:
+  - basedamage{m=1;pkb=true}
+  - projectile{targetisorigin=true;bulletType=MOB;mob=VFX_AwakenedMage_Impact;v=0;i=1;hR=0;vR=0;mr=2;hnp=false;hO=0;sE=false;sB=false;hs=false;hfs=0;sfo=0;syo=1.2;tyo=1.2;sso=0;fo=true;byo=0;ham=true}
+  - effect:sound{s=universal_sounds:samus.universal.hit_impact_thud;volume=0.45;pitch=<random.float.1.1to1.2>} @self
+  - stun{d=40;f=true;CancelOnTakeDamage=false;CancelOnDeath=true}
+  - orbital{onTick=BOSS_Sorcery_Combo_Teleport_Strike_STUN_FX;r=0.5;points=22;i=1;duration=40;oy=2.3;rx=0;ry=0;rz=0;avx=0;avy=0;avz=0}
+BOSS_Sorcery_Combo_Teleport_Strike_STUN_FX:
+  Skills:
+  - particles{p=crit;amount=1;hS=0;vS=0;y=0;size=0.4;speed=0} @origin
+
+
+
+BOSS_Blazing_Barrage_1:
+  Cooldown: 15
+  Conditions:
+  - offgcd
+  - stance{s=Walking}
+  - targetwithin{d=20} true
+  Skills:
+  - terminable{auraName=STOPSKILL;oS=BOSS_Blazing_Barrage_1_SKILL;d=55;conditions=[ - hasaura{n=FLINCHED} true ]} @self
+
+BOSS_Blazing_Barrage_1_SKILL:
+  Skills:
+  - BodyRotation{mh=0;mb=0;player=true} @self
+  - gcd{ticks=55}
+  - setspeed{speed=0;type=walking} @self
+  - state{s=blazing_barrage1;speed=1;li=3;lo=10} @self
+
+  - delay 3
+
+  - look{force=true;repeat=30;repeati=1} @target #LOCKON
+
+  - delay 15
+
+  - skill{s=BOSS_Blazing_Barrage_CAST}
+
+  - delay 35
+
+  - BodyRotation{mh=0;mb=75;player=true} @self
+  - setSkillCooldown{skill=Mage_Walk;seconds=0} @self
+  - skill{s=Mage_Walk;delay=1}
+
+
+
+BOSS_Blazing_Barrage_1-2:
+  Cooldown: 15
+  Conditions:
+  - offgcd
+  - stance{s=Walking}
+  - targetwithin{d=20} true
+  Skills:
+  - terminable{auraName=STOPSKILL;oS=BOSS_Blazing_Barrage_1-2_SKILL;d=100;conditions=[ - hasaura{n=FLINCHED} true ]} @self
+
+BOSS_Blazing_Barrage_1-2_SKILL:
+  Skills:
+  - BodyRotation{mh=0;mb=0;player=true} @self
+  - gcd{ticks=100}
+  - setspeed{speed=0;type=walking} @self
+  - state{s=blazing_barrage1;speed=1;li=3} @self
+
+  - delay 3
+
+  - look{force=true;repeat=30;repeati=1} @target #LOCKON
+
+  - delay 15
+
+  - skill{s=BOSS_Blazing_Barrage_CAST}
+
+  - delay 31
+
+  - state{s=blazing_barrage2;speed=1;lo=10} @self
+
+  - skill{s=BOSS_Blazing_Barrage_CAST2}
+
+  - delay 50
+
+  - BodyRotation{mh=0;mb=75;player=true} @self
+  - setSkillCooldown{skill=Mage_Walk;seconds=0} @self
+  - skill{s=Mage_Walk;delay=1}
+BOSS_Blazing_Barrage_CAST:
+  Skills:
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.fire_circle;volume=0.7;pitch=<random.float.0.9to1.1>} @self
+  - orbital{auraName=VFX_AwakenedMage_FireCircle1;bulletType=MOB;mob=VFX_AwakenedMage_FireCircle1;hr=1;vr=1;hp=false;hnp=false;r=0;points=1;i=1;duration=28;oy=2.4;rx=0;ry=0;rz=0;avx=0;avy=0;avz=0} @self
+  - skill{s=BOSS_Blazing_Barrage_SHOOT_PRO1;origin=@SelfEyeLocation{fo=-0.5;yo=-0.65};delay=4} @forward{f=12;uel=true;lockpitch=true}
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.fire_ball;volume=1;pitch=<random.float.0.9to1.1>} @forward{f=1;y=0}
+
+  - delay 3
+
+  - orbital{auraName=VFX_AwakenedMage_FireCircle2;bulletType=MOB;mob=VFX_AwakenedMage_FireCircle2;hr=1;vr=1;hp=false;hnp=false;r=0;points=1;i=1;duration=28;oy=2.4;rx=0;ry=0;rz=0;avx=0;avy=0;avz=0} @self
+  - skill{s=BOSS_Blazing_Barrage_SHOOT_PRO2;origin=@SelfEyeLocation{fo=-0.5;yo=-0.65};delay=4} @forward{f=12;uel=true;lockpitch=true}
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.fire_ball;volume=1;pitch=<random.float.0.9to1.1>} @forward{f=1;y=0}
+
+  - delay 3
+
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.fire_circle;volume=0.7;pitch=<random.float.0.9to1.1>} @self
+  - orbital{auraName=VFX_AwakenedMage_FireCircle3;bulletType=MOB;mob=VFX_AwakenedMage_FireCircle3;hr=1;vr=1;hp=false;hnp=false;r=0;points=1;i=1;duration=28;oy=2.4;rx=0;ry=0;rz=0;avx=0;avy=0;avz=0} @self
+  - skill{s=BOSS_Blazing_Barrage_SHOOT_PRO3;origin=@SelfEyeLocation{fo=-0.5;yo=-0.65};delay=4} @forward{f=12;uel=true;lockpitch=true}
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.fire_ball;volume=1;pitch=<random.float.0.9to1.1>} @forward{f=1;y=0}
+
+  - delay 3
+
+  - orbital{auraName=VFX_AwakenedMage_FireCircle4;bulletType=MOB;mob=VFX_AwakenedMage_FireCircle4;hr=1;vr=1;hp=false;hnp=false;r=0;points=1;i=1;duration=28;oy=2.4;rx=0;ry=0;rz=0;avx=0;avy=0;avz=0} @self
+  - skill{s=BOSS_Blazing_Barrage_SHOOT_PRO4;origin=@SelfEyeLocation{fo=-0.5;yo=-0.65};delay=4} @forward{f=12;uel=true;lockpitch=true}
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.fire_ball;volume=1;pitch=<random.float.0.9to1.1>} @forward{f=1;y=0}
+
+  - delay 3
+
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.fire_circle;volume=0.7;pitch=<random.float.0.9to1.1>} @self
+  - orbital{auraName=VFX_AwakenedMage_FireCircle5;bulletType=MOB;mob=VFX_AwakenedMage_FireCircle5;hr=1;vr=1;hp=false;hnp=false;r=0;points=1;i=1;duration=28;oy=3.5;rx=0;ry=0;rz=0;avx=0;avy=0;avz=0} @self
+  - skill{s=BOSS_Blazing_Barrage_SHOOT_PRO5;origin=@SelfEyeLocation{fo=-0.5;yo=0.55};delay=4} @forward{f=12;uel=true;lockpitch=true}
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.fire_ball;volume=1;pitch=<random.float.0.9to1.1>} @forward{f=1;y=0}
+
+  - delay 3
+
+  - orbital{auraName=VFX_AwakenedMage_FireCircle6;bulletType=MOB;mob=VFX_AwakenedMage_FireCircle6;hr=1;vr=1;hp=false;hnp=false;r=0;points=1;i=1;duration=28;oy=3.5;rx=0;ry=0;rz=0;avx=0;avy=0;avz=0} @self
+  - skill{s=BOSS_Blazing_Barrage_SHOOT_PRO6;origin=@SelfEyeLocation{fo=-0.5;yo=0.55};delay=4} @forward{f=12;uel=true;lockpitch=true}
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.fire_ball;volume=1;pitch=<random.float.0.9to1.1>} @forward{f=1;y=0}
+
+
+BOSS_Blazing_Barrage_CAST2:
+  Skills:
+  - summon{type=VFX_AwakenedMage_Fireblast;amount=1;radius=0;yRadius=0;onSurface=true} @self
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.fire_circle;volume=1;pitch=<random.float.0.5to0.6>} @forward{f=2;y=0}
+
+  - delay 30
+
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.fire_blast;volume=1;pitch=<random.float.0.9to1.1>} @forward{f=2;y=0}
+  - skill{s=BOSS_FIREBLAST_PRO;origin=@SelfEyeLocation{fo=-0.5;yo=-0.2}} @forward{f=12;uel=true}
+
+BOSS_FIREBLAST_PRO:
+  Skills:
+  - projectile{bmd=true;oT=BOSS_FIREBLAST_PRO_T;onHit=BOSS_FIREBLAST_PRO_DAMAGE_D;v=25;i=1;hR=2.3;vR=1.3;mr=8;hnp=true;hO=0;sE=false;sB=true;hs=false;hfs=0;sfo=0;syo=0;tyo=0;sso=0;fo=true;hitConditions=[- isLiving true];byo=0;drawhitbox=false;ham=true}
+BOSS_FIREBLAST_PRO_T:
+  Cooldown: 0.07
+  Skills:
+  - particles{p=campfire_cosy_smoke;amount=6;hS=0.6;vS=0.3;y=0;size=1;speed=0.1} @origin
+  - particles{p=small_flame;amount=15;hS=0.6;vS=0.3;y=0;size=1;speed=0.1} @origin
+BOSS_FIREBLAST_PRO_DAMAGE_D:
+  Cooldown: 0.001
+  Skills:
+  - skill{s=BOSS_FIREBLAST_PRO_DAMAGE_DD} @PlayersNearOrigin{r=4;limit=7;sort=NEAREST}
+BOSS_FIREBLAST_PRO_DAMAGE_DD:
+  Skills:
+  - skill{s=BOSS_FIREBLAST_PRO_DAMAGE} @TargetedTarget{conditions=[ - isLiving true ]}
+BOSS_FIREBLAST_PRO_DAMAGE:
+  TargetConditions:
+  - isblocking castinstead BOSS_BLOCK
+  Skills:
+  - basedamage{m=1;pkb=true}
+  - projectile{targetisorigin=true;bulletType=MOB;mob=VFX_AwakenedMage_Impact;v=0;i=1;hR=0;vR=0;mr=2;hnp=false;hO=0;sE=false;sB=false;hs=false;hfs=0;sfo=0;syo=1.2;tyo=1.2;sso=0;fo=true;byo=0;ham=true}
+  - effect:sound{s=universal_sounds:samus.universal.hit_impact_thud;volume=0.45;pitch=<random.float.1.1to1.2>} @self
+  - skill{s=BOSS_Awakened_Mage_BURN;burnduration=5} 1
+
+
+
+BOSS_Blazing_Barrage_TICK:
+  Skills:
+  - modifyProjectile{trait=VELOCITY;action=MULTIPLY;value=1.3}
+
+BOSS_Blazing_Barrage_SHOOT_PRO1:
+  Skills:
+  - projectile{oT=BOSS_Blazing_Barrage_TICK;bmd=true;bulletType=MOB;mob=VFX_AwakenedMage_Fireball2;oH=BOSS_Blazing_Barrage_DAMAGE_D;ohb=BOSS_Blazing_Barrage_DAMAGE_D;v=5;i=1;hR=1;vR=1;mr=30;hnp=true;hO=-2;sE=true;sB=true;hs=false;hfs=0;sfo=-0.4;syo=0;tyo=0;sso=-1.05;fo=true;hitConditions=[- isLiving true];byo=0;drawhitbox=false;ham=true}
+BOSS_Blazing_Barrage_SHOOT_PRO2:
+  Skills:
+  - projectile{oT=BOSS_Blazing_Barrage_TICK;bmd=true;bulletType=MOB;mob=VFX_AwakenedMage_Fireball3;oH=BOSS_Blazing_Barrage_DAMAGE_D;ohb=BOSS_Blazing_Barrage_DAMAGE_D;v=5;i=1;hR=1;vR=1;mr=30;hnp=true;hO=2;sE=true;sB=true;hs=false;hfs=0;sfo=-0.4;syo=0;tyo=0;sso=1.05;fo=true;hitConditions=[- isLiving true];byo=0;drawhitbox=false;ham=true}
+BOSS_Blazing_Barrage_SHOOT_PRO3:
+  Skills:
+  - projectile{oT=BOSS_Blazing_Barrage_TICK;bmd=true;bulletType=MOB;mob=VFX_AwakenedMage_Fireball2;oH=BOSS_Blazing_Barrage_DAMAGE_D;ohb=BOSS_Blazing_Barrage_DAMAGE_D;v=5;i=1;hR=1;vR=1;mr=30;hnp=true;hO=-2;sE=true;sB=true;hs=false;hfs=0;sfo=-0.4;syo=0;tyo=0;sso=-3.15;fo=true;hitConditions=[- isLiving true];byo=0;drawhitbox=false;ham=true}
+BOSS_Blazing_Barrage_SHOOT_PRO4:
+  Skills:
+  - projectile{oT=BOSS_Blazing_Barrage_TICK;bmd=true;bulletType=MOB;mob=VFX_AwakenedMage_Fireball3;oH=BOSS_Blazing_Barrage_DAMAGE_D;ohb=BOSS_Blazing_Barrage_DAMAGE_D;v=5;i=1;hR=1;vR=1;mr=30;hnp=true;hO=2;sE=true;sB=true;hs=false;hfs=0;sfo=-0.4;syo=0;tyo=0;sso=3.15;fo=true;hitConditions=[- isLiving true];byo=0;drawhitbox=false;ham=true}
+BOSS_Blazing_Barrage_SHOOT_PRO5:
+  Skills:
+  - projectile{oT=BOSS_Blazing_Barrage_TICK;bmd=true;bulletType=MOB;mob=VFX_AwakenedMage_Fireball2;oH=BOSS_Blazing_Barrage_DAMAGE_D;ohb=BOSS_Blazing_Barrage_DAMAGE_D;v=5;i=1;hR=1;vR=1;mr=30;hnp=true;hO=-2;sE=true;sB=true;hs=false;hfs=0;sfo=-0.4;syo=0;tyo=0;sso=-1.55;fo=true;hitConditions=[- isLiving true];byo=0;drawhitbox=false;ham=true}
+BOSS_Blazing_Barrage_SHOOT_PRO6:
+  Skills:
+  - projectile{oT=BOSS_Blazing_Barrage_TICK;bmd=true;bulletType=MOB;mob=VFX_AwakenedMage_Fireball3;oH=BOSS_Blazing_Barrage_DAMAGE_D;ohb=BOSS_Blazing_Barrage_DAMAGE_D;v=5;i=1;hR=1;vR=1;mr=30;hnp=true;hO=2;sE=true;sB=true;hs=false;hfs=0;sfo=-0.4;syo=0;tyo=0;sso=1.55;fo=true;hitConditions=[- isLiving true];byo=0;drawhitbox=false;ham=true}
+
+
+
+BOSS_Blazing_Barrage_DAMAGE_D:
+  Cooldown: 0.001
+  Skills:
+  - skill{s=BOSS_Blazing_Barrage_DAMAGE_DD} @PlayersNearOrigin{r=3;limit=3;sort=NEAREST}
+  - summon{type=VFX_AwakenedMage_Fireball_Explosion_FULL;amount=1;radius=0;yRadius=0;onSurface=true} @origin
+  - particles{p=campfire_cosy_smoke;amount=4;hS=0.3;vS=0.3;y=0;size=1;speed=0.05} @origin
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.fire_explode;volume=0.7;pitch=<random.float.0.9to1.1>} @origin
+BOSS_Blazing_Barrage_DAMAGE_DD:
+  Skills:
+  - skill{s=BOSS_Blazing_Barrage_DAMAGE} @TargetedTarget{conditions=[ - isLiving true ]}
+BOSS_Blazing_Barrage_DAMAGE:
+  TargetConditions:
+  - isblocking castinstead BOSS_BLOCK
+  Skills:
+  - basedamage{m=1;pkb=true}
+  - projectile{targetisorigin=true;bulletType=MOB;mob=VFX_AwakenedMage_Impact;v=0;i=1;hR=0;vR=0;mr=2;hnp=false;hO=0;sE=false;sB=false;hs=false;hfs=0;sfo=0;syo=1.2;tyo=1.2;sso=0;fo=true;byo=0;ham=true}
+  - effect:sound{s=universal_sounds:samus.universal.hit_impact_thud;volume=0.45;pitch=<random.float.1.1to1.2>} @self
+  - skill{s=BOSS_Awakened_Mage_BURN;burnduration=5} 1
+
+
+
+BOSS_Cryo_Prison:
+  Cooldown: 18
+  Conditions:
+  - offgcd
+  - stance{s=Walking}
+  - targetwithin{d=25} true
+  Skills:
+  - terminable{auraName=STOPSKILL;oS=BOSS_Cryo_Prison_SKILL;d=45;conditions=[ - hasaura{n=FLINCHED} true ]} @self
+
+BOSS_Cryo_Prison_SKILL:
+  Skills:
+  - BodyRotation{mh=0;mb=0;player=true} @self
+  - gcd{ticks=45}
+  - setspeed{speed=0;type=walking} @self
+  - state{s=cryo_prison;speed=1;li=3;lo=10} @self
+
+  - delay 3
+  - delay 25
+
+  - skill{s=BOSS_Sorcery_Combo_Cryo_Prison_PRO_OHB}
+
+  - delay 15
+
+  - BodyRotation{mh=0;mb=75;player=true} @self
+  - setSkillCooldown{skill=Mage_Walk;seconds=0} @self
+  - skill{s=Mage_Walk;delay=1}
+
+BOSS_Sorcery_Combo_Cryo_Prison_PRO_OHB:
+  Skills:
+  - summon{type=VFX_AwakenedMage_Cryo_Prison;amount=1;radius=0;yRadius=0;onSurface=true} @targetlocation
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.ice_charge;volume=1;pitch=<random.float.0.7to0.8>} @forward{f=3;y=0}
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.ice_spike_creation;volume=0.8;pitch=<random.float.0.7to0.8>;delay=24} @targetlocation
+  - particles{p=snowflake;amount=40;hS=3.5;vS=2;y=1.5;size=1;speed=0.07;delay=24} @targetlocation
+  - skill{s=BOSS_Sorcery_Combo_Cryo_Prison_DAMAGE_DD;delay=24;origin=@targetlocation} @PlayersNearOrigin{r=5;limit=15;sort=NEAREST}
+BOSS_Sorcery_Combo_Cryo_Prison_DAMAGE_DD:
+  Skills:
+  - skill{s=BOSS_Sorcery_Combo_Cryo_Prison_DAMAGE} @TargetedTarget{conditions=[ - isLiving true ]}
+BOSS_Sorcery_Combo_Cryo_Prison_DAMAGE:
+  TargetConditions:
+  - isblocking castinstead BOSS_BLOCK
+  Skills:
+  - basedamage{m=1;pkb=true}
+  - projectile{targetisorigin=true;bulletType=MOB;mob=VFX_AwakenedMage_Impact;v=0;i=1;hR=0;vR=0;mr=2;hnp=false;hO=0;sE=false;sB=false;hs=false;hfs=0;sfo=0;syo=1.2;tyo=1.2;sso=0;fo=true;byo=0;ham=true}
+  - effect:sound{s=universal_sounds:samus.universal.hit_impact_thud;volume=0.45;pitch=<random.float.1.1to1.2>} @self
+  - skill{s=BOSS_Awakened_Mage_FREEZE;freezeduration=3} 1
+
+
+BOSS_Hailpiercer_1:
+  Cooldown: 15
+  Conditions:
+  - offgcd
+  - stance{s=Walking}
+  - targetwithin{d=25} true
+  Skills:
+  - terminable{auraName=STOPSKILL;oS=BOSS_Hailpiercer_1_SKILL;d=70;conditions=[ - hasaura{n=FLINCHED} true ]} @self
+
+BOSS_Hailpiercer_1_SKILL:
+  Skills:
+  - BodyRotation{mh=0;mb=0;player=true} @self
+  - gcd{ticks=70}
+  - setspeed{speed=0;type=walking} @self
+  - state{s=hailpiercer1;speed=1;li=3;lo=10} @self
+
+  - delay 3
+  - stun{d=41;f=false;CancelOnTakeDamage=false;CancelOnDeath=true} @Self
+  - look{force=true;repeat=5;repeati=1} @target #LOCKON
+  - delay 25
+
+  - skill{s=BOSS_Hailpiercer_CAST}
+
+  - delay 40
+
+  - BodyRotation{mh=0;mb=75;player=true} @self
+  - setSkillCooldown{skill=Mage_Walk;seconds=0} @self
+  - skill{s=Mage_Walk;delay=1}
+
+
+
+BOSS_Hailpiercer_1-2:
+  Cooldown: 15
+  Conditions:
+  - offgcd
+  - stance{s=Walking}
+  - targetwithin{d=25} true
+  Skills:
+  - terminable{auraName=STOPSKILL;oS=BOSS_Hailpiercer_1-2_SKILL;d=81;conditions=[ - hasaura{n=FLINCHED} true ]} @self
+
+BOSS_Hailpiercer_1-2_SKILL:
+  Skills:
+  - BodyRotation{mh=0;mb=0;player=true} @self
+  - gcd{ticks=81}
+  - setspeed{speed=0;type=walking} @self
+  - state{s=hailpiercer1_2;speed=1;li=3;lo=10} @self
+
+  - delay 3
+  - stun{d=41;f=false;CancelOnTakeDamage=false;CancelOnDeath=true} @Self
+  - look{force=true;repeat=5;repeati=1} @target #LOCKON
+  - delay 25
+
+  - skill{s=BOSS_Hailpiercer_CAST}
+
+  - delay 32
+
+  - skill{s=BOSS_Hailpiercer_CAST2}
+
+  - delay 21
+
+  - BodyRotation{mh=0;mb=75;player=true} @self
+  - setSkillCooldown{skill=Mage_Walk;seconds=0} @self
+  - skill{s=Mage_Walk;delay=1}
+
+
+BOSS_Hailpiercer_CAST:
+  Skills:
+  - summon{type=VFX_AwakenedMage_Hailpiercer_Inhale;amount=1;radius=0;yRadius=0;onSurface=true} @forward{f=1.5;y=0;lockpitch=true}
+  - skill{s=BOSS_Hailpiercer_PRO;origin=@SelfEyeLocation{fo=-0.5;yo=-0.2};repeat=5;repeati=5} @forward{f=12;uel=true}
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.ice_charge;volume=1;pitch=<random.float.0.9to1.1>;origin=@forward{f=4;y=0;lockpitch=true}} @origin
+
+BOSS_Hailpiercer_CAST2:
+  Skills:
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.ice_spike_creation;volume=0.7;pitch=<random.float.0.9to1.1>} @forward{f=2;y=0;sideoffset=0;lockpitch=true}
+  - summon{type=VFX_AwakenedMage_Hailpiercer0;amount=1;radius=0;yRadius=0;onSurface=true} @forward{f=2;y=0;sideoffset=0;lockpitch=true}
+  - totem{md=1;i=1;oT=BOSS_Hailpiercer_PRO_DAMAGE_D1;hnp=true;hp=true;hR=1;vR=1;delay=2} @forward{f=3;y=0;lockpitch=true}
+  - totem{md=1;i=1;oT=BOSS_Hailpiercer_PRO_DAMAGE_D1;hnp=true;hp=true;hR=1;vR=1;delay=7} @forward{f=9;y=0;lockpitch=true}
+  - totem{md=1;i=1;oT=BOSS_Hailpiercer_PRO_DAMAGE_D1;hnp=true;hp=true;hR=1;vR=1;delay=12} @forward{f=15;y=0;lockpitch=true}
+
+  - delay 5
+
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.ice_spike_creation;volume=0.7;pitch=<random.float.0.9to1.1>} @forward{f=6;y=0;sideoffset=-1;lockpitch=true}
+  - summon{type=VFX_AwakenedMage_Hailpiercer1;amount=1;radius=0;yRadius=0;onSurface=true} @forward{f=6;y=0;sideoffset=-1;lockpitch=true}
+
+  - delay 5
+
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.ice_spike_creation;volume=0.7;pitch=<random.float.0.9to1.1>} @forward{f=10;y=0;sideoffset=0;lockpitch=true}
+  - summon{type=VFX_AwakenedMage_Hailpiercer2;amount=1;radius=0;yRadius=0;onSurface=true} @forward{f=10;y=0;sideoffset=0;lockpitch=true}
+
+BOSS_Hailpiercer_PRO:
+  Skills:
+  - projectile{bmd=true;onHit=BOSS_Hailpiercer_PRO_DAMAGE_D;v=25;i=1;hR=1;vR=1;mr=9;hnp=true;hO=0;sE=false;sB=false;hs=false;hfs=0;sfo=0;syo=0;tyo=0;sso=0;fo=true;hitConditions=[- isLiving true];byo=0;drawhitbox=false;ham=true}
+
+BOSS_Hailpiercer_PRO_DAMAGE_D:
+  Cooldown: 0.001
+  Skills:
+  - skill{s=BOSS_Hailpiercer_PRO_DAMAGE_DD} @PlayersNearOrigin{r=4.5;limit=5;sort=NEAREST}
+BOSS_Hailpiercer_PRO_DAMAGE_DD:
+  Skills:
+  - skill{s=BOSS_Hailpiercer_PRO_DAMAGE} @TargetedTarget{conditions=[ - isLiving true ]}
+BOSS_Hailpiercer_PRO_DAMAGE:
+  Skills:
+  - pull{velocity=2.5}
+
+
+BOSS_Hailpiercer_PRO_DAMAGE_D1:
+  Skills:
+  - skill{s=BOSS_Hailpiercer_PRO_DAMAGE_DD1} @PlayersNearOrigin{r=6;limit=5;sort=NEAREST}
+BOSS_Hailpiercer_PRO_DAMAGE_DD1:
+  Skills:
+  - skill{s=BOSS_Hailpiercer_PRO_DAMAGE1} @TargetedTarget{conditions=[ - isLiving true ]}
+BOSS_Hailpiercer_PRO_DAMAGE1:
+  TargetConditions:
+  - isblocking castinstead BOSS_BLOCK
+  Skills:
+  - basedamage{m=1;pkb=true}
+  - projectile{targetisorigin=true;bulletType=MOB;mob=VFX_AwakenedMage_Impact;v=0;i=1;hR=0;vR=0;mr=2;hnp=false;hO=0;sE=false;sB=false;hs=false;hfs=0;sfo=0;syo=1.2;tyo=1.2;sso=0;fo=true;byo=0;ham=true}
+  - effect:sound{s=universal_sounds:samus.universal.hit_impact_thud;volume=0.45;pitch=<random.float.1.1to1.2>} @self
+  - skill{s=BOSS_Awakened_Mage_SLOW;slowduration=4} 1
+
+
+
+BOSS_Meteor_Of_Doom:
+  Cooldown: 25
+  Conditions:
+  - offgcd
+  - stance{s=Walking}
+  - targetwithin{d=30} true
+  Skills:
+  - terminable{auraName=STOPSKILL;oS=BOSS_Meteor_Of_Doom_SKILL;d=80;conditions=[ - hasaura{n=FLINCHED} true ]} @self
+
+BOSS_Meteor_Of_Doom_SKILL:
+  Skills:
+  - BodyRotation{mh=0;mb=0;player=true} @self
+  - gcd{ticks=80}
+  - setspeed{speed=0;type=walking} @self
+  - state{s=meteor_of_doom;speed=1;li=3;lo=10} @self
+
+  - delay 3
+  - delay 5
+
+  - look{force=true;repeat=25;repeati=1} @target #LOCKON
+
+  - skill{s=BOSS_Meteor_Of_Doom_CAST} @target
+
+  - delay 70
+
+  - BodyRotation{mh=0;mb=75;player=true} @self
+  - setSkillCooldown{skill=Mage_Walk;seconds=0} @self
+  - skill{s=Mage_Walk;delay=1}
+
+BOSS_Meteor_Of_Doom_CAST:
+  Skills:
+  - potion{type=LEVITATION;duration=24;level=2;hasParticles=false} @self
+  - potion{type=LEVITATION;duration=25;level=-255;hasParticles=false;delay=25} @self
+  - orbital{auraName=VFX_AwakenedMage_Meteor_Create;bulletType=MOB;mob=VFX_AwakenedMage_Meteor_Create;hr=1;vr=1;hp=false;hnp=false;r=0;points=1;i=1;duration=40;oy=2;rx=0;ry=0;rz=0;avx=0;avy=0;avz=0} @self
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.meteor_creation;volume=1.5;pitch=<random.float.0.9to1.1>} @self
+
+  - delay 40
+
+  - skill{s=BOSS_Meteor_Of_Doom_SHOOT}
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.meteor_shoot;volume=1.5;pitch=<random.float.0.9to1.1>} @self
+
+
+BOSS_Meteor_Of_Doom_SHOOT:
+  Skills:
+  - skill{s=BOSS_Meteor_Of_Doom_SHOOT_PRO;origin=@SelfEyeLocation{fo=-0.5;yo=-0.2}} @forward{f=12;uel=true;lockpitch=true}
+BOSS_Meteor_Of_Doom_SHOOT_PRO:
+  Skills:
+  - projectile{bmd=true;bulletType=MOB;mob=VFX_AwakenedMage_Meteor;ohb=BOSS_Meteor_Of_Doom_DAMAGE_D;v=17;i=1;hR=1;vR=1;mr=70;hnp=true;hO=0;sE=false;sB=true;hs=false;hfs=0;sfo=-0.5;syo=4.2;tyo=-3;sso=0;fo=true;byo=0;drawhitbox=false;ham=true}
+
+BOSS_Meteor_Of_Doom_DAMAGE_D:
+  Skills:
+  - skill{s=BOSS_Meteor_Of_Doom_DAMAGE_DD} @PlayersNearOrigin{r=10;limit=10;sort=NEAREST}
+  - effect:sound{s=awakened_mage_sounds:samus.awakened_mage.meteor_explosion;volume=1;pitch=<random.float.0.9to1.1>} @origin
+  - effect:sound{s=universal_sounds:samus.universal.rupture_quick;volume=0.8;pitch=<random.float.0.9to1.1>} @origin
+  - totem{md=80;oT=BOSS_Meteor_Of_Doom_DAMAGE_DD_BURND;hnp=true;hp=true;hR=2;vR=1.2;i=10;drawhitbox=false} @origin
+  - totem{md=80;oT=BOSS_Meteor_Of_Doom_DAMAGE_DD_BURND;hnp=true;hp=true;hR=2;vR=1.2;i=10;drawhitbox=false} @origin{fo=4;so=4}
+  - totem{md=80;oT=BOSS_Meteor_Of_Doom_DAMAGE_DD_BURND;hnp=true;hp=true;hR=2;vR=1.2;i=10;drawhitbox=false} @origin{fo=-4;so=4}
+  - totem{md=80;oT=BOSS_Meteor_Of_Doom_DAMAGE_DD_BURND;hnp=true;hp=true;hR=2;vR=1.2;i=10;drawhitbox=false} @origin{fo=4;so=-4;}
+  - totem{md=80;oT=BOSS_Meteor_Of_Doom_DAMAGE_DD_BURND;hnp=true;hp=true;hR=2;vR=1.2;i=10;drawhitbox=false} @origin{fo=-4;so=-4}
+  - totem{md=80;oT=BOSS_Meteor_Of_Doom_DAMAGE_DD_BURND_RING;hnp=true;hp=true;hR=2;vR=1.2;i=10;drawhitbox=false} @origin
+  - skill{s=BOSS_Meteor_Of_Doom_EXPLOSION_BIT} @origin{y=2.2}
+  - particles{p=campfire_cosy_smoke;amount=25;hS=2.3;vS=1.2;y=0.1;size=1;speed=0.1} @origin
+  - particles{p=small_flame;amount=40;hS=2.3;vS=1.2;y=0.1;size=1;speed=0.1} @origin
+  - summon{type=VFX_AwakenedMage_Meteor_Cross;amount=1;radius=0;yRadius=0;onSurface=true;yaw=0} @origin
+BOSS_Meteor_Of_Doom_EXPLOSION_BIT:
+  Skills:
+  - summon{type=VFX_AwakenedMage_Fireball_Explosion_FULL;amount=3;radius=0.5;yRadius=0;onSurface=true}
+  - summon{type=VFX_AwakenedMage_Fireball_Explosion_FULL;amount=7;radius=3;yRadius=0;onSurface=true;delay=3}
+  - summon{type=VFX_AwakenedMage_Fireball_Explosion_FULL;amount=12;radius=6;yRadius=0;onSurface=true;delay=6}
+
+BOSS_Meteor_Of_Doom_DAMAGE_DD:
+  Skills:
+  - skill{s=BOSS_Meteor_Of_Doom_DAMAGE} @TargetedTarget{conditions=[ - isLiving true ]}
+BOSS_Meteor_Of_Doom_DAMAGE:
+  TargetConditions:
+  - isblocking castinstead BOSS_BLOCK
+  Skills:
+  - basedamage{m=1;pkb=true}
+  - projectile{targetisorigin=true;bulletType=MOB;mob=VFX_AwakenedMage_Impact;v=0;i=1;hR=0;vR=0;mr=2;hnp=false;hO=0;sE=false;sB=false;hs=false;hfs=0;sfo=0;syo=1.2;tyo=1.2;sso=0;fo=true;byo=0;ham=true}
+  - effect:sound{s=universal_sounds:samus.universal.hit_impact_thud;volume=0.45;pitch=<random.float.1.1to1.2>} @self
+
+BOSS_Meteor_Of_Doom_DAMAGE_DD_BURND_RING:
+  Skills:
+  - skill{s=BOSS_Meteor_Of_Doom_DAMAGE_DD_BURN} @PlayersInRingNearOrigin{min=8;max=10}
+BOSS_Meteor_Of_Doom_DAMAGE_DD_BURND:
+  Skills:
+  - skill{s=BOSS_Meteor_Of_Doom_DAMAGE_DD_BURN} @PlayersNearOrigin{r=4;limit=6;sort=NEAREST}
+BOSS_Meteor_Of_Doom_DAMAGE_DD_BURN:
+  Skills:
+  - skill{s=BOSS_Meteor_Of_Doom_DAMAGE_BURN} @TargetedTarget{conditions=[ - isLiving true ]}
+BOSS_Meteor_Of_Doom_DAMAGE_BURN:
+  Skills:
+  - skill{s=BOSS_Awakened_Mage_BURN;burnduration=5} 1
+
+
+BOSS_Mage_Death:
+  Skills:
+  - effect:sound{s=block.trial_spawner.ambient_ominous;volume=2;pitch=0.6;delay=10} @self
+  - particles{p=smoke_normal;amount=50;hS=0.7;vS=0.3;y=0.1;size=0.75;speed=0.05;repeat=30;repeati=3;delay=10} @modelpart{mid=boss_mage;pid=only_body;location=0,0,0;em=true}

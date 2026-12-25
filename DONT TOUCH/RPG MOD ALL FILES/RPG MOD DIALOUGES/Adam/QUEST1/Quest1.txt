@@ -1,0 +1,17 @@
+Adam_Dialogue_1: Ah... you've finally awakened.
+
+Adam_Dialogue_2: I'm sure you have questions. But first, you need to understand what happened here.
+
+Adam_Dialogue_3: Once, this land was home to the great Kingdom of Valehart. A kingdom of prosperity, strength, and peace.
+
+Adam_Dialogue_4: But that peace did not last.
+
+Adam_Dialogue_5: A great force descended upon the kingdom, leaving nothing but ruins, death, and despair in its wake.
+
+Adam_Dialogue_6: Valehart fell. Its people scattered. And whatever caused its destruction... remains a mystery.
+
+Adam_Dialogue_7: You may not remember how you got here, but perhaps there's a reason you've survived.
+
+Adam_Dialogue_8: Come. There's much you need to learn, and this place isn't safe for someone who knows nothing of the world.
+
+Adam_Dialogue_9: Follow me. I'll help you get started.

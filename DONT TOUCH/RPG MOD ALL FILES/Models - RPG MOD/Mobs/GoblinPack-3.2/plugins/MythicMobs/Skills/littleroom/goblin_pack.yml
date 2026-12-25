@@ -1,0 +1,474 @@
+                #ARCHER#
+
+goblinarcher:
+  Skills:
+  - delay 15
+  
+goblinInitbow:
+  Skills:
+  - CancelEvent
+  
+goblinShoot:
+  Conditions:
+  - incombat{} true
+  Skills:
+  - setspeed{speed=0;type=walking} @self
+  - state{s=walk;r=true} @self
+  - state{s=shoot} @self
+  - delay 20
+  - sound{s=item.crossbow.shoot} @self
+  - shoot{type=ARROW;velocity=1;oh=goblinArrowDamage}
+  - setspeed{speed=1;type=walking} @self
+  - state{s=walk} @self
+  
+goblinArrowDamage:
+  Skills:
+  - damage{amount=2} @target
+ 
+                #WARRIOR#
+  
+goblinwarrior:
+  Skills:
+  - setstance{stance=noshield} @self
+  
+goblinwarrior_club:
+  Skills:
+  - delay 10
+  - setstance{stance=noshield} @self
+
+goblinInit:
+  Skills:
+  - CancelEvent
+  - skill{s=goblinMelee} @self
+  
+goblinCRIT:
+  Skills:
+  - CancelEvent
+  - skill{s=goblinMeleeCRIT} @self
+  
+
+goblinMeleeCRIT:
+  Cooldown: 7
+  Skills:
+  - state{s=melee} @self
+  - delay 5
+  - jump{velocity=.4}
+  - delay 5
+  - leap{velocity=100} @target
+  - delay 10
+  - sound{s=entity.player.attack.sweep} @self
+  - effect:particles{particle=sweep_attack;amount=1} @self
+  - totem{ch=1;onStart=goblinCRITDamage;int=1;hR=3;md=1} @Forward{f=0.5}
+
+goblinMelee:
+  Cooldown: 7
+  Skills:
+  - state{s=melee} @self
+  - delay 5
+  - jump{velocity=.4}
+  - delay 5
+  - leap{velocity=100} @target
+  - delay 10
+  - sound{s=entity.player.attack.sweep} @self
+  - effect:particles{particle=sweep_attack;amount=1} @self
+  - totem{ch=1;onStart=goblinMeleeDamage;int=1;hR=3;md=1} @Forward{f=0.5}
+  
+
+
+goblinCRITDamage:
+  Skills:
+  - damage{amount=5} @PlayersNearOrigin{r=2.5}
+  - sound{s=entity.player.attack.crit} @self
+  - effect:particles{particle=crit;amount=25;hS=1;vS=1;speed=.25} @PlayersNearOrigin{r=2}
+
+goblinMeleeDamage:
+  Skills:
+  - damage{amount=2} @PlayersNearOrigin{r=2.5}
+  
+  
+goblinshield:
+  Conditions:
+  - stance noshield
+  Skills:
+  - setstance{stance=shielded} @self
+  - potion{type=DAMAGE_RESISTANCE;duration=20;level=5} @self
+  - delay 20
+  - setstance{stance=noshield} @self
+  
+shielddamage:
+  Conditions:
+  - stance shielded
+  Skills:
+  - sound{s=item.shield.block} @self
+  - state{s=block} @self
+  - modifytargetscore{o=shield;a=add;v=1} @self
+
+noshield:
+  Skills:
+  - delay 15
+  - submodel{modelid=goblin_sword;partid=anything;subpartid=shield;remove=true} @self
+  - setstance{stance=brokenshield} @self
+  
+
+breakshield:
+  Conditions:
+  - stance brokenshield false
+  Conditions:
+  - score{o=shield;v=3} true
+  Skills:
+  - dropitem{i=oak_planks} @self .25
+  - dropitem{i=stick} @self .5
+  - submodel{modelid=goblin_sword;partid=anything;subpartid=shield;remove=true} @self
+  - sound{s=entity.shield.break} @self
+  - setstance{stance=brokenshield} @self
+  - effect:particles{particle=block_crack;m=oak_planks;amount=25;hS=.25;vS=1} @self
+  
+  
+
+die_goblin:
+  Skills:
+  - CancelEvent
+  - sound{s=entity.pillager.death;p=2;v=.2} @self
+  - state{s=death;li=1;lo=1} @self
+  - delay 30
+  - signal{s=REVIVE} @MobsInRadius{r=24;types=goblin_shaman}
+  - signal{s=DIED} @MobsInRadius{r=32;types=goblin_king}
+  - sound{s=entity.pillager.hurt;p=2} @self
+  - effect:particles{particle=cloud;amount=50;hS=.5;vS=.5;speed=.01} @self
+  
+  
+  #goblin_undead#
+  
+die_goblin_undead:
+  Skills:
+  - CancelEvent
+  - sound{s=entity.pillager.death;p=2;v=.2} @self
+  - state{s=death;li=1;lo=1} @self
+  - delay 17
+  - sound{s=entity.skeleton.death;p=2} @self
+  - effect:particles{particle=cloud;amount=35;hS=.5;vS=.75;speed=0} @self
+  - effect:itemspray{item=bone;amount=3;velocity=.8;d=40;} @self
+  
+skeleton_spawn:
+  Skills:
+  - sound{s=block.respawn_anchor.set_spawn;p=.01} @self
+  - effect:particleline{particle=dragon_breath;amount=1;syo=64;speed=1} @self
+  - effect:particleline{particle=reddust;amount=1;color=#993399;size=3;syo=64;speed=1} @self
+  - potion{type=INVISIBILITY;duration=30;level=1}
+  - effect:particles{particle=dragon_breath;amount=200;hS=1;vS=1;speed=0} @self
+  - setAI{ai=false} @self
+  - state{s=spawn} @self
+  - delay 40
+  - sound{s=entity.phantom.ambient} @self
+  - setAI{ai=true} @self
+  - delay 400
+  - suicide
+
+#shaman##
+
+shamanInit:
+  Skills:
+  - CancelEvent
+  - skill{s=shamanMelee} @self
+
+shamanhurt:
+  Skills:
+  - state{s=hurt} @self
+  - sound{s=entity.pillager.hurt;p=.01} @self
+  
+  
+shamanMelee:
+  Cooldown: 2.5
+  Skills:
+  - state{s=attack} @self
+  - delay 20
+  - totem{ch=1;onStart=goblinMeleeDamage;int=1;hR=3;md=1} @Forward{f=0.5}
+  
+
+REVIVE:
+  Skills:
+  - delay 60
+  - look{headOnly=false;immediately=true} @TriggerLocation
+  - setAI{ai=false} @self
+  - state{s=cast;li=1;lo=1} @self
+  - effect:ender @self
+  - sound{s=entity.evoker.prepare_wololo;p=.01} @self
+  - effect:particles{particle=dragon_breath;amount=200;hS=1;vS=1;speed=0} @self
+  - delay 20
+  - effect:particleline{particle=dragon_breath;amount=1;speed=1} @Origin{yoffset=64}
+  - effect:particleline{particle=reddust;amount=1;color=#993399;size=3;speed=1} @Origin{yoffset=64}
+  - delay 20
+  - summon{type=goblin_undead} @TriggerLocation
+  - delay 20
+  - setAI{ai=true} @self
+  - delay 40
+  - sound{s=entity.evoker.celebrate;p=1} @self
+
+shamancloud:
+  Conditions:
+  - playerwithin{d=4} true
+  Cooldown: 30
+  Skills:
+  - setAI{ai=false} @self
+  - state{s=cast;li=1;lo=1} @self
+  - sound{s=entity.evoker.prepare_attack;p=.01} @Origin
+  - effect:blockmask{m=MYCELIUM;r=5;d=140} @Origin
+  - potion{type=SLOW;duration=30;level=2} @PlayersInRadius{r=6}
+  - potion{type=CONFUSION;duration=200;level=5} @PlayersInRadius{r=6}
+  - potion{type=POISON;duration=20;level=1} @PlayersInRadius{r=6}
+  - effect:particles{particle=reddust;amount=75;color=#993399;size=3;speed=1;hS=2;vS=1} @Origin
+  - effect:particles{particle=reddust;amount=75;color=#993399;size=6;speed=1;hS=2;vS=1} @Origin
+  - delay 20
+  - teleport{spreadh=2;spreadv=0} @MobsInRadius{r=32;types=goblin_king}
+  - summon{type=goblin_undead;radius=2} @Origin
+  - potion{type=SLOW;duration=30;level=2} @PlayersInRadius{r=6}
+  - potion{type=CONFUSION;duration=200;level=5} @PlayersInRadius{r=6}
+  - potion{type=POISON;duration=20;level=1} @PlayersInRadius{r=6}
+  - effect:particles{particle=reddust;amount=75;color=#993399;size=3;speed=1;hS=2;vS=1} @Origin
+  - effect:particles{particle=reddust;amount=75;color=#993399;size=6;speed=1;hS=2;vS=1} @Origin
+  - delay 20
+  - setAI{ai=true} @self
+  - summon{type=goblin_undead;radius=2} @Origin
+  - potion{type=SLOW;duration=30;level=2} @PlayersInRadius{r=6}
+  - potion{type=CONFUSION;duration=200;level=5} @PlayersInRadius{r=6}
+  - potion{type=POISON;duration=20;level=1} @PlayersInRadius{r=6}
+  - effect:particles{particle=reddust;amount=75;color=#993399;size=3;speed=1;hS=2;vS=1} @Origin
+  - effect:particles{particle=reddust;amount=75;color=#993399;size=6;speed=1;hS=2;vS=1} @Origin
+  - delay 20
+  - potion{type=SLOW;duration=30;level=2} @PlayersInRadius{r=6}
+  - potion{type=CONFUSION;duration=200;level=5} @PlayersInRadius{r=6}
+  - potion{type=POISON;duration=20;level=1} @PlayersInRadius{r=6}
+  - effect:particles{particle=reddust;amount=75;color=#993399;size=3;speed=1;hS=2;vS=1} @Origin
+  - effect:particles{particle=reddust;amount=75;color=#993399;size=6;speed=1;hS=2;vS=1} @Origin
+
+  
+wd_shootskull:
+  Skills:
+  - state{s=attack} @self
+  - delay 5
+  - setAI{ai=false} @self
+  - delay 15
+  - projectile{bulletType=ITEM;material=SKELETON_SKULL;onTick=wd_skulltick;onHit=wd_skullhit;v=8;i=1;hR=1;vR=1}
+  - sound{s=entity.shulker.shoot} @self
+  - delay 5
+  - setAI{ai=true} @self
+  
+  
+wd_skulltick:
+  Skills:
+  - effect:particles{p=falling_obsidian_tear;amount=4;speed=0;hS=0.2;vS=0.2} @origin
+  - effect:particles{p=witch;amount=4;speed=0;hS=0.2;vS=0.2} @origin
+  
+wd_skullhit:
+  Skills:
+  - damage{a=3}
+  - effect:particles{particle=reddust;amount=75;color=#993399;size=1;speed=1;hS=.5;vS=.5} @Origin
+  - potion{type=SLOW;duration=100;lvl=2}
+  - sound{s=entity.shulker_bullet.hit} @Origin
+
+wd_randomtele:
+  Conditions:
+  - playerwithin{d=6} true
+  Skills:
+  - effect:particles{particle=reddust;amount=75;color=#993399;size=3;speed=1;hS=.75;vS=2} @Origin
+  - teleport{spreadh=16;spreadv=0} @Origin
+  - delay 10
+  - effect:particles{particle=reddust;amount=75;color=#993399;size=3;speed=1;hS=.75;vS=2} @Origin
+  
+die_shaman:
+  Skills:
+  - CancelEvent
+  - state{s=death;li=1;lo=1} @self
+  - delay 25
+  - sound{s=entity.illusioner.death;p=.1} @self
+  - effect:particles{particle=reddust;amount=75;color=#993399;size=3;speed=1;hS=2;vS=1} @self
+  - delay 10
+  - effect:particleline{particle=reddust;amount=1;color=#993399;size=3;speed=1} @Origin{yoffset=64}
+  - effect:particleline{particle=dragon_breath;amount=1;speed=1} @Origin{yoffset=64}
+  
+  
+##GOBLINKING##
+
+die_goblinking:
+  Skills:
+  - CancelEvent
+  - state{s=death;li=1;lo=1} @self
+  - delay 25
+  - sound{s=entity.illusioner.death;p=.1} @self
+  - delay 20
+  - effect:particles{particle=cloud;amount=50;hS=1;vS=1;speed=.01} @self
+  - summon{type=goblintreasure}  @self
+  
+  
+goblinkinghurt:
+  Skills:
+  - state{s=hurt} @self
+  - dropitem{i=gold_nugget} @self .25
+  - sound{s=entity.pillager.hurt;p=.01} @self
+
+goblinkingInit:
+  Skills:
+  - CancelEvent
+  - skill{s=goblinkingmelee} @self
+  
+goblinkingmelee:
+  Conditions:
+  - offgcd
+  - targetinlineofsight
+  Cooldown: 2
+  Skills:
+  - gcd{ticks=40}
+  - delay 15
+  - state{s=attack2;li=1;lo=2} @self
+  - delay 10
+  - jump{velocity=.5}
+  - delay 15
+  - setAI{ai=false} @self
+  - totem{ch=1;onStart=goblinkingdamage;int=1;hR=3;md=1} @Forward{f=0.5}
+  - sound{s=entity.dragon_fireball.explode;p=.1} @self
+  - summon{type=groundcrack;amount=1}  @Ring{radius=3;points=16}
+  - setAI{ai=true} @self
+  - delay 10
+
+goblinkingdamage:
+  Skills:
+  - damage{a=3} @PlayersInRadius{r=3}
+  - summon{type=playershieldbreak;amount=1} @PlayersInRadius{r=3}
+  - sound{s=entity.irongolem.attack;p=.1;v=10} @PlayersInRadius{r=3}
+  - throw{velocity=15;velocityY=4} @PlayersInRadius{r=3}
+  - delay 5
+  - stun{d=40;f=true} @PlayersInRadius{r=3}
+  
+playershieldbreak:
+  Skills:
+  - mounttarget @NearestPlayer{r=2}
+  - potion{type=SLOW;duration=60;level=1} @NearestPlayer{r=2}
+  - delay 60
+  - remove @self
+
+groundcrack:
+  Skills:
+  - delay 10
+  - remove @self
+  
+goblinkingSpinInit:
+  Skills:
+  - CancelEvent
+  - skill{s=goblinkingSpin} @self
+  
+goblinkingSpin:
+  Cooldown: 3
+  Skills:
+  - CancelEvent
+  - delay 5
+  - setspeed{speed=0;type=walking} @self
+  - state{s=attack;li=1;lo=2} @self
+  - delay 10
+  - effect:spin{duration=20;velocity=-22} @self
+  - sound{s=entity.player.attack.sweep;p=.1} @self
+  - delay 5
+  - summon{type=spineffect;amount=1} @self
+  - effect:particles{particle=campfire_cosy_smoke;amount=5;speed=0} @Ring{radius=2;points=12}
+  - delay 5
+  - sound{s=entity.player.attack.sweep;p=.1} @self
+  - throw{velocity=50;velocityY=10} @EntitiesInRadius{r=1}
+  - damage{a=3} @EntitiesInRadius{r=1}
+  - throw{velocity=15;velocityY=4} @EntitiesInRadius{r=3}
+  - damage{a=2} @EntitiesInRadius{r=3}
+  - delay 10
+  - sound{s=entity.player.attack.sweep;p=.1} @self
+  - delay 80
+  - setspeed{speed=1;type=walking} @self
+
+  
+fallengoblins:
+  Skills:
+  - modifytargetscore{o=deadgoblins;a=add;v=1} @self
+  
+kingrally:
+  Conditions:
+  - score{o=deadgoblins;v=4} true
+  Skills:
+  - modifytargetscore{o=deadgoblins;a=SET;v=0} @self
+  - delay 120
+  - sound{s=event.raid.horn;v=300} @self
+  - delay 40
+  - effect:particles{particle=cloud;amount=300;hS=2;vS=1;speed=0} @self
+  - summon{type=goblin_club;amount=1;radius=2} @self
+  - summon{type=goblin_sword;amount=2;radius=2} @self
+  - summon{type=goblin_archer;amount=1;radius=2} @self
+  
+kingspawn:
+  Skills:
+  - delay 1
+  - sound{s=event.raid.horn;v=300} @self
+  - delay 40
+  - effect:particles{particle=cloud;amount=300;hS=2;vS=1;speed=0} @self
+  - summon{type=goblin_shaman;radius=2} @self
+  - summon{type=goblin_club;amount=1;radius=2} @self
+  - summon{type=goblin_sword;amount=2;radius=2} @self
+  - summon{type=goblin_archer;amount=1;radius=2} @self
+  
+spineffect:
+  Skills:
+  - setAI{ai=false} @self
+  - delay 20
+  - remove @Self
+  
+goblinkingcharge:
+  Conditions:
+  - playernotwithin{d=3} true
+  Skills:
+  - summon{type=chargemarker} @NearestPlayer{r=12}
+  - delay 10
+  - lunge{velocity=3;velocityY=.01} @MobsInRadius{r=16;types=chargemarker}
+  - delay 10
+  - effect:particleline{particle=campfire_cosy_smoke;amount=1;fromOrigin=true} @MobsInRadius{r=12;types=chargemarker}
+  - throw{velocity=0;velocityY=2} @PlayersInRadius{r=3}
+  - delay 10
+  - throw{velocity=0;velocityY=2} @PlayersInRadius{r=3}
+  
+  
+chargemarkersignal:
+  Skills:
+  - signal{s=chargeend} @MobsInRadius{r=3;types=goblinking}
+  - delay 40
+  - remove @self
+  
+goblinkingknockup:
+  Skills:
+  - CancelEvent
+  - setAI{ai=false} @self
+  - damage{a=1} @PlayersInRadius{r=3}
+  - throw{velocity=0;velocityY=8} @PlayersInRadius{r=3}
+  - skill{s=goblinkingSpin} @self
+  - delay 30
+  - setAI{ai=true} @self
+  
+opengoblintreasure:
+  Cooldown: 220
+  Skills:
+  - state{s=open;li=1;lo=2} @self
+  - delay 10
+  - sound{s=block.chest.open} @self
+  - delay 20
+  - sound{s=entity.experience_orb.pickup} @self
+  - effect:itemspray{item=gold_ingot;amount=3;d=120;v=0.5;ap=true} @Origin{yoffset=-.5}
+  - effect:itemspray{item=diamond;amount=2;d=120;v=0.5;ap=true} @Origin{yoffset=-.5}
+  - effect:itemspray{item=gold_nugget;amount=5;d=120;v=0.5;ap=true} @Origin{yoffset=-.5}
+  - delay 30
+  - effect:itemspray{item=gold_ingot;amount=3;d=120;v=0.5;ap=true} @Origin{yoffset=-.5}
+  - effect:itemspray{item=diamond;amount=2;d=120;v=0.5;ap=true} @Origin{yoffset=-.5}
+  - effect:itemspray{item=gold_nugget;amount=5;d=120;v=0.5;ap=true} @Origin{yoffset=-.5}
+  - sound{s=entity.experience_orb.pickup} @self
+  - delay 30
+  - effect:itemspray{item=gold_ingot;amount=3;d=120;v=0.5;ap=true} @Origin{yoffset=-.5}
+  - effect:itemspray{item=diamond;amount=2;d=120;v=0.5;ap=true} @Origin{yoffset=-.5}
+  - effect:itemspray{item=gold_nugget;amount=5;d=120;v=0.5;ap=true} @Origin{yoffset=-.5}
+  - effect:itemspray{item=goblinkingcrown;amount=1;d=120;v=0.5;ap=true} @Origin{yoffset=-.5}
+  - sound{s=entity.experience_orb.pickup} @self
+  - delay 20
+  - effect:particles{particle=cloud;amount=100;hS=.5;vS=.75;speed=0} @self
+  - delay 2
+  - remove @self
+  

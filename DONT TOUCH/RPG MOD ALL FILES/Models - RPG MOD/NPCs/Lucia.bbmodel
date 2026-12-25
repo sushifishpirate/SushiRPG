@@ -1,0 +1,5326 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "free",
+    "box_uv": false,
+    "box_uv_sided": true,
+    "uv_mode": "manual",
+    "compatible_formats": []
+  },
+  "name": "Lucia \u2014 Medieval Guide NPC",
+  "model_identifier": "lucia_medieval_guide",
+  "visible_box": [
+    1,
+    2,
+    1
+  ],
+  "variable_placeholders": "",
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Torso",
+      "from": [
+        -4,
+        14,
+        -2
+      ],
+      "to": [
+        4,
+        23,
+        2
+      ],
+      "uuid": "d7f9d2f2-161a-4f0e-9fcf-6c085c7bac92",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            32,
+            0,
+            44,
+            9
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            0,
+            44,
+            9
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            32,
+            0,
+            44,
+            9
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            32,
+            0,
+            44,
+            9
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            32,
+            0,
+            44,
+            9
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            32,
+            0,
+            44,
+            9
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.0,
+        18.5,
+        0.0
+      ]
+    },
+    {
+      "name": "Neck",
+      "from": [
+        -1,
+        23,
+        -1
+      ],
+      "to": [
+        1,
+        25,
+        1
+      ],
+      "uuid": "444d819c-e951-41a1-92a8-c716900882c6",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.0,
+        24.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Head",
+      "from": [
+        -4,
+        23,
+        -3
+      ],
+      "to": [
+        4,
+        31,
+        3
+      ],
+      "uuid": "88b95738-b9e0-4542-9eeb-02b85379c44b",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            14,
+            8
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            14,
+            8
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            14,
+            8
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            14,
+            8
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            14,
+            8
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            14,
+            8
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.0,
+        27.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Face details",
+      "from": [
+        -3,
+        24,
+        -3.08
+      ],
+      "to": [
+        3,
+        29,
+        -2.96
+      ],
+      "uuid": "e78e74bf-f38a-410a-a1ab-28eb396248a5",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            16,
+            6,
+            21
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            16,
+            6,
+            21
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            16,
+            6,
+            21
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            16,
+            6,
+            21
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            16,
+            6,
+            21
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            16,
+            6,
+            21
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.0,
+        26.5,
+        -3.02
+      ]
+    },
+    {
+      "name": "Hair cap",
+      "from": [
+        -4.5,
+        29,
+        -3.5
+      ],
+      "to": [
+        4.5,
+        32,
+        3.4
+      ],
+      "uuid": "c9f0ad9d-94e1-424e-8de7-c5555d910321",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            30,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            0,
+            30,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            30,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            30,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            30,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            30,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.0,
+        30.5,
+        -0.050000000000000044
+      ]
+    },
+    {
+      "name": "Fringe left",
+      "from": [
+        -4,
+        26,
+        -3.7
+      ],
+      "to": [
+        -1,
+        29,
+        -3.3
+      ],
+      "uuid": "b7f4389d-225a-4d16-89b4-754c5fd449c1",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            19,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            0,
+            19,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            19,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            19,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            19,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            19,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        -2.5,
+        27.5,
+        -3.5
+      ]
+    },
+    {
+      "name": "Fringe center",
+      "from": [
+        -1,
+        27,
+        -3.8
+      ],
+      "to": [
+        2,
+        30,
+        -3.35
+      ],
+      "uuid": "383c5f66-8c1b-418c-bed3-7ede53160450",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            19,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            0,
+            19,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            19,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            19,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            19,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            19,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.5,
+        28.5,
+        -3.575
+      ]
+    },
+    {
+      "name": "Fringe right",
+      "from": [
+        2,
+        26,
+        -3.7
+      ],
+      "to": [
+        4,
+        29,
+        -3.3
+      ],
+      "uuid": "18796fae-9f88-4ef3-870a-4467e66e6ccb",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            18,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            0,
+            18,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            18,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            18,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            18,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            18,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        3.0,
+        27.5,
+        -3.5
+      ]
+    },
+    {
+      "name": "Left side lock",
+      "from": [
+        -5,
+        19,
+        -2.5
+      ],
+      "to": [
+        -3.3,
+        29,
+        1
+      ],
+      "uuid": "e239fdb7-8314-4d6b-852f-079c810a062b",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            21,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            0,
+            21,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            21,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            21,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            21,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            21,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        -4.15,
+        24.0,
+        -0.75
+      ]
+    },
+    {
+      "name": "Right side lock",
+      "from": [
+        3.3,
+        19,
+        -2.5
+      ],
+      "to": [
+        5,
+        29,
+        1
+      ],
+      "uuid": "b87ca538-6420-4bcf-bd41-7dce8149b0bb",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            21,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            0,
+            21,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            21,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            21,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            21,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            21,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        4.15,
+        24.0,
+        -0.75
+      ]
+    },
+    {
+      "name": "Back hair upper",
+      "from": [
+        -4.5,
+        20,
+        2.2
+      ],
+      "to": [
+        4.5,
+        29,
+        4.1
+      ],
+      "uuid": "cc5f6349-9a77-4f3a-b388-75dfa068239c",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            26,
+            9
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            0,
+            26,
+            9
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            26,
+            9
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            26,
+            9
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            26,
+            9
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            26,
+            9
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.0,
+        24.5,
+        3.15
+      ]
+    },
+    {
+      "name": "Back hair lower",
+      "from": [
+        -4,
+        14,
+        2.5
+      ],
+      "to": [
+        4,
+        21,
+        4.2
+      ],
+      "uuid": "9d0391f7-c88b-49bd-96b6-1cca1838cf7d",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            25,
+            7
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            0,
+            25,
+            7
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            25,
+            7
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            25,
+            7
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            25,
+            7
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            25,
+            7
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.0,
+        17.5,
+        3.35
+      ]
+    },
+    {
+      "name": "Bodice",
+      "from": [
+        -4.3,
+        15,
+        -2.4
+      ],
+      "to": [
+        4.3,
+        22.5,
+        2.4
+      ],
+      "uuid": "8ca6ac1f-3a39-4a29-9958-bff21330b39f",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            32,
+            0,
+            45,
+            7
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            0,
+            45,
+            7
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            32,
+            0,
+            45,
+            7
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            32,
+            0,
+            45,
+            7
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            32,
+            0,
+            45,
+            7
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            32,
+            0,
+            45,
+            7
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.0,
+        18.75,
+        0.0
+      ]
+    },
+    {
+      "name": "Gold bodice center",
+      "from": [
+        -1.5,
+        15,
+        -2.55
+      ],
+      "to": [
+        1.5,
+        21,
+        -2.4
+      ],
+      "uuid": "e14e6703-4174-4454-96f1-9cd8f2a51f17",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            64,
+            0,
+            67,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            64,
+            0,
+            67,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            64,
+            0,
+            67,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            64,
+            0,
+            67,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            64,
+            0,
+            67,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            64,
+            0,
+            67,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.0,
+        18.0,
+        -2.4749999999999996
+      ]
+    },
+    {
+      "name": "Skirt front",
+      "from": [
+        -5,
+        5,
+        -2.5
+      ],
+      "to": [
+        5,
+        15,
+        -1.9
+      ],
+      "uuid": "5856ebbe-ed10-40cc-9b79-201768dcdb83",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            32,
+            0,
+            42,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            0,
+            42,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            32,
+            0,
+            42,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            32,
+            0,
+            42,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            32,
+            0,
+            42,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            32,
+            0,
+            42,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.0,
+        10.0,
+        -2.2
+      ]
+    },
+    {
+      "name": "Skirt rear",
+      "from": [
+        -5,
+        5,
+        1.8
+      ],
+      "to": [
+        5,
+        15,
+        2.8
+      ],
+      "uuid": "35c5256e-a4e4-463d-8c29-84a15bcd9037",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            32,
+            0,
+            43,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            0,
+            43,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            32,
+            0,
+            43,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            32,
+            0,
+            43,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            32,
+            0,
+            43,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            32,
+            0,
+            43,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.0,
+        10.0,
+        2.3
+      ]
+    },
+    {
+      "name": "Cape upper",
+      "from": [
+        -5,
+        15,
+        2.5
+      ],
+      "to": [
+        5,
+        21,
+        4
+      ],
+      "uuid": "c8106da9-3e15-4f6e-bff9-89edaa82ce90",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            32,
+            0,
+            43,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            0,
+            43,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            32,
+            0,
+            43,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            32,
+            0,
+            43,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            32,
+            0,
+            43,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            32,
+            0,
+            43,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.0,
+        18.0,
+        3.25
+      ]
+    },
+    {
+      "name": "Cape lower",
+      "from": [
+        -6,
+        5,
+        2.7
+      ],
+      "to": [
+        6,
+        15,
+        4.1
+      ],
+      "uuid": "a53e5ea6-b285-487c-a0dd-e275caa2e1f6",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            32,
+            0,
+            45,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            0,
+            45,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            32,
+            0,
+            45,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            32,
+            0,
+            45,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            32,
+            0,
+            45,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            32,
+            0,
+            45,
+            10
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.0,
+        10.0,
+        3.4
+      ]
+    },
+    {
+      "name": "Cape gold edging -5",
+      "from": [
+        -5,
+        5,
+        4.1
+      ],
+      "to": [
+        -4,
+        16,
+        4.25
+      ],
+      "uuid": "7af94eba-d0fd-4591-b02d-04f0e36f9b0b",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            64,
+            0,
+            66,
+            11
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            64,
+            0,
+            66,
+            11
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            64,
+            0,
+            66,
+            11
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            64,
+            0,
+            66,
+            11
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            64,
+            0,
+            66,
+            11
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            64,
+            0,
+            66,
+            11
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        -4.5,
+        10.5,
+        4.175
+      ]
+    },
+    {
+      "name": "Cape gold edging 4",
+      "from": [
+        4,
+        5,
+        4.1
+      ],
+      "to": [
+        5,
+        16,
+        4.25
+      ],
+      "uuid": "523356a4-d61e-4995-8421-2ae6eb24842e",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            64,
+            0,
+            66,
+            11
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            64,
+            0,
+            66,
+            11
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            64,
+            0,
+            66,
+            11
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            64,
+            0,
+            66,
+            11
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            64,
+            0,
+            66,
+            11
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            64,
+            0,
+            66,
+            11
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        4.5,
+        10.5,
+        4.175
+      ]
+    },
+    {
+      "name": "Left shoulder puff",
+      "from": [
+        -6.5,
+        19,
+        -1.8
+      ],
+      "to": [
+        -4.5,
+        22,
+        1.8
+      ],
+      "uuid": "9297033e-9347-4d36-b579-ebbe1599b4a4",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            5,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            5,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            5,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            5,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        -5.5,
+        20.5,
+        0.0
+      ]
+    },
+    {
+      "name": "Left upper sleeve",
+      "from": [
+        -6.5,
+        15,
+        -1.6
+      ],
+      "to": [
+        -4.5,
+        19,
+        1.6
+      ],
+      "uuid": "e57d143d-ea9a-43d4-a5ca-23181a0477a2",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        -5.5,
+        19,
+        0
+      ]
+    },
+    {
+      "name": "Left cuff",
+      "from": [
+        -6.7,
+        14,
+        -1.7
+      ],
+      "to": [
+        -4.5,
+        15,
+        1.7
+      ],
+      "uuid": "e2acbeb1-4090-4866-abd6-53abf107d658",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            64,
+            0,
+            69,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            64,
+            0,
+            69,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            64,
+            0,
+            69,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            64,
+            0,
+            69,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            64,
+            0,
+            69,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            64,
+            0,
+            69,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        -5.6,
+        14.5,
+        0.0
+      ]
+    },
+    {
+      "name": "Left forearm sleeve",
+      "from": [
+        -6.5,
+        10,
+        -1.5
+      ],
+      "to": [
+        -4.5,
+        14,
+        1.5
+      ],
+      "uuid": "3d0da1ef-bf89-48eb-aa2e-f60bc5a47da9",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        -5.5,
+        14,
+        0
+      ]
+    },
+    {
+      "name": "Left hand",
+      "from": [
+        -6.5,
+        9,
+        -1.4
+      ],
+      "to": [
+        -4.5,
+        10,
+        1.4
+      ],
+      "uuid": "167dd410-0061-4c4b-98ef-c3aa1be6b665",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        -5.5,
+        9.5,
+        0.0
+      ]
+    },
+    {
+      "name": "Right shoulder puff",
+      "from": [
+        4.5,
+        19,
+        -1.8
+      ],
+      "to": [
+        6.5,
+        22,
+        1.8
+      ],
+      "uuid": "e5150946-f97d-46d8-8751-b8f0140dc1bd",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            5,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            5,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            5,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            5,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5,
+            3
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        5.5,
+        20.5,
+        0.0
+      ]
+    },
+    {
+      "name": "Right upper sleeve",
+      "from": [
+        4.5,
+        15,
+        -1.6
+      ],
+      "to": [
+        6.5,
+        19,
+        1.6
+      ],
+      "uuid": "fe0441df-096f-417a-ba4f-634a7e6ecc9d",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        5.5,
+        19,
+        0
+      ]
+    },
+    {
+      "name": "Right cuff",
+      "from": [
+        4.5,
+        14,
+        -1.7
+      ],
+      "to": [
+        6.7,
+        15,
+        1.7
+      ],
+      "uuid": "4f52e243-9300-4d8c-9565-1dc58b8558f4",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            64,
+            0,
+            69,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            64,
+            0,
+            69,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            64,
+            0,
+            69,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            64,
+            0,
+            69,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            64,
+            0,
+            69,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            64,
+            0,
+            69,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        5.6,
+        14.5,
+        0.0
+      ]
+    },
+    {
+      "name": "Right forearm sleeve",
+      "from": [
+        4.5,
+        10,
+        -1.5
+      ],
+      "to": [
+        6.5,
+        14,
+        1.5
+      ],
+      "uuid": "3c89d5fa-81ec-4214-b481-7aa6cb1205f2",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            48,
+            0,
+            53,
+            4
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        5.5,
+        14,
+        0
+      ]
+    },
+    {
+      "name": "Right hand",
+      "from": [
+        4.5,
+        9,
+        -1.4
+      ],
+      "to": [
+        6.5,
+        10,
+        1.4
+      ],
+      "uuid": "2c724948-0caf-4117-a224-a6ac714c3bc4",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        5.5,
+        9.5,
+        0.0
+      ]
+    },
+    {
+      "name": "Left stocking",
+      "from": [
+        -3,
+        2,
+        -1.3
+      ],
+      "to": [
+        -1,
+        7,
+        1.3
+      ],
+      "uuid": "dfb02467-2d1b-4c61-a42b-a58a4dd88a8b",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            20,
+            5
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            0,
+            20,
+            5
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            20,
+            5
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            20,
+            5
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            20,
+            5
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            20,
+            5
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        -2,
+        7,
+        0
+      ]
+    },
+    {
+      "name": "Left boot",
+      "from": [
+        -3.4,
+        0,
+        -2
+      ],
+      "to": [
+        -0.6000000000000001,
+        2,
+        2
+      ],
+      "uuid": "10fcf8b1-24f5-4ec5-a108-e0a3d18772d4",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            80,
+            0,
+            86,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            80,
+            0,
+            86,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            80,
+            0,
+            86,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            80,
+            0,
+            86,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            80,
+            0,
+            86,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            80,
+            0,
+            86,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        -2.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Left boot gold cuff",
+      "from": [
+        -3.4,
+        1.7,
+        -2.05
+      ],
+      "to": [
+        -0.6000000000000001,
+        2.2,
+        2.05
+      ],
+      "uuid": "ea92bd43-ae8e-4f5a-af57-7ec90b820612",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            64,
+            0,
+            70,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            64,
+            0,
+            70,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            64,
+            0,
+            70,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            64,
+            0,
+            70,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            64,
+            0,
+            70,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            64,
+            0,
+            70,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        -2.0,
+        1.9500000000000002,
+        0.0
+      ]
+    },
+    {
+      "name": "Right stocking",
+      "from": [
+        1,
+        2,
+        -1.3
+      ],
+      "to": [
+        3,
+        7,
+        1.3
+      ],
+      "uuid": "f700171e-2dfa-40cf-98ff-f7f450635f18",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            20,
+            5
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            0,
+            20,
+            5
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            20,
+            5
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            20,
+            5
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            20,
+            5
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            20,
+            5
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        2,
+        7,
+        0
+      ]
+    },
+    {
+      "name": "Right boot",
+      "from": [
+        0.6000000000000001,
+        0,
+        -2
+      ],
+      "to": [
+        3.4,
+        2,
+        2
+      ],
+      "uuid": "32dac5cd-fd02-4b8e-91e0-f1993e5f9a6f",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            80,
+            0,
+            86,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            80,
+            0,
+            86,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            80,
+            0,
+            86,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            80,
+            0,
+            86,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            80,
+            0,
+            86,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            80,
+            0,
+            86,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        2.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Right boot gold cuff",
+      "from": [
+        0.6000000000000001,
+        1.7,
+        -2.05
+      ],
+      "to": [
+        3.4,
+        2.2,
+        2.05
+      ],
+      "uuid": "fd5c77b1-2240-410e-9b42-7b254b1f358b",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            64,
+            0,
+            70,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            64,
+            0,
+            70,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            64,
+            0,
+            70,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            64,
+            0,
+            70,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            64,
+            0,
+            70,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            64,
+            0,
+            70,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        2.0,
+        1.9500000000000002,
+        0.0
+      ]
+    },
+    {
+      "name": "Circlet front",
+      "from": [
+        -4.5,
+        31,
+        -3.8
+      ],
+      "to": [
+        4.5,
+        32,
+        -3.1
+      ],
+      "uuid": "9e1ce6b0-d0fc-4179-9f05-bcd1add9764d",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            64,
+            0,
+            73,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            64,
+            0,
+            73,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            64,
+            0,
+            73,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            64,
+            0,
+            73,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            64,
+            0,
+            73,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            64,
+            0,
+            73,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.0,
+        31.5,
+        -3.45
+      ]
+    },
+    {
+      "name": "Circlet band",
+      "from": [
+        -4.8,
+        31,
+        -2.8
+      ],
+      "to": [
+        4.8,
+        32,
+        1.8
+      ],
+      "uuid": "a43ba275-3fce-49ab-8118-81b1cb50ab11",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            64,
+            0,
+            78,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            64,
+            0,
+            78,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            64,
+            0,
+            78,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            64,
+            0,
+            78,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            64,
+            0,
+            78,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            64,
+            0,
+            78,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.0,
+        31.5,
+        -0.4999999999999999
+      ]
+    },
+    {
+      "name": "Amethyst diadem",
+      "from": [
+        -1,
+        31.5,
+        -4.2
+      ],
+      "to": [
+        1,
+        34,
+        -3.6
+      ],
+      "uuid": "00fceafd-2831-40e8-aa65-b2be8685555a",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            96,
+            0,
+            98,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            96,
+            0,
+            98,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            96,
+            0,
+            98,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            96,
+            0,
+            98,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            96,
+            0,
+            98,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            96,
+            0,
+            98,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.0,
+        32.75,
+        -3.9000000000000004
+      ]
+    },
+    {
+      "name": "Necklace gem",
+      "from": [
+        -1,
+        22,
+        -2.8
+      ],
+      "to": [
+        1,
+        24,
+        -2.6
+      ],
+      "uuid": "d8155d86-2773-41aa-9f7c-5375d53f6cc4",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            96,
+            0,
+            98,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            96,
+            0,
+            98,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            96,
+            0,
+            98,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            96,
+            0,
+            98,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            96,
+            0,
+            98,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            96,
+            0,
+            98,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.0,
+        23.0,
+        -2.7
+      ]
+    },
+    {
+      "name": "Bodice gem",
+      "from": [
+        -1,
+        18,
+        -2.7
+      ],
+      "to": [
+        1,
+        20,
+        -2.5
+      ],
+      "uuid": "4c3593fa-4975-498a-9994-37e4f8adad52",
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            96,
+            0,
+            98,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            96,
+            0,
+            98,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            96,
+            0,
+            98,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            96,
+            0,
+            98,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            96,
+            0,
+            98,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            96,
+            0,
+            98,
+            2
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      },
+      "origin": [
+        0.0,
+        19.0,
+        -2.6
+      ]
+    },
+    {
+      "name": "Left eye",
+      "from": [
+        -2,
+        26,
+        -3.16
+      ],
+      "to": [
+        -1,
+        27,
+        -3.02
+      ],
+      "uuid": "610fa30f-5763-4c48-88a0-273cc28d15d6",
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -1.5,
+        26.5,
+        -3.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            96,
+            0,
+            104,
+            8
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            96,
+            0,
+            104,
+            8
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            96,
+            0,
+            104,
+            8
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            96,
+            0,
+            104,
+            8
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            96,
+            0,
+            104,
+            8
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            96,
+            0,
+            104,
+            8
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      }
+    },
+    {
+      "name": "Right eye",
+      "from": [
+        1,
+        26,
+        -3.16
+      ],
+      "to": [
+        2,
+        27,
+        -3.02
+      ],
+      "uuid": "efcf79d0-7163-4da5-a8a6-011ef9afd1ac",
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        1.5,
+        26.5,
+        -3.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            96,
+            0,
+            104,
+            8
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            96,
+            0,
+            104,
+            8
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            96,
+            0,
+            104,
+            8
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            96,
+            0,
+            104,
+            8
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            96,
+            0,
+            104,
+            8
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            96,
+            0,
+            104,
+            8
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      }
+    },
+    {
+      "name": "Left long hair outer lock",
+      "from": [
+        -5.6,
+        10,
+        -2.8
+      ],
+      "to": [
+        -4.199999999999999,
+        21,
+        -1.0
+      ],
+      "uuid": "410bfb5d-6ae3-490a-954d-065438ce5d5f",
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -4.8999999999999995,
+        15.5,
+        -1.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      }
+    },
+    {
+      "name": "Left long hair middle lock",
+      "from": [
+        -5.5,
+        17,
+        -3.15
+      ],
+      "to": [
+        -4.3999999999999995,
+        25,
+        -2.75
+      ],
+      "uuid": "fe87f624-4158-4e0a-8448-11b56ce48f6c",
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -4.949999999999999,
+        21.0,
+        -2.95
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            28,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            0,
+            28,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            28,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            28,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            28,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            28,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      }
+    },
+    {
+      "name": "Left hair highlight strand",
+      "from": [
+        -5.05,
+        15,
+        -3.2
+      ],
+      "to": [
+        -4.699999999999999,
+        22,
+        -3.1
+      ],
+      "uuid": "bb75a6c0-1f68-4b09-900c-20465d2e313d",
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -4.875,
+        18.5,
+        -3.1500000000000004
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            0,
+            22,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            18,
+            0,
+            22,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            18,
+            0,
+            22,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            0,
+            22,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            0,
+            22,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            0,
+            22,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      }
+    },
+    {
+      "name": "Left long back lock",
+      "from": [
+        -5.6,
+        11,
+        3.9
+      ],
+      "to": [
+        -4.1,
+        22,
+        4.7
+      ],
+      "uuid": "d59faf63-8459-418f-86dc-c54c67c980f8",
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -4.85,
+        16.5,
+        4.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      }
+    },
+    {
+      "name": "Right long hair outer lock",
+      "from": [
+        4.4,
+        10,
+        -2.8
+      ],
+      "to": [
+        5.800000000000001,
+        21,
+        -1.0
+      ],
+      "uuid": "c00022a3-7873-40eb-8761-379fe188c753",
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        5.1000000000000005,
+        15.5,
+        -1.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      }
+    },
+    {
+      "name": "Right long hair middle lock",
+      "from": [
+        4.5,
+        17,
+        -3.15
+      ],
+      "to": [
+        5.6000000000000005,
+        25,
+        -2.75
+      ],
+      "uuid": "05b62758-7eed-4445-9af0-599718802d5a",
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        5.050000000000001,
+        21.0,
+        -2.95
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            28,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            0,
+            28,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            28,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            28,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            28,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            28,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      }
+    },
+    {
+      "name": "Right hair highlight strand",
+      "from": [
+        4.95,
+        15,
+        -3.2
+      ],
+      "to": [
+        5.300000000000001,
+        22,
+        -3.1
+      ],
+      "uuid": "c3b82a4d-05eb-4814-8ed7-ae70f5b9d5cc",
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        5.125,
+        18.5,
+        -3.1500000000000004
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            0,
+            22,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            18,
+            0,
+            22,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            18,
+            0,
+            22,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            0,
+            22,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            0,
+            22,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            0,
+            22,
+            12
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      }
+    },
+    {
+      "name": "Right long back lock",
+      "from": [
+        4.4,
+        11,
+        3.9
+      ],
+      "to": [
+        5.9,
+        22,
+        4.7
+      ],
+      "uuid": "8ea34cf5-0cc8-42ca-9cc4-ea05963aeeda",
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        5.15,
+        16.5,
+        4.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            30,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      }
+    },
+    {
+      "name": "Left front overskirt panel",
+      "from": [
+        -4.8,
+        5,
+        -2.75
+      ],
+      "to": [
+        -2.2,
+        14,
+        -2.55
+      ],
+      "uuid": "7a5a06ab-14bc-4d1b-a103-30e0a29ada41",
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -3.5,
+        9.5,
+        -2.65
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            32,
+            0,
+            46,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            0,
+            46,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            32,
+            0,
+            46,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            32,
+            0,
+            46,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            32,
+            0,
+            46,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            32,
+            0,
+            46,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      }
+    },
+    {
+      "name": "Right front overskirt panel",
+      "from": [
+        2.2,
+        5,
+        -2.75
+      ],
+      "to": [
+        4.8,
+        14,
+        -2.55
+      ],
+      "uuid": "0b178c22-f8c1-42c0-a7cf-c15893a03853",
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        3.5,
+        9.5,
+        -2.65
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            32,
+            0,
+            46,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            0,
+            46,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            32,
+            0,
+            46,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            32,
+            0,
+            46,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            32,
+            0,
+            46,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            32,
+            0,
+            46,
+            14
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      }
+    },
+    {
+      "name": "Left skirt gold hem",
+      "from": [
+        -4.9,
+        5,
+        -2.9
+      ],
+      "to": [
+        -3.9,
+        6,
+        -2.7
+      ],
+      "uuid": "3cf925aa-063e-4505-98fd-5db335ae8d30",
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -4.4,
+        5.5,
+        -2.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            64,
+            0,
+            76,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            64,
+            0,
+            76,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            64,
+            0,
+            76,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            64,
+            0,
+            76,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            64,
+            0,
+            76,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            64,
+            0,
+            76,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      }
+    },
+    {
+      "name": "Right skirt gold hem",
+      "from": [
+        3.9,
+        5,
+        -2.9
+      ],
+      "to": [
+        4.9,
+        6,
+        -2.7
+      ],
+      "uuid": "64f61f9f-bbb5-4621-a0ab-5e78f722c494",
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        4.4,
+        5.5,
+        -2.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            64,
+            0,
+            76,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            64,
+            0,
+            76,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            64,
+            0,
+            76,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            64,
+            0,
+            76,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            64,
+            0,
+            76,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            64,
+            0,
+            76,
+            6
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      }
+    },
+    {
+      "name": "Waist gold belt",
+      "from": [
+        -4,
+        14,
+        -2.8
+      ],
+      "to": [
+        4,
+        15,
+        -2.5
+      ],
+      "uuid": "5dcbe0c5-7207-48fd-9cc6-077d1d2e9b90",
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.0,
+        14.5,
+        -2.65
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            64,
+            0,
+            78,
+            5
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "east": {
+          "uv": [
+            64,
+            0,
+            78,
+            5
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "south": {
+          "uv": [
+            64,
+            0,
+            78,
+            5
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "west": {
+          "uv": [
+            64,
+            0,
+            78,
+            5
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "up": {
+          "uv": [
+            64,
+            0,
+            78,
+            5
+          ],
+          "texture": 0,
+          "tint": 0
+        },
+        "down": {
+          "uv": [
+            64,
+            0,
+            78,
+            5
+          ],
+          "texture": 0,
+          "tint": 0
+        }
+      }
+    }
+  ],
+  "outliner": [
+    {
+      "name": "Lucia",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "uuid": "81c176e0-97f3-4ab2-b3ff-3b8a1037e17d",
+      "children": [
+        "e1119d80-a344-49ff-82bc-00e9b02dacc6",
+        "a41aa7b6-0df9-4fbd-b901-9aebde36b315",
+        "684a77dd-1bf0-435a-a7aa-c94fd6b0db67",
+        "a7938c78-ff03-446f-a11f-cb36ce1909f1",
+        "ced73df2-538f-41f6-b8c8-3af3c171773c",
+        "946e5c02-c0da-4db5-bf97-fc3dd924ff4a",
+        "b1977129-55d7-43c2-8eda-547baac2676b",
+        "ecb256cd-5f72-4949-aa56-087b3c5e4bc5",
+        "0e928dae-e3fe-4def-9dde-660564e58bf1"
+      ],
+      "export": true,
+      "isOpen": true
+    },
+    {
+      "name": "Body",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "uuid": "e1119d80-a344-49ff-82bc-00e9b02dacc6",
+      "children": [
+        "d7f9d2f2-161a-4f0e-9fcf-6c085c7bac92",
+        "444d819c-e951-41a1-92a8-c716900882c6"
+      ],
+      "export": true,
+      "isOpen": true
+    },
+    {
+      "name": "Head",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "uuid": "a41aa7b6-0df9-4fbd-b901-9aebde36b315",
+      "children": [
+        "88b95738-b9e0-4542-9eeb-02b85379c44b",
+        "e78e74bf-f38a-410a-a1ab-28eb396248a5"
+      ],
+      "export": true,
+      "isOpen": true
+    },
+    {
+      "name": "Hair",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "uuid": "684a77dd-1bf0-435a-a7aa-c94fd6b0db67",
+      "children": [
+        "c9f0ad9d-94e1-424e-8de7-c5555d910321",
+        "b7f4389d-225a-4d16-89b4-754c5fd449c1",
+        "383c5f66-8c1b-418c-bed3-7ede53160450",
+        "18796fae-9f88-4ef3-870a-4467e66e6ccb",
+        "e239fdb7-8314-4d6b-852f-079c810a062b",
+        "b87ca538-6420-4bcf-bd41-7dce8149b0bb",
+        "cc5f6349-9a77-4f3a-b388-75dfa068239c",
+        "9d0391f7-c88b-49bd-96b6-1cca1838cf7d",
+        "410bfb5d-6ae3-490a-954d-065438ce5d5f",
+        "fe87f624-4158-4e0a-8448-11b56ce48f6c",
+        "bb75a6c0-1f68-4b09-900c-20465d2e313d",
+        "d59faf63-8459-418f-86dc-c54c67c980f8",
+        "c00022a3-7873-40eb-8761-379fe188c753",
+        "05b62758-7eed-4445-9af0-599718802d5a",
+        "c3b82a4d-05eb-4814-8ed7-ae70f5b9d5cc",
+        "8ea34cf5-0cc8-42ca-9cc4-ea05963aeeda"
+      ],
+      "export": true,
+      "isOpen": true
+    },
+    {
+      "name": "Crown and Jewels",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "uuid": "a7938c78-ff03-446f-a11f-cb36ce1909f1",
+      "children": [
+        "9e1ce6b0-d0fc-4179-9f05-bcd1add9764d",
+        "a43ba275-3fce-49ab-8118-81b1cb50ab11",
+        "00fceafd-2831-40e8-aa65-b2be8685555a",
+        "d8155d86-2773-41aa-9f7c-5375d53f6cc4",
+        "4c3593fa-4975-498a-9994-37e4f8adad52"
+      ],
+      "export": true,
+      "isOpen": true
+    },
+    {
+      "name": "Royal Dress",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "uuid": "ced73df2-538f-41f6-b8c8-3af3c171773c",
+      "children": [
+        "8ca6ac1f-3a39-4a29-9958-bff21330b39f",
+        "e14e6703-4174-4454-96f1-9cd8f2a51f17",
+        "5856ebbe-ed10-40cc-9b79-201768dcdb83",
+        "35c5256e-a4e4-463d-8c29-84a15bcd9037",
+        "7a5a06ab-14bc-4d1b-a103-30e0a29ada41",
+        "0b178c22-f8c1-42c0-a7cf-c15893a03853",
+        "3cf925aa-063e-4505-98fd-5db335ae8d30",
+        "64f61f9f-bbb5-4621-a0ab-5e78f722c494",
+        "5dcbe0c5-7207-48fd-9cc6-077d1d2e9b90"
+      ],
+      "export": true,
+      "isOpen": true
+    },
+    {
+      "name": "Cape",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "uuid": "946e5c02-c0da-4db5-bf97-fc3dd924ff4a",
+      "children": [
+        "c8106da9-3e15-4f6e-bff9-89edaa82ce90",
+        "a53e5ea6-b285-487c-a0dd-e275caa2e1f6",
+        "7af94eba-d0fd-4591-b02d-04f0e36f9b0b",
+        "523356a4-d61e-4995-8421-2ae6eb24842e"
+      ],
+      "export": true,
+      "isOpen": true
+    },
+    {
+      "name": "Arms",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "uuid": "b1977129-55d7-43c2-8eda-547baac2676b",
+      "children": [
+        "9297033e-9347-4d36-b579-ebbe1599b4a4",
+        "e57d143d-ea9a-43d4-a5ca-23181a0477a2",
+        "e2acbeb1-4090-4866-abd6-53abf107d658",
+        "3d0da1ef-bf89-48eb-aa2e-f60bc5a47da9",
+        "167dd410-0061-4c4b-98ef-c3aa1be6b665",
+        "e5150946-f97d-46d8-8751-b8f0140dc1bd",
+        "fe0441df-096f-417a-ba4f-634a7e6ecc9d",
+        "4f52e243-9300-4d8c-9565-1dc58b8558f4",
+        "3c89d5fa-81ec-4214-b481-7aa6cb1205f2",
+        "2c724948-0caf-4117-a224-a6ac714c3bc4"
+      ],
+      "export": true,
+      "isOpen": true
+    },
+    {
+      "name": "Legs and Boots",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "uuid": "ecb256cd-5f72-4949-aa56-087b3c5e4bc5",
+      "children": [
+        "dfb02467-2d1b-4c61-a42b-a58a4dd88a8b",
+        "10fcf8b1-24f5-4ec5-a108-e0a3d18772d4",
+        "ea92bd43-ae8e-4f5a-af57-7ec90b820612",
+        "f700171e-2dfa-40cf-98ff-f7f450635f18",
+        "32dac5cd-fd02-4b8e-91e0-f1993e5f9a6f",
+        "fd5c77b1-2240-410e-9b42-7b254b1f358b"
+      ],
+      "export": true,
+      "isOpen": true
+    },
+    {
+      "name": "Eyes",
+      "origin": [
+        0,
+        27,
+        -3
+      ],
+      "color": 0,
+      "uuid": "0e928dae-e3fe-4def-9dde-660564e58bf1",
+      "children": [
+        "610fa30f-5763-4c48-88a0-273cc28d15d6",
+        "efcf79d0-7163-4da5-a8a6-011ef9afd1ac"
+      ],
+      "export": true,
+      "isOpen": true
+    }
+  ],
+  "textures": [
+    {
+      "path": "Lucia_Texture.png",
+      "name": "Lucia_Texture.png",
+      "folder": "",
+      "namespace": "",
+      "id": 0,
+      "group": null,
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "particle": false,
+      "use_as_default": true,
+      "layers": [],
+      "sync_to_project": false,
+      "saved": true,
+      "uuid": "eda2a18b-29fd-4815-83c1-514fd7897179",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAACB0lEQVR4nO3asWqTURgG4Mb8/ZO2adM0wRqRQooIIi7egbfgJXgB3kJHV3F2FEcXEQoVnBxcBFEEsTgodClKFalFBF37HadDxMHvebYXQjnCy/8eDnb27t/+tXDKbGt6Oi5MRmshD6eTkC9evhly2/RCbrpNyIvdxZAPNq7E3/c3Qu62yzH34nnu3Tob8vbsQjz/eBTyyua5kB/sXA95azOef7Qazz8dx/Pv3Pke8njQD3nQj79fX25DfvTiUshrxb+/367Ev9cbhvzx7d2Qh208/1ITzz9o4nnOhEQ6CpCcAiTX1G7+k91nc23+l+Oj+PvzdZt/fPgm5O3ZtarNf/p4b67N330ezz8eDKs2/+WHT3Nt/vvD1yFPKjd//2s8vy9AcgqQnAIk19RufnlnqN388s7ws3Lzy3eC2s0v3wm+fa7b/PLOcPCubvPLd4KTH3WbX94Zlk7qNr98J/AFSE4BklOA5JrazS/vDLWbX94Zaje/fCeo3fzyzrBaufnlO0Ht5pfvBLWb/8c7QeXml+8EvgDJKUByCpBc5+jVw/D/AWqtX73R+XvH4V/zBUhOAZJTgOQUIDkFSE4BklOA5BQgOQVITgGSU4DkFCA5BUhOAZJTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4L/3G69cZIUHfrpPAAAAAElFTkSuQmCC"
+    }
+  ],
+  "animations": [
+    {
+      "name": "Idle \u2014 regal breathing",
+      "loop": "loop",
+      "length": 2,
+      "animators": {
+        "e1119d80-a344-49ff-82bc-00e9b02dacc6": {
+          "name": "Body",
+          "type": "bone",
+          "keyframes": [
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ],
+              "uuid": "f8a6c9e2-d766-4091-a14a-47e192a1f04e",
+              "time": 0,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "0.6",
+                  "y": "0",
+                  "z": "0"
+                }
+              ],
+              "uuid": "5d4420ee-6c94-4d4e-bc31-13d45d80876a",
+              "time": 1,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ],
+              "uuid": "b5a39b1d-997d-4b63-ba3a-204034c8155c",
+              "time": 2,
+              "interpolation": "catmullrom"
+            }
+          ]
+        },
+        "684a77dd-1bf0-435a-a7aa-c94fd6b0db67": {
+          "name": "Hair",
+          "type": "bone",
+          "keyframes": [
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ],
+              "uuid": "69dc206b-4cba-4977-aef7-d7cb0a0b45ef",
+              "time": 0,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0.5",
+                  "z": "0"
+                }
+              ],
+              "uuid": "b7a14bc2-ef8f-485f-88cb-5ed785ab00a4",
+              "time": 1,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ],
+              "uuid": "84ad213f-df3b-4c1c-9ff1-e11395728c77",
+              "time": 2,
+              "interpolation": "catmullrom"
+            }
+          ]
+        },
+        "946e5c02-c0da-4db5-bf97-fc3dd924ff4a": {
+          "name": "Cape",
+          "type": "bone",
+          "keyframes": [
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ],
+              "uuid": "7b0f5f2e-cfb0-4595-a4ae-7f7f05c143ba",
+              "time": 0,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "1.2",
+                  "y": "0",
+                  "z": "0"
+                }
+              ],
+              "uuid": "3aba0a59-7e4f-490f-8430-45688a5e32e5",
+              "time": 1,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ],
+              "uuid": "baa31b2c-34f2-4745-99da-de51de20f60f",
+              "time": 2,
+              "interpolation": "catmullrom"
+            }
+          ]
+        }
+      },
+      "uuid": "61192cd7-1d12-4f46-9c24-371bff2c3cd5",
+      "override": false
+    },
+    {
+      "name": "Walk \u2014 catwalk",
+      "loop": "loop",
+      "length": 0.9,
+      "animators": {
+        "b1977129-55d7-43c2-8eda-547baac2676b": {
+          "name": "Arms",
+          "type": "bone",
+          "keyframes": [
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ],
+              "uuid": "dc6c6c3c-ec40-40d3-9398-62d905891c18",
+              "time": 0,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "4"
+                }
+              ],
+              "uuid": "eb29b3b2-2ef1-4dfb-870e-6e02d37f0329",
+              "time": 0.225,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ],
+              "uuid": "9ce8d07b-481c-4e83-8be5-ebcb8a16cf95",
+              "time": 0.45,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "-4"
+                }
+              ],
+              "uuid": "3446b794-7a72-49ea-b4e5-fe9cd019e5c4",
+              "time": 0.675,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ],
+              "uuid": "5bea641b-2074-4f99-8350-24cb3ac633e4",
+              "time": 0.9,
+              "interpolation": "catmullrom"
+            }
+          ]
+        },
+        "ecb256cd-5f72-4949-aa56-087b3c5e4bc5": {
+          "name": "Legs and Boots",
+          "type": "bone",
+          "keyframes": [
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "16",
+                  "y": "0",
+                  "z": "0"
+                }
+              ],
+              "uuid": "716c06c8-7845-4a7c-9d53-a4feca186f54",
+              "time": 0,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ],
+              "uuid": "5bb17b0d-f25e-4824-bb33-f99bac879929",
+              "time": 0.225,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "-16",
+                  "y": "0",
+                  "z": "0"
+                }
+              ],
+              "uuid": "6c1f3757-1070-4520-9acd-31de2acc66e4",
+              "time": 0.45,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ],
+              "uuid": "eb7a4081-109b-426f-b5e1-45ecdb119207",
+              "time": 0.675,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "16",
+                  "y": "0",
+                  "z": "0"
+                }
+              ],
+              "uuid": "71f97976-3506-4f0a-8c4d-d1f6accb1ffe",
+              "time": 0.9,
+              "interpolation": "catmullrom"
+            }
+          ]
+        },
+        "946e5c02-c0da-4db5-bf97-fc3dd924ff4a": {
+          "name": "Cape",
+          "type": "bone",
+          "keyframes": [
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "-2"
+                }
+              ],
+              "uuid": "0df069d1-cd8d-4c19-a0e4-cf41ec5a7a62",
+              "time": 0,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "2",
+                  "y": "0",
+                  "z": "0"
+                }
+              ],
+              "uuid": "62276add-2de0-4400-ab7c-c9678da39fd7",
+              "time": 0.225,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "2"
+                }
+              ],
+              "uuid": "fd307855-eb37-494f-a21d-c184e4385a91",
+              "time": 0.45,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "-2",
+                  "y": "0",
+                  "z": "0"
+                }
+              ],
+              "uuid": "2866218e-a39b-4aab-aa75-647727574141",
+              "time": 0.675,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "rotation",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "-2"
+                }
+              ],
+              "uuid": "5c0d68f7-cd17-4cd1-a7a5-cfe7f5db4d70",
+              "time": 0.9,
+              "interpolation": "catmullrom"
+            }
+          ]
+        }
+      },
+      "uuid": "1e211edf-15ef-4882-8b0d-c6b63c86dc0e",
+      "override": false
+    },
+    {
+      "name": "Blink",
+      "loop": "once",
+      "length": 0.22,
+      "animators": {
+        "0e928dae-e3fe-4def-9dde-660564e58bf1": {
+          "name": "Eyes",
+          "type": "bone",
+          "keyframes": [
+            {
+              "channel": "scale",
+              "data_points": [
+                {
+                  "x": "1",
+                  "y": "1",
+                  "z": "1"
+                }
+              ],
+              "uuid": "3479accd-8375-4b20-972e-2478649b2f20",
+              "time": 0,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "scale",
+              "data_points": [
+                {
+                  "x": "1",
+                  "y": "0.08",
+                  "z": "1"
+                }
+              ],
+              "uuid": "2ee35178-3479-4252-9edf-d09125f91a03",
+              "time": 0.09,
+              "interpolation": "catmullrom"
+            },
+            {
+              "channel": "scale",
+              "data_points": [
+                {
+                  "x": "1",
+                  "y": "1",
+                  "z": "1"
+                }
+              ],
+              "uuid": "4e154143-f572-44d7-a348-124b523651ba",
+              "time": 0.22,
+              "interpolation": "catmullrom"
+            }
+          ]
+        }
+      },
+      "uuid": "f2bbcca8-9c45-4129-89b5-8739b5ec4072",
+      "override": false
+    }
+  ],
+  "display": {},
+  "groups": []
+}

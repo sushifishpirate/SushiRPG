@@ -1,0 +1,308 @@
+ goblin_sword:
+  Type: POLAR_BEAR
+  Display: 'Goblin Warrior'
+  Health: 20
+  Damage: 0
+  Faction: Goblin
+  Modules:
+    ThreatTable: true
+  AIGoalSelectors:
+  - 0 clear
+  - 1 meleeattack
+  - 2 randomstroll
+  - 3 gotoparent
+  AITargetSelectors:
+  - 0 clear
+  - 1 players
+  Skills:
+  - leap{velocity=100} @target ~onTimer:60 .5
+  - sound{s=entity.pillager.ambient;p=2;v=.2} @self ~onTimer:40 .5
+  - skill{s=noshield} @self ~onSpawn .25
+  - skill{s=breakshield} @self ~onDamaged
+  - skill{s=goblinwarrior} @self ~onSpawn
+  - model{mid=goblin_sword;n=false} @self ~onSpawn
+  - skill{s=goblinInit;sync=true} @self ~onAttack
+  - skill{s=goblinCRIT;sync=true} @self ~onAttack .25
+  - skill{s=die_goblin} @self ~onDeath
+  - skill{s=goblinshield} @self ~onDamaged
+  - state{s=hurt} @self ~onDamaged
+  - skill{s=shielddamage} @self ~onDamaged
+  Drops:
+  - wooden_sword 1 .25
+  - leather_boots 1 .15
+  Options:
+    AlwaysShowName: false
+    Silent: true
+    MovementSpeed: 0.3
+    MaxCombatDistance: 25
+    PreventOtherDrops: true
+    PreventBlockInfection: true
+    
+ goblin_club:
+  Type: POLAR_BEAR
+  Display: 'Goblin Warrior'
+  Health: 20
+  Damage: 0
+  Faction: Goblin
+  Modules:
+    ThreatTable: true
+  AIGoalSelectors:
+  - 0 clear
+  - 1 meleeattack
+  - 2 randomstroll
+  - 3 gotoparent
+  AITargetSelectors:
+  - 0 clear
+  - 1 players
+  Skills:
+  - leap{velocity=100} @target ~onTimer:60 .5
+  - sound{s=entity.pillager.ambient;p=2;v=.2} @self ~onTimer:40 .5
+  - skill{s=noshield} @self ~onSpawn .25
+  - skill{s=breakshield} @self ~onDamaged
+  - skill{s=goblinwarrior_club} @self ~onSpawn
+  - model{mid=goblin_club;n=false} @self ~onSpawn
+  - skill{s=goblinInit;sync=true} @self ~onAttack
+  - skill{s=goblinCRIT;sync=true} @self ~onAttack .25
+  - skill{s=die_goblin} @self ~onDeath
+  - skill{s=goblinshield} @self ~onDamaged
+  - state{s=hurt} @self ~onDamaged
+  - skill{s=shielddamage} @self ~onDamaged
+  Drops:
+  - leather_boots 1 .15
+  Options:
+    AlwaysShowName: false
+    Silent: true
+    MovementSpeed: 0.3
+    MaxCombatDistance: 32
+    PreventOtherDrops: true
+    PreventBlockInfection: true
+    
+ goblin_archer:
+  Type: POLAR_BEAR
+  Display: 'Goblin Archer'
+  Health: 10
+  Damage: .1
+  Modules:
+    ThreatTable: true
+  Equipment:
+  - leather_helmet:HEAD
+  - bow:HAND
+  Faction: Goblin
+  AIGoalSelectors:
+  - 0 clear
+  - 1 meleeattack
+  - 2 randomstroll
+  - 3 gotoparent
+  AITargetSelectors:
+  - 0 clear
+  - 1 players
+  Skills:
+  - sound{s=entity.pillager.ambient;p=2;v=.2} @self ~onTimer:40 .5
+  - skill{s=goblinarcher} @self ~onSpawn
+  - model{mid=goblin_archer;n=false} @self ~onSpawn
+  - skill{s=goblinInitbow;sync=true} @self ~onAttack
+  - skill{s=goblinShoot;sync=true} @Target ~onTimer:40 .5
+  - skill{s=die_goblin} @self ~onDeath
+  - state{s=hurt} @self ~onDamaged
+  Drops:
+  - cookie 1 .1
+  - leather_helmet 1 .15
+  - bow 1 .25
+  - arrow 5 .5
+  - leather_boots 1 .15
+  Options:
+    AlwaysShowName: false
+    Silent: true
+    MovementSpeed: 0.3
+    MaxCombatDistance: 32
+    PreventOtherDrops: true
+    PreventBlockInfection: true
+    
+ goblin_undead:
+  Type: ENDERMITE
+  Display: 'Undead Goblin'
+  Health: 10
+  Damage: 0
+  Faction: Goblin
+  Modules:
+    ThreatTable: true
+  AIGoalSelectors:
+  - 0 clear
+  - 1 meleeattack
+  - 2 randomstroll
+  - 3 gotoparent
+  AITargetSelectors:
+  - 0 clear
+  - 1 players
+  Skills:
+  - leap{velocity=100} @target ~onTimer:60 .5
+  - sound{s=entity.skeleton.ambient;p=2;v=.2} @self ~onTimer:40 .5
+  - model{mid=goblin_undead;n=false;i=true} @self ~onSpawn
+  - skill{s=goblinInit;sync=true} @self ~onAttack
+  - skill{s=goblinCRIT;sync=true} @self ~onAttack .25
+  - skill{s=die_goblin_undead} @self ~onDeath
+  - skill{s=skeleton_spawn} @self ~onSpawn
+  - state{s=hurt} @self ~onDamaged
+  Drops:
+  - bone 2 .25
+  - bone_meal 1 .15
+  Options:
+    AlwaysShowName: false
+    Silent: true
+    MovementSpeed: 0.3
+    MaxCombatDistance: 32
+    PreventOtherDrops: true
+    PreventBlockInfection: true
+    
+ goblin_shaman:
+  Type: POLAR_BEAR
+  Display: 'Goblin Shaman'
+  Health: 60
+  Damage: 0
+  Faction: Goblin
+  Modules:
+    ThreatTable: true
+  AIGoalSelectors:
+  - 0 clear
+  - 1 meleeattack
+  - 2 randomstroll
+  - 3 gotoparent
+  AITargetSelectors:
+  - 0 clear
+  - 1 players
+  Skills:
+  - skill{s=wd_randomtele} @self ~onTimer:80
+  - sound{s=entity.pillager.ambient;p=.5;v=.2} @self ~onTimer:60 .5
+  - model{mid=goblin_shaman;n=false} @self ~onSpawn
+  - skill{s=shamanInit;sync=true} @self ~onAttack
+  - skill{s=die_shaman} @self ~onDeath
+  - skill{s=shamancloud} @self ~onTimer:40
+  - skill{s=shamanhurt} @self ~onDamaged
+  - skill{s=REVIVE} @self ~onSignal:REVIVE .5
+  - skill{s=wd_shootskull} @target ~onTimer:100 .5
+  Options:
+    AlwaysShowName: false
+    Silent: true
+    MovementSpeed: 0.15
+    MaxCombatDistance: 32
+    PreventOtherDrops: true
+    KnockbackResistance: 1
+    PreventBlockInfection: true
+    
+ goblin_king:
+  Type: RAVAGER
+  Display: 'Goblin King'
+  Health: 200
+  Damage: 0
+  Faction: Goblin
+  Modules:
+    ThreatTable: true
+  AIGoalSelectors:
+  - 0 clear
+  - 1 meleeattack
+  - 2 randomstroll
+  AITargetSelectors:
+  - 0 clear
+  - 1 players
+  Drops:
+  - goblinkingaxe 1 .5
+  Skills:
+  - sound{s=entity.pillager.ambient;p=.5;v=.1} @self ~onTimer:60 .5
+  - model{mid=goblin_king;n=false} @self ~onSpawn
+  - skill{s=goblinkingSpin} @self ~onTimer:120
+  - skill{s=goblinkingInit;sync=true} @self ~onAttack
+  - skill{s=die_goblinking} @self ~onDeath
+  - skill{s=goblinkinghurt} @self ~onDamaged
+  - skill{s=fallengoblins} @self ~onSignal:DIED
+  - skill{s=kingrally} @self ~onTimer:120
+  - skill{s=kingspawn} @self ~onSpawn
+  - potion{type=SLOW;duration=9999;level=2} @self ~onSpawn
+  - skill{s=goblinkingknockup} @self ~onSignal:chargeend
+  Options:
+    AlwaysShowName: false
+    Silent: false
+    MovementSpeed: 0.1
+    MaxCombatDistance: 32
+    PreventOtherDrops: true
+    KnockbackResistance: 1
+    PreventBlockInfection: true
+    
+ spineffect:
+  Type: SILVERFISH
+  Health: 1
+  Damage: 0
+  Faction: Goblin
+  Skills:
+  - model{mid=spineffect;n=false} @self ~onSpawn
+  - skill{s=spineffect} @self ~onSpawn
+  Options:
+    HasGravity: false
+    AlwaysShowName: false
+    Silent: true
+    MovementSpeed: 0.1
+    MaxCombatDistance: 32
+    PreventOtherDrops: true
+    KnockbackResistance: 1
+    PreventBlockInfection: true
+    
+ chargemarker:
+  Type: ARMOR_STAND
+  Health: 1
+  Damage: 0
+  Faction: Goblin
+  Skills:
+  - skill{s=chargemarkersignal} @self ~onTimer:5
+  Options:
+    AlwaysShowName: false
+    MaxCombatDistance: 32
+    PreventOtherDrops: true
+    KnockbackResistance: 1
+    Invisible: true
+    
+ playershieldbreak:
+  Type: ARMOR_STAND
+  Health: 1
+  Damage: 0
+  Faction: Goblin
+  Skills:
+  - model{mid=shieldbreak;n=false} @self ~onSpawn
+  - skill{s=playershieldbreak} @self ~onSpawn
+  Options:
+    AlwaysShowName: false
+    MaxCombatDistance: 32
+    PreventOtherDrops: true
+    KnockbackResistance: 1
+    Invisible: true
+    
+ groundcrack:
+  Type: ARMOR_STAND
+  Health: 1
+  Damage: 0
+  Faction: Goblin
+  Skills:
+  - model{mid=groundcrack;n=false} @self ~onSpawn
+  - skill{s=groundcrack} @self ~onSpawn
+  Options:
+    AlwaysShowName: false
+    MaxCombatDistance: 32
+    PreventOtherDrops: true
+    KnockbackResistance: 1
+    Invisible: true
+    
+ goblintreasure:
+  Type: ARMOR_STAND
+  Health: 1
+  Damage: 0
+  Skills:
+  - model{mid=goblin_treasure;n=false;d=false} @self ~onSpawn
+  - skill{s=opengoblintreasure} @self ~onInteract
+  Options:
+    Invincible: true
+    NoAI: true
+    AlwaysShowName: false
+    MaxCombatDistance: 32
+    PreventOtherDrops: true
+    KnockbackResistance: 1
+  
+   
+    

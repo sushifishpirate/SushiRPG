@@ -1,0 +1,449 @@
+
+#########################################################
+## Developed by Little Room, patreon.com/littleroomdev ##
+#########################################################
+
+NPCgreetfx:
+  Skills:
+  - delay 60
+  - remove @self
+
+NPCplayercheck:
+  Conditions:
+  - playerwithin{d=5} false
+  Skills:
+  - setstance{stance=alone;li=3;lo=3} @self
+
+NPCfidget:
+  Conditions:
+  - stance{s=player} true
+  Skills:
+  - state{s=fidget;li=3;lo=3} @self
+ 
+ 
+NPCGreet:
+  Cooldown: 5
+  Conditions:
+  - stance{s=alone} true
+  - playerwithin{d=5} true
+  Skills:
+  - state{s=alone;r=true} @self
+  - summon{t=NPCGREETFX} @Forward{f=0;y=1.75}
+  - setstance{stance=player} @self
+  - state{s=greet;li=3;lo=3} @self
+  - message{msg="<mob.name>&f<&co> Hello Traveller!"} @PIR{r=6}
+
+### BLACKSMITH ###
+
+blacksmithLOOKATANVIL:
+  Cooldown: 2
+  TargetConditions:
+  - blocktype{type=ANVIL} true
+  Conditions:
+  - stance{s=alone} true
+  Skills:
+  - summon{t=blacksmith_lookhelper}
+  - look{headOnly=false;immediately=true;repeat=2;repeatInterval=20} @children{target=armorstands}
+  - delay 40
+  - remove @children{target=armorstands}
+  
+blacksmithNPCAlone:
+  Conditions:
+  - stance{s=alone} true
+  Skills:
+  - skill{s=blacksmithLOOKATANVIL} @BlocksNearOrigin{radius=3;radiusy=3;noise=0;shape=cube;onlyair=false;noair=true}
+  - state{s=alone} @self
+  - delay 10
+  - skill{s=blacksmithNPCaloneFX} @self
+
+blacksmithNPCaloneFX:
+  Conditions:
+  - stance{s=alone} true
+  Skills:
+  - sound{s=block.anvil.place;v=.2} @self
+  - effect:particles{particle=crit;amount=5;hS=.1;vS=.1;speed=.1} @ModelPart{m=blacksmith;p=righthand;offset=LOCAL;z=0.5;y=-1}
+  
+blacksmithNPCInteract:
+  Skills:
+  - message{msg="<mob.name>&f<&co> I still need to be set up!"} @PIR{r=4}
+  
+blacksmithNPCGreet:
+  Cooldown: 5
+  Conditions:
+  - stance{s=alone} true
+  - playerwithin{d=5} true
+  Skills:
+  - state{s=alone;r=true} @self
+  - summon{t=NPCGREETFX} @Forward{f=0;y=1.75}
+  - setstance{stance=player} @self
+  - state{s=greet;li=3;lo=3} @self
+  - randomskill{skills=blacksmithspeech1,blacksmithspeech2,blacksmithspeech3} @self
+  
+blacksmithspeech1:
+  Skills:
+  - jsonmessage{m="[{'text':'<&nl>                   &0Whew<&cm> whatcha need?<&nl><&nl>&f     ⏳    <&nl>         &f⏰<&nl><&nl><&nl>'}]"} @NearestPlayer{r=6}
+  
+blacksmithspeech2:
+  Skills:
+  - jsonmessage{m="[{'text':'<&nl>                   &0Hammer away!<&nl><&nl>&f     ⏳    <&nl>         &f⏰<&nl><&nl><&nl>'}]"} @NearestPlayer{r=6}
+  
+blacksmithspeech3:
+  Skills:
+  - jsonmessage{m="[{'text':'<&nl>                   &0Anything catch your eye?<&nl><&nl>&f     ⏳    <&nl>         &f⏰<&nl><&nl><&nl>'}]"} @NearestPlayer{r=6}
+
+  
+### WIZARD ###
+
+
+wizardNPCAlone:
+  Conditions:
+  - stance{s=alone} true
+  Skills:
+  - state{s=alone} @self
+  
+  
+wizardNPCInteract:
+  Skills:
+  - message{msg="<mob.name>&f<&co> I still need to be set up!"} @PIR{r=4}
+  
+wizardNPCGreet:
+  Cooldown: 5
+  Conditions:
+  - stance{s=alone} true
+  - playerwithin{d=5} true
+  Skills:
+  - state{s=alone;r=true} @self
+  - summon{t=NPCGREETFX} @Forward{f=0;y=1.75}
+  - setstance{stance=player} @self
+  - state{s=greet;li=3;lo=3} @self
+  - randomskill{skills=wizardspeech1,wizardspeech2,wizardspeech3} @self
+  
+wizardspeech1:
+  Skills:
+  - jsonmessage{m="[{'text':'<&nl>                   &0I knew youd be here.<&nl><&nl>&f     ⏏    <&nl>         &f⏰<&nl><&nl><&nl>'}]"} @NearestPlayer{r=6}
+  
+wizardspeech2:
+  Skills:
+  - jsonmessage{m="[{'text':'<&nl>                   &0Need a Spell?<&nl><&nl>&f     ⏏    <&nl>         &f⏰<&nl><&nl><&nl>'}]"} @NearestPlayer{r=6}
+  
+wizardspeech3:
+  Skills:
+  - jsonmessage{m="[{'text':'<&nl>                   &0Looking for something?<&nl><&nl>&f     ⏏    <&nl>         &f⏰<&nl><&nl><&nl>'}]"} @NearestPlayer{r=6}
+
+  
+  
+### BUTCHER ###
+
+
+butcherNPCAlone:
+  Conditions:
+  - stance{s=alone} true
+  Skills:
+  - state{s=alone} @self
+  
+  
+butcherNPCInteract:
+  Skills:
+  - message{msg="<mob.name>&f<&co> I still need to be set up!"} @PIR{r=4}
+  
+butcherNPCGreet:
+  Cooldown: 5
+  Conditions:
+  - stance{s=alone} true
+  - playerwithin{d=5} true
+  Skills:
+  - state{s=alone;r=true} @self
+  - summon{t=NPCGREETFX} @Forward{f=0;y=1.75}
+  - setstance{stance=player} @self
+  - state{s=greet;li=3;lo=3} @self
+  - randomskill{skills=butcherspeech1,butcherspeech2,butcherspeech3} @self
+  
+butcherspeech1:
+  Skills:
+  - jsonmessage{m="[{'text':'<&nl>                   &0Fresh Meat!<&nl><&nl>&f     ⏫    <&nl>         &f⏰<&nl><&nl><&nl>'}]"} @NearestPlayer{r=6}
+  
+butcherspeech2:
+  Skills:
+  - jsonmessage{m="[{'text':'<&nl>                   &0Dont be afraid.<&nl><&nl>&f     ⏫    <&nl>         &f⏰<&nl><&nl><&nl>'}]"} @NearestPlayer{r=6}
+  
+butcherspeech3:
+  Skills:
+  - jsonmessage{m="[{'text':'<&nl>                   &0You look Hungry.<&nl><&nl>&f     ⏫    <&nl>         &f⏰<&nl><&nl><&nl>'}]"} @NearestPlayer{r=6}
+
+  
+  
+### ARCHER ###
+
+
+archerNPCAlone:
+  Conditions:
+  - stance{s=alone} true
+  Skills:
+  - state{s=alone} @self
+  
+  
+archerNPCInteract:
+  #Conditions:
+  #- lasthitbox{h=hitbox2}
+  Skills:
+  - message{msg="<mob.name>&f<&co> I still need to be set up!"} @PIR{r=4}
+  
+archerNPCGreet:
+  Cooldown: 5
+  Conditions:
+  - stance{s=alone} true
+  - playerwithin{d=5} true
+  Skills:
+  - state{s=alone;r=true} @self
+  - summon{t=NPCGREETFX} @Forward{f=0;y=1.75}
+  - setstance{stance=player} @self
+  - state{s=greet;li=3;lo=3} @self
+  - randomskill{skills=archerspeech1,archerspeech2,archerspeech3} @self
+  
+archerspeech1:
+  Skills:
+  - jsonmessage{m="[{'text':'<&nl>                   &0Youre spooking my bird.<&nl><&nl>&f     ⏪    <&nl>         &f⏰<&nl><&nl><&nl>'}]"} @NearestPlayer{r=6}
+  
+archerspeech2:
+  Skills:
+  - jsonmessage{m="[{'text':'<&nl>                   &0Need supplies?<&nl><&nl>&f     ⏪    <&nl>         &f⏰<&nl><&nl><&nl>'}]"} @NearestPlayer{r=6}
+  
+archerspeech3:
+  Skills:
+  - jsonmessage{m="[{'text':'<&nl>                   &0Have a look around!<&nl><&nl>&f     ⏪    <&nl>         &f⏰<&nl><&nl><&nl>'}]"} @NearestPlayer{r=6}
+
+  
+  
+### FARMER ###
+
+
+farmerNPCAlone:
+  Conditions:
+  - stance{s=alone} true
+  Skills:
+  - state{s=alone} @self
+  
+farmerNPCfidget:
+  Conditions:
+  - stance{s=player} true
+  Skills:
+  - state{s=fidget} @self
+  - delay 10
+  - sound{s=entity.panda.sneeze;p=0.3} @self
+  - effect:particles{particle=sneeze;amount=3;speed=0} @ModelPart{m=farmer;p=head;offset=GLOBAL;z=0.25;x=0.25}
+  
+  
+farmerNPCInteract:
+  Skills:
+  - message{msg="<mob.name>&f<&co> I still need to be set up!"} @PIR{r=4}
+  
+farmerNPCGreet:
+  Cooldown: 5
+  Conditions:
+  - stance{s=alone} true
+  - playerwithin{d=5} true
+  Skills:
+  - state{s=alone;r=true} @self
+  - summon{t=NPCGREETFX} @Forward{f=0;y=1.75}
+  - setstance{stance=player} @self
+  - state{s=greet;li=3;lo=3} @self
+  - randomskill{skills=farmerspeech1,farmerspeech2,farmerspeech3} @self
+  
+farmerspeech1:
+  Skills:
+  - jsonmessage{m="[{'text':'<&nl>                   &0Howdy Traveller!<&nl><&nl>&f     ⏩    <&nl>         &f⏰<&nl><&nl><&nl>'}]"} @NearestPlayer{r=6}
+  
+farmerspeech2:
+  Skills:
+  - jsonmessage{m="[{'text':'<&nl>                   &0Lend me a hand?<&nl><&nl>&f     ⏩    <&nl>         &f⏰<&nl><&nl><&nl>'}]"} @NearestPlayer{r=6}
+  
+farmerspeech3:
+  Skills:
+  - jsonmessage{m="[{'text':'<&nl>                   &0Tarnation!<&nl><&nl>&f     ⏩    <&nl>         &f⏰<&nl><&nl><&nl>'}]"} @NearestPlayer{r=6}
+
+  
+#### GUARD ####
+
+guardNPCattack:
+  Skills:
+  - CancelEvent
+  - skill{s=guardNPCattackskill} @self
+
+guardNPCattackskill:
+  TargetConditions:
+  - targetwithin{d=2} true
+  Cooldown: 2.0
+  Skills:
+  - state{s=attack;li=3;lo=2} @self
+  - delay 15
+  - totem{ch=3;onStart=guardNPCattackDamage;int=1;hR=3;md=1} @Forward{f=1.0;y=0.0}
+  
+
+guardNPCattackDamage:
+  Skills:
+  - damage{amount=25} @target
+  - effect:particles{particle=block_crack;m=redstone_block;amount=45;hS=.25;vS=1;speed=.01} @target
+  - effect:particles{particle=sweep_attack;amount=1;hS=.25;vS=.25;speed=.01} @origin
+
+
+guardNPConspawn:
+  Skills:
+  - delay 1
+  - potion{type=INVISIBILITY;duration=130;level=0;p=false} @self
+  - skill{s=guardNPConspawndaycheck} @self
+  - skill{s=guardNPConspawnnightcheck} @self
+  - ChangePart{model=guard;part=handsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guard;part=torch;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardcyan;part=handsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardcyan;part=torch;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardgreen;part=handsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardgreen;part=torch;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardorange;part=handsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardorange;part=torch;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardpink;part=handsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardpink;part=torch;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardpurple;part=handsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardpurple;part=torch;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardred;part=handsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardred;part=torch;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardyellow;part=handsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardyellow;part=torch;newmodel=guard;newpart=empty} @self
+  - stance{s=notorch} true
+  
+guardNPConspawndaycheck:
+  Conditions:
+  - night true
+  Skills:
+  - setstance{stance=notorch} @self
+  
+guardNPConspawnnightcheck:
+  Conditions:
+  - day true
+  Skills:
+  - setstance{stance=torch} @self
+  
+guardNPCdrawsword:
+  Skills:
+  - state{s=grabsword} @self
+  - delay 10
+  - ChangePart{model=guard;part=hiltsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guard;part=handsword;newmodel=guard;newpart=handsword} @self
+  - ChangePart{model=guardcyan;part=hiltsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardcyan;part=handsword;newmodel=guard;newpart=handsword} @self
+  - ChangePart{model=guardgreen;part=hiltsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardgreen;part=handsword;newmodel=guard;newpart=handsword} @self
+  - ChangePart{model=guardorange;part=hiltsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardorange;part=handsword;newmodel=guard;newpart=handsword} @self
+  - ChangePart{model=guardpink;part=hiltsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardpink;part=handsword;newmodel=guard;newpart=handsword} @self
+  - ChangePart{model=guardpurple;part=hiltsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardpurple;part=handsword;newmodel=guard;newpart=handsword} @self
+  - ChangePart{model=guardred;part=hiltsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardred;part=handsword;newmodel=guard;newpart=handsword} @self
+  - ChangePart{model=guardyellow;part=hiltsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardyellow;part=handsword;newmodel=guard;newpart=handsword} @self
+  
+  
+guardNPCsheathsword:
+  Skills:
+  - state{s=attack;r=true} @self
+  - state{s=grabsword} @self
+  - delay 10
+  - ChangePart{model=guard;part=hiltsword;newmodel=guard;newpart=hiltsword} @self
+  - ChangePart{model=guard;part=handsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardcyan;part=hiltsword;newmodel=guard;newpart=hiltsword} @self
+  - ChangePart{model=guardcyan;part=handsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardgreen;part=hiltsword;newmodel=guard;newpart=hiltsword} @self
+  - ChangePart{model=guardgreen;part=handsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardorange;part=hiltsword;newmodel=guard;newpart=hiltsword} @self
+  - ChangePart{model=guardorange;part=handsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardpink;part=hiltsword;newmodel=guard;newpart=hiltsword} @self
+  - ChangePart{model=guardpink;part=handsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardpurple;part=hiltsword;newmodel=guard;newpart=hiltsword} @self
+  - ChangePart{model=guardpurple;part=handsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardred;part=hiltsword;newmodel=guard;newpart=hiltsword} @self
+  - ChangePart{model=guardred;part=handsword;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardyellow;part=hiltsword;newmodel=guard;newpart=hiltsword} @self
+  - ChangePart{model=guardyellow;part=handsword;newmodel=guard;newpart=empty} @self
+  
+
+guardNPCtorchFX:
+  Conditions:
+  - stance{s=torch} true
+  - night true
+  Skills:
+  - state{state=torch} @self
+  - effect:particles{particle=flame;amount=1;speed=0.01;hs=0.1;ys=0.1} @ModelPart{m=guard;p=torch;offset=LOCAL;z=0.25;y=0.15}
+  - effect:particles{particle=smoke;amount=1;hs=0.1;ys=0.1} @ModelPart{m=guard;p=torch;offset=LOCAL;z=0.25;y=0.15}
+  - effect:particles{particle=flame;amount=1;speed=0.01;hs=0.1;ys=0.1} @ModelPart{m=guardcyan;p=torch;offset=LOCAL;z=0.25;y=0.15}
+  - effect:particles{particle=smoke;amount=1;hs=0.1;ys=0.1} @ModelPart{m=guardcyan;p=torch;offset=LOCAL;z=0.25;y=0.15}
+  - effect:particles{particle=flame;amount=1;speed=0.01;hs=0.1;ys=0.1} @ModelPart{m=guardgreen;p=torch;offset=LOCAL;z=0.25;y=0.15}
+  - effect:particles{particle=smoke;amount=1;hs=0.1;ys=0.1} @ModelPart{m=guardgreen;p=torch;offset=LOCAL;z=0.25;y=0.15}
+  - effect:particles{particle=flame;amount=1;speed=0.01;hs=0.1;ys=0.1} @ModelPart{m=guardorange;p=torch;offset=LOCAL;z=0.25;y=0.15}
+  - effect:particles{particle=smoke;amount=1;hs=0.1;ys=0.1} @ModelPart{m=guardorange;p=torch;offset=LOCAL;z=0.25;y=0.15}
+  - effect:particles{particle=flame;amount=1;speed=0.01;hs=0.1;ys=0.1} @ModelPart{m=guardpink;p=torch;offset=LOCAL;z=0.25;y=0.15}
+  - effect:particles{particle=smoke;amount=1;hs=0.1;ys=0.1} @ModelPart{m=guardpink;p=torch;offset=LOCAL;z=0.25;y=0.15}
+  - effect:particles{particle=flame;amount=1;speed=0.01;hs=0.1;ys=0.1} @ModelPart{m=guardpurple;p=torch;offset=LOCAL;z=0.25;y=0.15}
+  - effect:particles{particle=smoke;amount=1;hs=0.1;ys=0.1} @ModelPart{m=guardpurple;p=torch;offset=LOCAL;z=0.25;y=0.15}
+  - effect:particles{particle=flame;amount=1;speed=0.01;hs=0.1;ys=0.1} @ModelPart{m=guardred;p=torch;offset=LOCAL;z=0.25;y=0.15}
+  - effect:particles{particle=smoke;amount=1;hs=0.1;ys=0.1} @ModelPart{m=guardred;p=torch;offset=LOCAL;z=0.25;y=0.15}
+  - effect:particles{particle=flame;amount=1;speed=0.01;hs=0.1;ys=0.1} @ModelPart{m=guardyellow;p=torch;offset=LOCAL;z=0.25;y=0.15}
+  - effect:particles{particle=smoke;amount=1;hs=0.1;ys=0.1} @ModelPart{m=guardyellow;p=torch;offset=LOCAL;z=0.25;y=0.15}
+
+guardNPCnight:
+  Conditions:
+  - stance{s=notorch} true
+  - night true
+  Skills:
+  - state{s=grabtorch} @self
+  - delay 10
+  - ChangePart{model=guard;part=torch;newmodel=guard;newpart=torch} @self
+  - ChangePart{model=guardcyan;part=torch;newmodel=guard;newpart=torch} @self
+  - ChangePart{model=guardgreen;part=torch;newmodel=guard;newpart=torch} @self
+  - ChangePart{model=guardorange;part=torch;newmodel=guard;newpart=torch} @self
+  - ChangePart{model=guardpink;part=torch;newmodel=guard;newpart=torch} @self
+  - ChangePart{model=guardpurple;part=torch;newmodel=guard;newpart=torch} @self
+  - ChangePart{model=guardred;part=torch;newmodel=guard;newpart=torch} @self
+  - ChangePart{model=guardyellow;part=torch;newmodel=guard;newpart=torch} @self
+  - equip{item=torch:0} @self
+  - message{msg="<mob.name>&f<&co> Its getting dark out here."} @PIR{r=4}
+  - setstance{stance=torch} @self
+  
+guardNPCday:
+  Conditions:
+  - stance{s=torch;str=true} true
+  - day true
+  Skills:
+  - state{s=grabtorch} @self
+  - delay 10
+  - ChangePart{model=guard;part=torch;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardcyan;part=torch;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardgreen;part=torch;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardorange;part=torch;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardpink;part=torch;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardpurple;part=torch;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardred;part=torch;newmodel=guard;newpart=empty} @self
+  - ChangePart{model=guardyellow;part=torch;newmodel=guard;newpart=empty} @self
+  - setstance{stance=notorch} @self
+  - equip{item=stick:0} @self
+  - message{msg="<mob.name>&f<&co> Ah the suns finally come up."} @PIR{r=4}
+
+
+  
+guardNPCdialogue1:
+  Cooldown: 60
+  Skills:
+  - jsonmessage{m="[{'text':'<&nl>                   &0Make it quick!<&nl><&nl>&f     ⏬    <&nl>         &f⏰<&nl><&nl><&nl>'}]"} @NearestPlayer{r=6}
+  
+guardNPCdialogue2:
+  Cooldown: 60
+  Skills:
+  - jsonmessage{m="[{'text':'<&nl>                   &0Someone steal something?<&nl><&nl>&f     ⏬    <&nl>         &f⏰<&nl><&nl><&nl>'}]"} @NearestPlayer{r=6}
+  
+guardNPCdialogue3:
+  Cooldown: 60
+  Skills:
+  - jsonmessage{m="[{'text':'<&nl>                   &0Need a hand?<&nl><&nl>&f     ⏬    <&nl>         &f⏰<&nl><&nl><&nl>'}]"} @NearestPlayer{r=6}
+
+  
+#sUL0lTYzZDZ5hDdSVDRvJ3TOtGVEJESTNTUU5EMnV0YaJ0MVtEN1UDSZ50QwN1S0UDSZdTW

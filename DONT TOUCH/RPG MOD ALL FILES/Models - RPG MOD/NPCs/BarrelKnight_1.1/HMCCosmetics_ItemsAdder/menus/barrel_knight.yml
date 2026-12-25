@@ -1,0 +1,60 @@
+title: "<white>:offset_-8::cosmetics_gui:"
+rows: 6
+items:
+  barrel_chestplate:
+    slots:
+      - 1
+    item:
+      material: itemsadder:barrel_chestplate
+      lore:
+        - ""
+        - "<gray>Enabled: <#6D9DC5>%HMCCosmetics_equipped_barrel_chestplate%"
+        - "<gray>Allowed: <#6D9DC5>%HMCCosmetics_unlocked_barrel_chestplate%"
+    type: cosmetic
+    cosmetic: barrel_chestplate
+  wooden_bucket:
+    slots:
+      - 2
+    item:
+      material: itemsadder:wooden_bucket
+      lore:
+        - ""
+        - "<gray>Enabled: <#6D9DC5>%HMCCosmetics_equipped_wooden_bucket%"
+        - "<gray>Allowed: <#6D9DC5>%HMCCosmetics_unlocked_wooden_bucket%"
+    type: cosmetic
+    cosmetic: wooden_bucket
+  pitchfork:
+    slots:
+      - 3
+    item:
+      material: itemsadder:pitchfork
+      lore:
+        - ""
+        - "<gray>Enabled: <#6D9DC5>%HMCCosmetics_equipped_pitchfork%"
+        - "<gray>Allowed: <#6D9DC5>%HMCCosmetics_unlocked_pitchfork%"
+    type: cosmetic
+    cosmetic: pitchfork
+  wooden_wheel:
+    slots:
+      - 4
+    item:
+      material: itemsadder:wooden_wheel
+      lore:
+        - ""
+        - "<gray>Enabled: <#6D9DC5>%HMCCosmetics_equipped_wooden_wheel%"
+        - "<gray>Allowed: <#6D9DC5>%HMCCosmetics_unlocked_wooden_wheel%"
+    type: cosmetic
+    cosmetic: wooden_wheel
+  button_barrel_knight_menu:
+    slots:
+      - 0
+    item:
+      material: itemsadder:hmccosmetics:hmc_hand_icon
+      name: "<blue>Barrel knight Cosmetics"
+      amount: 1
+    type: empty
+    actions:
+      any:
+        - "[MENU] barrel_knight"
+        - "[SOUND] minecraft:ui.button.click 1 1"
+#5cc3e9d985d15159c0550c2e96962d08

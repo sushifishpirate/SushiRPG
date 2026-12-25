@@ -1,0 +1,89 @@
+Quest 2 — Clearing the Threat
+
+
+Stage1
+
+Description: Accompany Adam to the monster camps threatening the nearby settlements. Eliminate the monsters and return to Adam.
+1. Before leaving — Adam's dialogue
+
+Adam_Dialogue_10: Well, look at you! Not bad at all.
+
+Adam_Dialogue_11: Sebastian certainly knows how to take care of newcomers. Free gear! Can't complain about that, can you?
+
+Adam_Dialogue_12: Anyway, there's something important you should know.
+
+Adam_Dialogue_13: The destruction of Valehart wasn't the end of everything. Not all of the kingdom was lost.
+
+Adam_Dialogue_14: Some settlements and outposts managed to survive the destruction.
+
+Adam_Dialogue_15: The survivors are doing everything they can to rebuild what was lost. It's slow, but we're making progress.
+
+Adam_Dialogue_16: However, we've got a problem.
+
+Adam_Dialogue_17: Some of our food gatherers recently reported seeing strange camps scattered around the nearby wilderness.
+
+Adam_Dialogue_18: At first, we thought they belonged to other survivors... but they weren't human.
+
+Adam_Dialogue_19: They've spotted monsters roaming the area, setting up camps dangerously close to our settlements.
+
+Adam_Dialogue_20: We don't know how many there are or what they're planning, but we can't afford to take any chances.
+
+Adam_Dialogue_21: If we leave them alone, they could eventually threaten our villagers and everything we're trying to rebuild.
+
+Adam_Dialogue_22: We need to investigate these camps before it's too late.
+
+Adam_Dialogue_23: Come on. I'll show you where they were spotted.
+
+Adam_Dialogue_24: Stay close. It's not exactly the safest place around here.
+
+
+
+
+Stage2
+
+2. Reaching the monster camps
+Adam and the player arrive at the monster camp.
+
+Adam_Dialogue_25: There... that's the place.
+
+Adam_Dialogue_26: Just as the gatherers described. Definitely not human.
+
+Adam_Dialogue_27: I'll stay back here. I don't want to get in your way.
+
+Adam_Dialogue_28: You're equipped now, so let's see what you can do.
+
+Adam_Dialogue_29: Be careful out there. I'll be waiting for you.
+
+
+
+Stage3
+
+Gameplay: Adam stays behind while the player fights the monsters.
+3. After the fight — Return to Adam
+The player returns to Adam after clearing the camp.
+
+Adam_Dialogue_30: You're back! I was starting to wonder how things were going.
+
+Adam_Dialogue_31: Looks like you've taken care of them. Good work!
+
+Adam_Dialogue_32: The villagers should be able to gather food without worrying about those creatures now.
+
+Adam_Dialogue_33: It's a relief, honestly. We've already lost enough.
+
+Adam_Dialogue_34: Every little victory brings us one step closer to rebuilding Valehart.
+
+Adam_Dialogue_35: Come on. Let's head back. You've earned yourself a little rest.
+
+
+Quest objectives & progression
+Stage	Objective
+1	Follow Adam to the monster camps
+2	Eliminate the monsters
+3	Return to Adam
+4	Speak with Adam
+Quest Complete
+ Clearing the Threat
+
+Important implementation detail: Adam should be a companion during the journey, but not a combat companion. He remains at a safe distance when the encounter starts and waits for the player to return.
+
+This also gives Adam a recurring role as the player's guide throughout the early game.

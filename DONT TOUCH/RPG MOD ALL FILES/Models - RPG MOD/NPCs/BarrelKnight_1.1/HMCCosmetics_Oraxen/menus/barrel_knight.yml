@@ -1,0 +1,48 @@
+title: "<white><glyph:neg_shift_8><glyph:cosmetics_gui>"
+rows: 6
+items:
+  barrel_chestplate:
+    slots:
+      - 0
+    item:
+      material: oraxen:barrel_chestplate
+      lore:
+        - ""
+        - "<gray>Enabled: <#6D9DC5>%HMCCosmetics_equipped_barrel_chestplate%"
+        - "<gray>Allowed: <#6D9DC5>%HMCCosmetics_unlocked_barrel_chestplate%"
+    type: cosmetic
+    cosmetic: barrel_chestplate
+  wooden_bucket:
+    slots:
+      - 1
+    item:
+      material: oraxen:wooden_bucket
+      lore:
+        - ""
+        - "<gray>Enabled: <#6D9DC5>%HMCCosmetics_equipped_wooden_bucket%"
+        - "<gray>Allowed: <#6D9DC5>%HMCCosmetics_unlocked_wooden_bucket%"
+    type: cosmetic
+    cosmetic: wooden_bucket
+  pitchfork:
+    slots:
+      - 2
+    item:
+      material: oraxen:pitchfork
+      lore:
+        - ""
+        - "<gray>Enabled: <#6D9DC5>%HMCCosmetics_equipped_pitchfork%"
+        - "<gray>Allowed: <#6D9DC5>%HMCCosmetics_unlocked_pitchfork%"
+    type: cosmetic
+    cosmetic: pitchfork
+  wooden_wheel:
+    slots:
+      - 3
+    item:
+      material: oraxen:wooden_wheel
+      lore:
+        - ""
+        - "<gray>Enabled: <#6D9DC5>%HMCCosmetics_equipped_wooden_wheel%"
+        - "<gray>Allowed: <#6D9DC5>%HMCCosmetics_unlocked_wooden_wheel%"
+    type: cosmetic
+    cosmetic: wooden_wheel
+#5cc3e9d985d15159c0550c2e96962d08

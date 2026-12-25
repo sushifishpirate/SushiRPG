@@ -1,0 +1,35 @@
+farmerhat:
+  Id: paper
+  Display: '&fStraw Hat'
+  Model: 1
+  
+wizardhat:
+  Id: paper
+  Display: '&fWizard Hat'
+  Model: 2
+  
+pitchfork:
+  Id: iron_sword
+  Display: '&fPitchfork'
+  Model: 1
+  
+staff:
+  Id: iron_sword
+  Display: '&fStaff'
+  Model: 2
+  
+guard_sword:
+  Id: iron_sword
+  Display: '&fGuard Sword'
+  Model: 3
+  
+spell_book:
+  Id: iron_sword
+  Display: '&fSpell Book'
+  Model: 4
+  
+butcher_knife:
+  Id: iron_sword
+  Display: '&fButcher Knife'
+  Model: 5
+#EUOitGOSlWRQBDWuN0chN2RapmUysmROlnUIJGMSR1V6tGbhNEdsRzMzYkNZp2Q0xGNzInc
