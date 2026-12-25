@@ -291,9 +291,7 @@ public final class SushirpgCommands {
                     .then(Commands.literal("monstercamp")
                         .executes(ctx -> {
                             ServerPlayer player = ctx.getSource().getPlayerOrException();
-                            net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(
-                                player, new com.sushifishpirate.sushirpg.network.StartMonsterCampCutscenePayload()
-                            );
+                            com.sushifishpirate.sushirpg.quest.MonsterCampCutsceneManager.startCutsceneForPlayer(player);
                             ctx.getSource().sendSuccess(() -> Component.literal("§a[SushiRPG] Playing Monster Camp cutscene."), false);
                             return 1;
                         })

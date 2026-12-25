@@ -39,12 +39,53 @@ public final class MonsterCampCutsceneManager {
         }
     }
 
+    private static final class CutsceneAnchor {
+        final double origX, origY, origZ;
+        final float origYaw, origPitch;
+        final boolean wasInvisible, wasNoGravity;
+        int ticksRemaining = CUTSCENE_TICKS;
+
+        CutsceneAnchor(ServerPlayer player) {
+            this.origX = player.getX();
+            this.origY = player.getY();
+            this.origZ = player.getZ();
+            this.origYaw = player.getYRot();
+            this.origPitch = player.getXRot();
+            this.wasInvisible = player.isInvisible();
+            this.wasNoGravity = player.isNoGravity();
+        }
+    }
+
     private static final Map<UUID, CampInstance> ACTIVE_CAMPS = new HashMap<>();
+    private static final Map<UUID, CutsceneAnchor> ACTIVE_ANCHORS = new HashMap<>();
 
     private MonsterCampCutsceneManager() {}
 
     public static void register() {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
+            // Tick cutscene player anchors and restore player when cutscene ends
+            if (!ACTIVE_ANCHORS.isEmpty()) {
+                var ait = ACTIVE_ANCHORS.entrySet().iterator();
+                while (ait.hasNext()) {
+                    var entry = ait.next();
+                    CutsceneAnchor anchor = entry.getValue();
+                    anchor.ticksRemaining--;
+                    ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
+                    if (player == null) {
+                        ait.remove();
+                        continue;
+                    }
+                    if (anchor.ticksRemaining <= 0) {
+                        player.setInvisible(anchor.wasInvisible);
+                        player.setNoGravity(anchor.wasNoGravity);
+                        player.teleportTo(anchor.origX, anchor.origY, anchor.origZ);
+                        player.setYRot(anchor.origYaw);
+                        player.setXRot(anchor.origPitch);
+                        ait.remove();
+                    }
+                }
+            }
+
             if (ACTIVE_CAMPS.isEmpty()) return;
             var it = ACTIVE_CAMPS.entrySet().iterator();
             while (it.hasNext()) {
@@ -79,6 +120,19 @@ public final class MonsterCampCutsceneManager {
                 }
             }
         });
+    }
+
+    public static void startCutsceneForPlayer(ServerPlayer player) {
+        if (!ACTIVE_ANCHORS.containsKey(player.getUUID())) {
+            ACTIVE_ANCHORS.put(player.getUUID(), new CutsceneAnchor(player));
+            player.setInvisible(true);
+            player.setNoGravity(true);
+            player.setDeltaMovement(0.0, 0.0, 0.0);
+            player.teleportTo(260.0, 106.0, 72.0);
+        } else {
+            ACTIVE_ANCHORS.get(player.getUUID()).ticksRemaining = CUTSCENE_TICKS;
+        }
+        ServerPlayNetworking.send(player, new StartMonsterCampCutscenePayload());
     }
 
     public static void triggerCamp(ServerLevel level, ServerPlayer player) {
@@ -131,6 +185,6 @@ public final class MonsterCampCutsceneManager {
         }
 
         ACTIVE_CAMPS.put(player.getUUID(), camp);
-        ServerPlayNetworking.send(player, new StartMonsterCampCutscenePayload());
+        startCutsceneForPlayer(player);
     }
 }
