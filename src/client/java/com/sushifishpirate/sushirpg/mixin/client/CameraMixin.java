@@ -6,6 +6,9 @@ import com.sushifishpirate.sushirpg.client.quest.MonsterCampCutsceneClient;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
+import org.joml.Matrix4fc;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -21,6 +24,26 @@ public abstract class CameraMixin {
 
     @Shadow
     protected abstract void setRotation(float yRot, float xRot);
+
+    @Shadow
+    public abstract Vec3 position();
+
+    @Shadow
+    public abstract Matrix4f getViewRotationMatrix(Matrix4f dest);
+
+    @Shadow
+    private Matrix4f createProjectionMatrixForCulling() {
+        throw new AssertionError();
+    }
+
+    @Shadow
+    private void prepareCullFrustum(Matrix4fc modelView, Matrix4f projection, Vec3 cameraPos) {}
+
+    private void sushirpg$rebuildFrustum() {
+        Matrix4f viewRot = this.getViewRotationMatrix(new Matrix4f());
+        Matrix4f proj = this.createProjectionMatrixForCulling();
+        this.prepareCullFrustum(viewRot, proj, this.position());
+    }
 
     @Inject(method = "isDetached()Z", at = @At("HEAD"), cancellable = true)
     private void sushirpg$detachDuringCutscene(CallbackInfoReturnable<Boolean> cir) {
@@ -54,6 +77,7 @@ public abstract class CameraMixin {
                 float yaw = (float) (Math.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0F;
                 float pitch = (float) -(Math.atan2(dy, horiz) * (180.0 / Math.PI));
                 this.setRotation(yaw, pitch);
+                this.sushirpg$rebuildFrustum();
             }
             return;
         }
@@ -87,6 +111,7 @@ public abstract class CameraMixin {
             float yaw = (float) (Math.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0F;
             float pitch = (float) -(Math.atan2(dy, horiz) * (180.0 / Math.PI));
             this.setRotation(yaw, pitch);
+            this.sushirpg$rebuildFrustum();
             return;
         }
         if (!DungeonCutsceneManager.isActive()) return;
@@ -113,5 +138,6 @@ public abstract class CameraMixin {
         float pitch = (float) -(Math.atan2(dy, horizDist) * (180.0 / Math.PI));
 
         this.setRotation(yaw, pitch);
+        this.sushirpg$rebuildFrustum();
     }
 }
