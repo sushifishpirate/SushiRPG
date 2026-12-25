@@ -31,7 +31,6 @@
   "depends": {
     "fabricloader": ">=${loader_version}",
     "fabric-api": "*",
-    "minecraft": "${minecraft_version}",
-    "iris": ">=1.12.3"
+    "minecraft": "${minecraft_version}"
   }
 }

@@ -22,7 +22,6 @@ public class SushirpgClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         IntroClientNetworking.register();
-        com.sushifishpirate.sushirpg.client.shader.ShaderPromptManager.register();
         net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if (screen.getTitle().getString().contains("Seb's Forge Shop")) {
                 net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents.allowKeyPress(screen).register((scr, key) -> {
