@@ -3,12 +3,15 @@ package com.sushifishpirate.sushirpg.waypoint;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import com.sushifishpirate.sushirpg.entity.SushirpgEntities;
+import com.sushifishpirate.sushirpg.entity.WaypointBeamEntity;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 
 import java.io.IOException;
 import java.lang.reflect.Type;
@@ -19,9 +22,9 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Admin-only Waypoint Beam system.
- * Normal players only see the colored vertical beams; only admins can create/remove/manage them.
- * Supports infinite named waypoints, custom colors, and both global or per-player visibility.
+ * Admin-only FULL Waypoint Beam system.
+ * Spawns genuine translucent fullbright vertical beacon-style beam entities (WaypointBeamEntity).
+ * Normal players can only see the beams; only admins can create/remove/list them.
  */
 public final class WaypointBeamManager {
 
@@ -40,10 +43,8 @@ public final class WaypointBeamManager {
     }
 
     private static final Map<String, WaypointData> WAYPOINTS = new LinkedHashMap<>();
+    private static final Map<String, UUID> SPAWNED_BEAMS = new ConcurrentHashMap<>();
     private static final Map<UUID, Set<String>> PLAYER_VISIBLE = new ConcurrentHashMap<>();
-    private static int tickCounter = 0;
-
-    private WaypointBeamManager() {}
 
     public static final Map<String, Integer> COLOR_MAP = Map.ofEntries(
             Map.entry("green", 0x55FF55),
@@ -59,29 +60,40 @@ public final class WaypointBeamManager {
             Map.entry("white", 0xFFFFFF)
     );
 
+    private WaypointBeamManager() {}
+
     public static void register() {
         load();
-
-        ServerTickEvents.END_SERVER_TICK.register(server -> {
-            tickCounter++;
-            if (tickCounter % 4 != 0 || WAYPOINTS.isEmpty()) return;
-
-            for (ServerPlayer sp : server.getPlayerList().getPlayers()) {
-                ServerLevel sl = sp.level();
-                Set<String> customSet = PLAYER_VISIBLE.get(sp.getUUID());
-                for (WaypointData wp : WAYPOINTS.values()) {
-                    String key = wp.name.toLowerCase(Locale.ROOT);
-                    boolean shouldSee = wp.globalVisible || (customSet != null && customSet.contains(key));
-                    if (!shouldSee) continue;
-
-                    DustParticleOptions dust = new DustParticleOptions(wp.color, 2.2F);
-                    // Vertical beam rising 96 blocks from the waypoint position
-                    for (int dy = 0; dy <= 96; dy += 2) {
-                        sl.sendParticles(sp, dust, true, true, wp.x, wp.y + dy, wp.z, 1, 0.03, 0.25, 0.03, 0.0);
-                    }
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            ServerLevel level = server.overworld();
+            // Clean up any stale beam entities and spawn fresh from saved data
+            for (WaypointData wp : WAYPOINTS.values()) {
+                if (wp.globalVisible) {
+                    spawnBeamEntity(level, wp);
                 }
             }
         });
+    }
+
+    private static void spawnBeamEntity(ServerLevel level, WaypointData wp) {
+        String key = wp.name.toLowerCase(Locale.ROOT);
+        removeBeamEntity(level, key);
+        WaypointBeamEntity beam = SushirpgEntities.WAYPOINT_BEAM.create(level, EntitySpawnReason.COMMAND);
+        if (beam != null) {
+            beam.setPos(wp.x, wp.y, wp.z);
+            beam.setBeamColor(wp.color);
+            beam.setWaypointName(wp.name);
+            level.addFreshEntity(beam);
+            SPAWNED_BEAMS.put(key, beam.getUUID());
+        }
+    }
+
+    private static void removeBeamEntity(ServerLevel level, String key) {
+        UUID id = SPAWNED_BEAMS.remove(key);
+        if (id != null) {
+            Entity e = level.getEntity(id);
+            if (e != null) e.discard();
+        }
     }
 
     public static int createWaypoint(ServerPlayer admin, String name, double x, double y, double z, String colorInput) {
@@ -95,19 +107,22 @@ public final class WaypointBeamManager {
         wp.colorName = colorInput.toLowerCase(Locale.ROOT);
         wp.globalVisible = true;
         WAYPOINTS.put(name.toLowerCase(Locale.ROOT), wp);
+        spawnBeamEntity(admin.level(), wp);
         save();
         admin.sendSystemMessage(Component.literal(
-                "§a[Waypoint] §fCreated §e" + name + " §7(" + String.format("%.1f, %.1f, %.1f", x, y, z) + ") §fcolor: §b" + wp.colorName
+                "§a[Waypoint] §fCreated full beam §e" + name + " §7(" + String.format("%.1f, %.1f, %.1f", x, y, z) + ") §fcolor: §b" + wp.colorName
         ));
         return 1;
     }
 
     public static int removeWaypoint(ServerPlayer admin, String name) {
-        WaypointData removed = WAYPOINTS.remove(name.toLowerCase(Locale.ROOT));
+        String key = name.toLowerCase(Locale.ROOT);
+        WaypointData removed = WAYPOINTS.remove(key);
         if (removed == null) {
             admin.sendSystemMessage(Component.literal("§c[Waypoint] §fNot found: §e" + name));
             return 0;
         }
+        removeBeamEntity(admin.level(), key);
         save();
         admin.sendSystemMessage(Component.literal("§a[Waypoint] §fRemoved §e" + name));
         return 1;

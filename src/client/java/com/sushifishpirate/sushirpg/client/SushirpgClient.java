@@ -102,6 +102,7 @@ public class SushirpgClient implements ClientModInitializer {
         EntityRendererRegistry.register(SushirpgEntities.BLAZING_DISC, com.sushifishpirate.sushirpg.client.entity.projectile.BlazingDiscRenderer::new);
         EntityRendererRegistry.register(SushirpgEntities.DUNGEON_PORTAL, DungeonPortalRenderer::new);
         EntityRendererRegistry.register(SushirpgEntities.SHADOWBURST_EFFECT, ShadowburstEffectRenderer::new);
+        EntityRendererRegistry.register(SushirpgEntities.WAYPOINT_BEAM, WaypointBeamRenderer::new);
 
         // Goblin Pack 3D Mobs
         EntityRendererRegistry.register(SushirpgEntities.GOBLIN_ARCHER, ctx -> new GoblinBbRenderer(ctx, "goblin_archer.bbmodel", "goblin.png", 0.45F));

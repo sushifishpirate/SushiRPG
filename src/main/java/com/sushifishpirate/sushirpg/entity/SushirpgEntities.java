@@ -72,6 +72,18 @@ public final class SushirpgEntities {
     public static final EntityType<ShadowburstEffectEntity> SHADOWBURST_EFFECT =
             registerProjectile("shadowburst_effect", ShadowburstEffectEntity::new, 1.0F, 1.0F);
 
+    // ── Waypoint Beam ───────────────────────────────────────────────────────
+    public static final EntityType<WaypointBeamEntity> WAYPOINT_BEAM =
+            Registry.register(
+                    BuiltInRegistries.ENTITY_TYPE,
+                    Sushirpg.id("waypoint_beam"),
+                    EntityType.Builder.<WaypointBeamEntity>of(WaypointBeamEntity::new, MobCategory.MISC)
+                            .sized(0.2F, 0.2F)
+                            .clientTrackingRange(64)
+                            .updateInterval(20)
+                            .build(ResourceKey.create(Registries.ENTITY_TYPE, Sushirpg.id("waypoint_beam")))
+            );
+
     private static <T extends net.minecraft.world.entity.Entity> EntityType<T> registerProjectile(String idPath,
                                                                                                   EntityType.EntityFactory<T> factory,
                                                                                                   float width, float height) {
