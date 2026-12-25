@@ -68,6 +68,7 @@ public class GoblinMobEntity extends Monster implements RangedAttackMob {
         this.attackAnim = attackAnim;
         this.behavior = behavior;
         this.xpReward = behavior == Behavior.KING ? 100 : (behavior == Behavior.TREASURE ? 25 : 8);
+        this.setPersistenceRequired();
         registerBehaviorGoals();
     }
 
@@ -279,6 +280,11 @@ public class GoblinMobEntity extends Monster implements RangedAttackMob {
 
     public Behavior getBehavior() {
         return this.behavior;
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return false;
     }
 
     @Override

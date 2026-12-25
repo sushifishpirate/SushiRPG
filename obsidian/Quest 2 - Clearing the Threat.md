@@ -38,3 +38,8 @@
 - **Command:** `/sushirpg cutscenearea create <area> <cutscene>` (tab-completed, e.g. `camp1` / `monstercamp`). Saves to `config/sushirpg_cutscene_areas.json` (and loads bundled `data/sushirpg/cutscene_areas.json`), then resets stick selection to 0 blocks.
 - **Removed Auto-Trigger:** Removed `npc.setOnPathsFinished(...)` from `AdamDialogueNetworking.java` so the Camp 1 cutscene only plays when triggered via the Cutscene Starter Stick area (or replay command).
 - **8-Block Goblin Hold:** Updated `GoblinMobEntity.tick()` so non-King, non-Treasure goblins stop navigating and stay put until a player is within **8 blocks** (preventing them from wandering away before the player arrives).
+
+## Persistence, Safe Area & Bundled Cutscene Area (2026-12-25)
+- **No Despawning:** Added `this.setPersistenceRequired()` and `removeWhenFarAway() -> false` in `GoblinMobEntity.java` so the Goblin King and all other goblins never despawn.
+- **Valehart Safe Area:** Removed natural `BiomeModifications.addSpawn(...)` for goblins in `SushirpgEntities.java` so mobs only spawn when triggered by quests, cutscenes, dungeons, or commands.
+- **Bundled `camp1` Cutscene Area:** Copied `sushirpg_cutscene_areas.json` (`camp1` → `monstercamp`) into `src/main/resources/data/sushirpg/cutscene_areas.json`.

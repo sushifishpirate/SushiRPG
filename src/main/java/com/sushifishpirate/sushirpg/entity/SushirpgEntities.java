@@ -124,14 +124,10 @@ public final class SushirpgEntities {
         FabricDefaultAttributeRegistry.register(MAGE_BOSS, MageBossEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(WILDFIRE_BOSS, WildfireBossEntity.createAttributes());
 
-        // Overworld Spawns: Goblin Pack
-        BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), MobCategory.MONSTER, GOBLIN_CLUB, 35, 1, 3);
-        BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), MobCategory.MONSTER, GOBLIN_SWORD, 35, 1, 3);
-        BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), MobCategory.MONSTER, GOBLIN_ARCHER, 30, 1, 2);
-        BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), MobCategory.MONSTER, GOBLIN_UNDEAD, 25, 1, 3);
-        BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), MobCategory.MONSTER, GOBLIN_SHAMAN, 15, 1, 1);
+        // Natural overworld spawning disabled so Valehart stays a safe area.
+        // Mobs only spawn when triggered by quests, cutscenes, dungeons, or commands.
 
-        Sushirpg.LOGGER.info("Registered Goblin Pack 3D mobs, NPCs, and bosses.");
+        Sushirpg.LOGGER.info("Registered Goblin Pack 3D mobs, NPCs, and bosses (natural spawns disabled).");
     }
 
     private SushirpgEntities() {}
