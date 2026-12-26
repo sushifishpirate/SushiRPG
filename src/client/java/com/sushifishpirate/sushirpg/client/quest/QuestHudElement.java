@@ -96,9 +96,11 @@ public class QuestHudElement implements HudElement {
         for (SyncQuestPayload.QuestEntry quest : active) {
             cH += font.split(Component.literal("§6§l" + quest.title()), wrapW).size() * lineH + 3;
             for (SyncQuestPayload.ObjectiveEntry obj : quest.objectives()) {
-                String prefix = obj.complete() ? "§a✔ §8" : "§e◆ §f";
+                if (obj.complete()) continue;
+                String prefix = "§e◆ §f";
                 String prog = " §7(" + obj.progress() + "/" + obj.required() + ")";
                 cH += font.split(Component.literal(prefix + obj.description() + prog), wrapW).size() * lineH;
+                break; // Show objectives 1 by 1 on their respective turn
             }
             cH += 2;
         }
@@ -124,12 +126,14 @@ public class QuestHudElement implements HudElement {
             yCur += 3;
 
             for (SyncQuestPayload.ObjectiveEntry obj : quest.objectives()) {
-                String prefix = obj.complete() ? "§a✔ §8" : "§e◆ §f";
+                if (obj.complete()) continue;
+                String prefix = "§e◆ §f";
                 String prog = " §7(" + obj.progress() + "/" + obj.required() + ")";
                 for (var oLine : font.split(Component.literal(prefix + obj.description() + prog), wrapW)) {
                     graphics.text(font, oLine, x + pad + 1, yCur, 0xFFFFFFFF, true);
                     yCur += lineH;
                 }
+                break; // Show objectives 1 by 1 on their respective turn
             }
             yCur += 2;
         }
