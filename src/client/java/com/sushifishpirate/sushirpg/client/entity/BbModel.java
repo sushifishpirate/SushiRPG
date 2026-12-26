@@ -259,7 +259,8 @@ public final class BbModel {
             }
         }
 
-        ps.translate(g.ox + ax, g.oy + ay, g.oz + az);
+        // Keep child bones locked to their exact rest pivot so arms/hands/capes never detach
+        ps.translate(g.ox, g.oy, g.oz);
         applyRotZYX(ps, g.rz + arz, g.ry + ary, g.rx + arx);
         ps.translate(-g.ox, -g.oy, -g.oz);
 
