@@ -57,6 +57,15 @@ public final class NpcClientNetworking {
             });
         });
 
+        ClientPlayNetworking.registerGlobalReceiver(com.sushifishpirate.sushirpg.network.OpenAdamQuest2Stage3Payload.TYPE, (payload, context) -> {
+            context.client().execute(() -> {
+                Minecraft mc = Minecraft.getInstance();
+                if (mc.level != null) {
+                    mc.gui.setScreen(new AdamDialogueScreen(3));
+                }
+            });
+        });
+
         ClientPlayNetworking.registerGlobalReceiver(com.sushifishpirate.sushirpg.network.OpenSebastianDialoguePayload.TYPE, (payload, context) -> {
             context.client().execute(() -> {
                 Minecraft mc = Minecraft.getInstance();

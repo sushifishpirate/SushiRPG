@@ -150,6 +150,8 @@ public class AdamDialogueScreen extends Screen {
                 ClientPlayNetworking.send(new FinishAdamDialoguePayload());
             } else if (this.stage == 1) {
                 ClientPlayNetworking.send(new com.sushifishpirate.sushirpg.network.FinishAdamQuest2Stage1Payload());
+            } else if (this.stage == 3) {
+                ClientPlayNetworking.send(new com.sushifishpirate.sushirpg.network.FinishAdamQuest2Stage3Payload());
             }
             this.onClose();
         }
@@ -181,6 +183,8 @@ public class AdamDialogueScreen extends Screen {
                         ClientPlayNetworking.send(new FinishAdamDialoguePayload());
                     } else if (this.stage == 1) {
                         ClientPlayNetworking.send(new com.sushifishpirate.sushirpg.network.FinishAdamQuest2Stage1Payload());
+                    } else if (this.stage == 3) {
+                        ClientPlayNetworking.send(new com.sushifishpirate.sushirpg.network.FinishAdamQuest2Stage3Payload());
                     }
                     this.onClose();
                 }

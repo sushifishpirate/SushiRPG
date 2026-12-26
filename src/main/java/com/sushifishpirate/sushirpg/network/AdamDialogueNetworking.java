@@ -13,11 +13,35 @@ public final class AdamDialogueNetworking {
         PayloadTypeRegistry.serverboundPlay().register(FinishAdamDialoguePayload.TYPE, FinishAdamDialoguePayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenAdamQuest2Stage1Payload.TYPE, OpenAdamQuest2Stage1Payload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenAdamQuest2Stage2Payload.TYPE, OpenAdamQuest2Stage2Payload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(OpenAdamQuest2Stage3Payload.TYPE, OpenAdamQuest2Stage3Payload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(FinishAdamQuest2Stage3Payload.TYPE, FinishAdamQuest2Stage3Payload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(StartMonsterCampCutscenePayload.TYPE, StartMonsterCampCutscenePayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(FinishAdamQuest2Stage1Payload.TYPE, FinishAdamQuest2Stage1Payload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenSebastianDialoguePayload.TYPE, OpenSebastianDialoguePayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(FinishSebastianDialoguePayload.TYPE, FinishSebastianDialoguePayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(OpenQuestLogPayload.TYPE, OpenQuestLogPayload.CODEC);
+
+        ServerPlayNetworking.registerGlobalReceiver(FinishAdamQuest2Stage3Payload.TYPE, (payload, context) -> {
+            context.server().execute(() -> {
+                var player = context.player();
+                com.sushifishpirate.sushirpg.data.SushiDataManager.clearActiveDialogue(player);
+                player.addTag("ADAM_QUEST_2_STAGE3_COMPLETED");
+                var qData = player.getAttachedOrCreate(com.sushifishpirate.sushirpg.quest.PlayerQuestData.TYPE);
+                var qp = qData.getProgress("clearing_the_threat");
+                if (qp != null) {
+                    qp.setProgress("return_to_adam", 1);
+                    qp.markCompleted();
+                }
+                QuestManager.syncQuests(player, qData);
+                player.sendSystemMessage(net.minecraft.network.chat.Component.literal("§a[Quest Complete] §eClearing the Threat"));
+                var npcs = player.level().getEntitiesOfClass(
+                        com.sushifishpirate.sushirpg.entity.AdamNpcEntity.class,
+                        player.getBoundingBox().inflate(64.0));
+                for (var npc : npcs) {
+                    npc.discard();
+                }
+            });
+        });
 
         ServerPlayNetworking.registerGlobalReceiver(OpenQuestLogPayload.TYPE, (payload, context) -> {
             context.server().execute(() -> com.sushifishpirate.sushirpg.quest.QuestLogMenu.openMain(context.player()));
