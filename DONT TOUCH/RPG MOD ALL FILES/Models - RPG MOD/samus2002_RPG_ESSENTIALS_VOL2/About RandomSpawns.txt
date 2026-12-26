@@ -1,0 +1,2 @@
+If RandomSpawns don't work, check the mythicmobs config.yml and set 
+GenerateSpawnPoints: true

@@ -65,6 +65,13 @@ public final class SushirpgItems {
             )
     );
 
+    public static final Item POTION_SMALL = register("potion_small",
+            new Item(new Item.Properties()
+                    .setId(ResourceKey.create(Registries.ITEM, Sushirpg.id("potion_small")))
+                    .stacksTo(16)
+            )
+    );
+
     // ── 4 Tiered Crates (Full Models & Sub-parts) ───────────────────
     public static final Item COMMON_CRATE = register("common_crate",
             new Item(new Item.Properties()

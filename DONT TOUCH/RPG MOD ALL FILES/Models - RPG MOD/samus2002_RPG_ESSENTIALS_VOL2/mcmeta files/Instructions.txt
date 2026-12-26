@@ -1,0 +1,4 @@
+Put these files in your resourcepack>assets>modelengine>textures>entity
+These mcmeta files are necessary for animated textures
+
+# 693S37E5WN9H

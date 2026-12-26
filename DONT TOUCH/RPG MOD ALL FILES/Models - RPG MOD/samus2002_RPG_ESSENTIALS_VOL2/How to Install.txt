@@ -1,0 +1,14 @@
+***How to install the products***
+
+You will need Modelengine and Mythicmobs to make the product work.
+
+1. Put the components from the "Modelengine" folder to your own Modelengine plugin folder.
+
+2. Put the components from the "MythicMobs" folder to your own MythicMobs plugin folder.
+
++ Do the same for MythicLib, MMOCore, and MMOItems
+
+3. Put the components from the "resource pack (for players)" folder to your own resourcepack (Make sure to read "mcmeta files")
+
+
+

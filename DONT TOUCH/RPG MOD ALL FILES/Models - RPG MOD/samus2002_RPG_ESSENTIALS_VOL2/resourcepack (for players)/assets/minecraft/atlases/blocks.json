@@ -1,0 +1,64 @@
+{
+    "sources": [
+        {
+            "type": "single",
+            "resource": "minecraft:rpg_essentials_2_texture/cactus"
+        },
+        {
+            "type": "single",
+            "resource": "minecraft:rpg_essentials_2_texture/deathbloom"
+        },
+        {
+            "type": "single",
+            "resource": "minecraft:rpg_essentials_2_texture/clover"
+        },
+        {
+            "type": "single",
+            "resource": "minecraft:rpg_essentials_2_texture/magical_herb"
+        },
+        {
+            "type": "single",
+            "resource": "minecraft:rpg_essentials_2_texture/mushroom_glowing"
+        },
+        {
+            "type": "single",
+            "resource": "minecraft:rpg_essentials_2_texture/mushroom_red"
+        },
+        {
+            "type": "single",
+            "resource": "minecraft:rpg_essentials_2_texture/potion_eternal"
+        },
+        {
+            "type": "single",
+            "resource": "minecraft:rpg_essentials_2_texture/potion_large"
+        },
+        {
+            "type": "single",
+            "resource": "minecraft:rpg_essentials_2_texture/potion_minor"
+        },
+        {
+            "type": "single",
+            "resource": "minecraft:rpg_essentials_2_texture/potion_small"
+        },
+        {
+            "type": "single",
+            "resource": "minecraft:rpg_essentials_2_texture/potion_superior"
+        },
+        {
+            "type": "single",
+            "resource": "minecraft:rpg_essentials_2_texture/scroll_return"
+        },
+        {
+            "type": "single",
+            "resource": "minecraft:rpg_essentials_2_texture/scroll_teleport"
+        },
+        {
+            "type": "single",
+            "resource": "minecraft:rpg_essentials_2_texture/shamrock"
+        },
+        {
+            "type": "single",
+            "resource": "minecraft:rpg_essentials_2_texture/wild_berry"
+        }
+    ]
+}
