@@ -83,6 +83,9 @@ public class GoblinBbRenderer extends EntityRenderer<GoblinMobEntity, GoblinBbRe
 
         final String finalAnim = anim;
         final float finalTime = timeSec;
+        if (this.isShaman && "".equals(finalAnim)) {
+            poseStack.translate(0.0F, 0.45F, 0.0F);
+        }
         collector.submitCustomGeometry(poseStack, this.renderType, (pose, consumer) -> {
             PoseStack inner = new PoseStack();
             inner.last().pose().set(pose.pose());
