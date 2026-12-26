@@ -74,11 +74,11 @@
 	"gui_light": "front",
 	"display": {
 		"thirdperson_righthand": {
-			"translation": [0, -2, 2.25],
+			"translation": [0, 3.0, 2.25],
 			"scale": [0.6, 0.6, 0.6]
 		},
 		"thirdperson_lefthand": {
-			"translation": [0, -2, 2.25],
+			"translation": [0, 3.0, 2.25],
 			"scale": [0.6, 0.6, 0.6]
 		},
 		"firstperson_righthand": {
