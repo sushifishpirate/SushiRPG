@@ -1,0 +1,29 @@
+{
+  "test": {
+    "name": "Test",
+    "x": 9.513570654763415,
+    "y": 100.0,
+    "z": 22.488645131178917,
+    "color": 5636095,
+    "colorName": "aqua",
+    "globalVisible": true
+  },
+  "adam_waypoint_after_walking_up_to_sebastian": {
+    "name": "adam_waypoint_after_walking_up_to_sebastian",
+    "x": -7.405249106114274,
+    "y": 100.0,
+    "z": 71.83316393896004,
+    "color": 5636095,
+    "colorName": "aqua",
+    "globalVisible": false
+  },
+  "adam_waypoint_after_walking_up_to_monster_camp1": {
+    "name": "adam_waypoint_after_walking_up_to_monster_camp1",
+    "x": 229.53949554183,
+    "y": 100.0,
+    "z": 72.56800026423244,
+    "color": 16724787,
+    "colorName": "red",
+    "globalVisible": false
+  }
+}

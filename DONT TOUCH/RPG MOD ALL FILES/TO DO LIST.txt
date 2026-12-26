@@ -5,6 +5,8 @@ smth like made in abyss.
 
 
 
+reduce kb from bosses by 75%
+   - reduce for normal mobs by 30%
 
 
 Cooking / kitchen system:

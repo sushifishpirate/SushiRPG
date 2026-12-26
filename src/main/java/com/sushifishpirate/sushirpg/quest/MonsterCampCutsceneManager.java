@@ -209,6 +209,7 @@ public final class MonsterCampCutsceneManager {
 
     public static void startCutsceneForPlayer(ServerPlayer player) {
         ServerLevel level = player.level();
+        com.sushifishpirate.sushirpg.waypoint.WaypointBeamManager.hideWaypoint(level, "adam_waypoint_after_walking_up_to_monster_camp1");
         // Force-load 5x5 chunk area around the monster camp (260, 72) so chunks are always ready
         for (int cx = 14; cx <= 18; cx++) {
             for (int cz = 2; cz <= 6; cz++) {
