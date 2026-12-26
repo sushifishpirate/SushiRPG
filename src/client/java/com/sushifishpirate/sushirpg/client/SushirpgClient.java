@@ -26,18 +26,23 @@ public class SushirpgClient implements ClientModInitializer {
         net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipType, lines) -> {
             var item = stack.getItem();
             if (item == com.sushifishpirate.sushirpg.item.SushirpgItems.POTION_MINOR) {
+                lines.add(net.minecraft.network.chat.Component.empty());
                 lines.add(net.minecraft.network.chat.Component.literal("§7Restores §c1 Heart §7instantly."));
                 lines.add(net.minecraft.network.chat.Component.literal("§8Right-click to drink • 10s cooldown"));
             } else if (item == com.sushifishpirate.sushirpg.item.SushirpgItems.POTION_SMALL) {
+                lines.add(net.minecraft.network.chat.Component.empty());
                 lines.add(net.minecraft.network.chat.Component.literal("§7Restores §c2 Hearts §7instantly."));
                 lines.add(net.minecraft.network.chat.Component.literal("§8Right-click to drink • 10s cooldown"));
             } else if (item == com.sushifishpirate.sushirpg.item.SushirpgItems.POTION_LARGE) {
+                lines.add(net.minecraft.network.chat.Component.empty());
                 lines.add(net.minecraft.network.chat.Component.literal("§7Restores §c3 Hearts §7instantly."));
                 lines.add(net.minecraft.network.chat.Component.literal("§8Right-click to drink • 10s cooldown"));
             } else if (item == com.sushifishpirate.sushirpg.item.SushirpgItems.POTION_SUPERIOR) {
+                lines.add(net.minecraft.network.chat.Component.empty());
                 lines.add(net.minecraft.network.chat.Component.literal("§7Restores §c4 Hearts §7instantly."));
                 lines.add(net.minecraft.network.chat.Component.literal("§8Right-click to drink • 10s cooldown"));
             } else if (item == com.sushifishpirate.sushirpg.item.SushirpgItems.POTION_ETERNAL) {
+                lines.add(net.minecraft.network.chat.Component.empty());
                 lines.add(net.minecraft.network.chat.Component.literal("§7Restores §c5 Hearts §7instantly."));
                 lines.add(net.minecraft.network.chat.Component.literal("§8Right-click to drink • 10s cooldown"));
             }

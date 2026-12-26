@@ -62,51 +62,71 @@ public final class MobHealthBarHud {
                 displayedHp = hp;
             }
 
-            render(graphics, mc.font, lastTarget.getName().getString(), hp, displayedHp, maxHp);
+            // Render crisp RPG health bar floating ABOVE the mob's head in screen space
+            var cam = mc.gameRenderer.mainCamera();
+            var camPos = cam.position();
+            double wx = lastTarget.getX() - camPos.x;
+            double wy = (lastTarget.getY() + lastTarget.getBbHeight() + 0.55) - camPos.y;
+            double wz = lastTarget.getZ() - camPos.z;
+
+            org.joml.Matrix4f viewRot = cam.getViewRotationMatrix(new org.joml.Matrix4f());
+            org.joml.Vector4f viewPos = new org.joml.Vector4f((float) wx, (float) wy, (float) wz, 1.0F);
+            viewRot.transform(viewPos);
+            if (viewPos.z >= -0.2F) {
+                return; // Behind camera
+            }
+
+            double fovDeg = mc.options.fov().get();
+            float aspect = (float) graphics.guiWidth() / (float) Math.max(1, graphics.guiHeight());
+            float tanHalfFov = (float) Math.tan(Math.toRadians(fovDeg * 0.5));
+            float ndcX = viewPos.x / (-viewPos.z * tanHalfFov * aspect);
+            float ndcY = viewPos.y / (-viewPos.z * tanHalfFov);
+            if (ndcX < -1.1F || ndcX > 1.1F || ndcY < -1.1F || ndcY > 1.1F) {
+                return;
+            }
+
+            int sx = Math.round((ndcX * 0.5F + 0.5F) * graphics.guiWidth());
+            int sy = Math.round((0.5F - ndcY * 0.5F) * graphics.guiHeight());
+            renderAt(graphics, mc.font, sx, sy, lastTarget.getName().getString(), hp, displayedHp, maxHp);
         });
     }
 
-    private static void render(GuiGraphicsExtractor g, Font font, String name, float hp, float trailHp, float maxHp) {
-        int cx = g.guiWidth() / 2;
-        int x0 = cx - BAR_W / 2;
-        int y0 = 26;
-        int x1 = x0 + BAR_W;
-        int y1 = y0 + BAR_H;
+    private static void renderAt(GuiGraphicsExtractor g, Font font, int cx, int cy, String name, float hp, float trailHp, float maxHp) {
+        int barW = 76;
+        int barH = 8;
+        int x0 = cx - barW / 2;
+        int y0 = cy - barH / 2;
+        int x1 = x0 + barW;
+        int y1 = y0 + barH;
 
-        // Mob name centered above bar with drop shadow
+        // Mob name centered above bar
         int nameW = font.width(name);
-        g.text(font, name, cx - nameW / 2, y0 - 11, 0xFFFFE599, true);
+        g.text(font, name, cx - nameW / 2, y0 - 10, 0xFFFFE599, true);
 
-        // Outer dark drop shadow
+        // Outer dark shadow + gold frame border
         g.fill(x0 - 2, y0 - 2, x1 + 2, y1 + 2, 0xCC0D0A07);
-
-        // Ornate gold frame border (matches SushiRPG Quest/Level HUD)
         g.fill(x0 - 1, y0 - 1, x1 + 1, y1 + 1, 0xFFD4A23A);
-        g.fill(x0 - 2, y0 - 2, x0, y0, 0xFFFFDC73); // corner rivets
-        g.fill(x1, y0 - 2, x1 + 2, y0, 0xFFFFDC73);
-        g.fill(x0 - 2, y1, x0, y1 + 2, 0xFFFFDC73);
-        g.fill(x1, y1, x1 + 2, y1 + 2, 0xFFFFDC73);
 
         // Inner dark background
         g.fill(x0, y0, x1, y1, 0xFF1A1210);
 
         // Trailing golden damage bar
-        int trailW = Math.round((trailHp / maxHp) * BAR_W);
+        int trailW = Math.round((trailHp / maxHp) * barW);
         if (trailW > 0) {
             g.fill(x0, y0, x0 + trailW, y1, 0xFFE8BE55);
         }
 
-        // Main crimson health fill with glossy top highlight
-        int fillW = Math.round((hp / maxHp) * BAR_W);
+        // Main crimson health fill
+        int fillW = Math.round((hp / maxHp) * barW);
         if (fillW > 0) {
             g.fill(x0, y0, x0 + fillW, y1, 0xFFB82020);
-            g.fill(x0, y0, x0 + fillW, y0 + BAR_H / 2, 0xFFE03C34);
+            g.fill(x0, y0, x0 + fillW, y0 + barH / 2, 0xFFE03C34);
             g.fill(x0, y0, x0 + fillW, y0 + 1, 0xFFFF7A6E);
         }
 
-        // HP / MAX text centered inside the bar
-        String hpText = String.format("%d / %d", (int) Math.ceil(hp), (int) Math.ceil(maxHp));
+        // HP / MAX text centered inside the bar (compact)
+        String hpText = String.format("%d/%d", (int) Math.ceil(hp), (int) Math.ceil(maxHp));
         int textW = font.width(hpText);
-        g.text(font, hpText, cx - textW / 2, y0 + 2, 0xFFFFFFFF, true);
+        g.text(font, hpText, cx - textW / 2, y0, 0xFFFFFFFF, true);
     }
 }
