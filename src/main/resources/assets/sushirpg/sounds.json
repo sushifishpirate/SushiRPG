@@ -1,177 +1,521 @@
-{
-  "narration.scene1_void": {
-    "category": "voice",
-    "sounds": [
-      {
-        "name": "sushirpg:narration/scene1_void",
-        "stream": true
-      }
-    ]
-  },
-  "narration.scene2_rebirth_a": {
-    "category": "voice",
-    "sounds": [
-      {
-        "name": "sushirpg:narration/scene2_rebirth_a",
-        "stream": true
-      }
-    ]
-  },
-  "narration.scene2_rebirth_b": {
-    "category": "voice",
-    "sounds": [
-      {
-        "name": "sushirpg:narration/scene2_rebirth_b",
-        "stream": true
-      }
-    ]
-  },
-  "narration.scene4_journey": {
-    "category": "voice",
-    "sounds": [
-      {
-        "name": "sushirpg:narration/scene4_journey",
-        "stream": true
-      }
-    ]
-  },
-  "narration.scene4_monsters": {
-    "category": "voice",
-    "sounds": [
-      {
-        "name": "sushirpg:narration/scene4_monsters",
-        "stream": true
-      }
-    ]
-  },
-  "narration.scene4_experience": {
-    "category": "voice",
-    "sounds": [
-      {
-        "name": "sushirpg:narration/scene4_experience",
-        "stream": true
-      }
-    ]
-  },
-  "narration.scene4_gear": {
-    "category": "voice",
-    "sounds": [
-      {
-        "name": "sushirpg:narration/scene4_gear",
-        "stream": true
-      }
-    ]
-  },
-  "narration.scene5_legend": {
-    "category": "voice",
-    "sounds": [
-      {
-        "name": "sushirpg:narration/scene5_legend",
-        "stream": true
-      }
-    ]
-  },
-  "narration.scene5_luck": {
-    "category": "voice",
-    "sounds": [
-      {
-        "name": "sushirpg:narration/scene5_luck",
-        "stream": true
-      }
-    ]
-  },
-  "narration.scene5_warning": {
-    "category": "voice",
-    "sounds": [
-      {
-        "name": "sushirpg:narration/scene5_warning",
-        "stream": true
-      }
-    ]
-  },
-  "music.title.fluteytail": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "sushirpg:music/title/fluteytail",
-        "stream": true
-      }
-    ]
-  },
-  "music.title.fluteytail_2": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "sushirpg:music/title/fluteytail_2",
-        "stream": true
-      }
-    ]
-  },
-  "music.title.forgotten_soul": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "sushirpg:music/title/forgotten_soul",
-        "stream": true
-      }
-    ]
-  },
-  "music.title.remedy": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "sushirpg:music/title/remedy",
-        "stream": true
-      }
-    ]
-  },
-  "music.title.sinclair": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "sushirpg:music/title/sinclair",
-        "stream": true
-      }
-    ]
-  },
-  "music.title.tribal_falacy": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "sushirpg:music/title/tribal_falacy",
-        "stream": true
-      }
-    ]
-  },
-  "dialogue.adam.1": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_1", "stream": true }] },
-  "dialogue.adam.2": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_2", "stream": true }] },
-  "dialogue.adam.3": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_3", "stream": true }] },
-  "dialogue.adam.4": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_4", "stream": true }] },
-  "dialogue.adam.5": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_5", "stream": true }] },
-  "dialogue.adam.6": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_6", "stream": true }] },
-  "dialogue.adam.7": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_7", "stream": true }] },
-  "dialogue.adam.8": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_8", "stream": true }] },
-  "dialogue.adam.9": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_9", "stream": true }] },
-  "dialogue.adam.10": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_10", "stream": true }] },
-  "dialogue.adam.11": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_11", "stream": true }] },
-  "dialogue.adam.12": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_12", "stream": true }] },
-  "dialogue.adam.13": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_13", "stream": true }] },
-  "dialogue.adam.14": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_14", "stream": true }] },
-  "dialogue.adam.15": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_15", "stream": true }] },
-  "dialogue.adam.16": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_16", "stream": true }] },
-  "dialogue.adam.17": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_17", "stream": true }] },
-  "dialogue.adam.18": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_18", "stream": true }] },
-  "dialogue.adam.19": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_19", "stream": true }] },
-  "dialogue.adam.20": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_20", "stream": true }] },
-  "dialogue.adam.21": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_21", "stream": true }] },
-  "dialogue.adam.22": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_22", "stream": true }] },
-  "dialogue.adam.23": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_23", "stream": true }] },
-  "dialogue.adam.24": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/adam/adam_dialogue_24", "stream": true }] },
-  "dialogue.sebastian.1": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/sebastian/sebastian_dialogue_1", "stream": true }] },
-  "dialogue.sebastian.2": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/sebastian/sebastian_dialogue_2", "stream": true }] },
-  "dialogue.sebastian.3": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/sebastian/sebastian_dialogue_3", "stream": true }] },
-  "dialogue.sebastian.4": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/sebastian/sebastian_dialogue_4", "stream": true }] },
-  "dialogue.sebastian.5": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/sebastian/sebastian_dialogue_5", "stream": true }] },
-  "dialogue.sebastian.6": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/sebastian/sebastian_dialogue_6", "stream": true }] },
-  "dialogue.sebastian.7": { "category": "voice", "sounds": [{ "name": "sushirpg:dialogue/sebastian/sebastian_dialogue_7", "stream": true }] }
+﻿{
+    "narration.scene1_void":  {
+                                  "category":  "voice",
+                                  "sounds":  [
+                                                 {
+                                                     "name":  "sushirpg:narration/scene1_void",
+                                                     "stream":  true
+                                                 }
+                                             ]
+                              },
+    "narration.scene2_rebirth_a":  {
+                                       "category":  "voice",
+                                       "sounds":  [
+                                                      {
+                                                          "name":  "sushirpg:narration/scene2_rebirth_a",
+                                                          "stream":  true
+                                                      }
+                                                  ]
+                                   },
+    "narration.scene2_rebirth_b":  {
+                                       "category":  "voice",
+                                       "sounds":  [
+                                                      {
+                                                          "name":  "sushirpg:narration/scene2_rebirth_b",
+                                                          "stream":  true
+                                                      }
+                                                  ]
+                                   },
+    "narration.scene4_journey":  {
+                                     "category":  "voice",
+                                     "sounds":  [
+                                                    {
+                                                        "name":  "sushirpg:narration/scene4_journey",
+                                                        "stream":  true
+                                                    }
+                                                ]
+                                 },
+    "narration.scene4_monsters":  {
+                                      "category":  "voice",
+                                      "sounds":  [
+                                                     {
+                                                         "name":  "sushirpg:narration/scene4_monsters",
+                                                         "stream":  true
+                                                     }
+                                                 ]
+                                  },
+    "narration.scene4_experience":  {
+                                        "category":  "voice",
+                                        "sounds":  [
+                                                       {
+                                                           "name":  "sushirpg:narration/scene4_experience",
+                                                           "stream":  true
+                                                       }
+                                                   ]
+                                    },
+    "narration.scene4_gear":  {
+                                  "category":  "voice",
+                                  "sounds":  [
+                                                 {
+                                                     "name":  "sushirpg:narration/scene4_gear",
+                                                     "stream":  true
+                                                 }
+                                             ]
+                              },
+    "narration.scene5_legend":  {
+                                    "category":  "voice",
+                                    "sounds":  [
+                                                   {
+                                                       "name":  "sushirpg:narration/scene5_legend",
+                                                       "stream":  true
+                                                   }
+                                               ]
+                                },
+    "narration.scene5_luck":  {
+                                  "category":  "voice",
+                                  "sounds":  [
+                                                 {
+                                                     "name":  "sushirpg:narration/scene5_luck",
+                                                     "stream":  true
+                                                 }
+                                             ]
+                              },
+    "narration.scene5_warning":  {
+                                     "category":  "voice",
+                                     "sounds":  [
+                                                    {
+                                                        "name":  "sushirpg:narration/scene5_warning",
+                                                        "stream":  true
+                                                    }
+                                                ]
+                                 },
+    "music.title.fluteytail":  {
+                                   "category":  "music",
+                                   "sounds":  [
+                                                  {
+                                                      "name":  "sushirpg:music/title/fluteytail",
+                                                      "stream":  true
+                                                  }
+                                              ]
+                               },
+    "music.title.fluteytail_2":  {
+                                     "category":  "music",
+                                     "sounds":  [
+                                                    {
+                                                        "name":  "sushirpg:music/title/fluteytail_2",
+                                                        "stream":  true
+                                                    }
+                                                ]
+                                 },
+    "music.title.forgotten_soul":  {
+                                       "category":  "music",
+                                       "sounds":  [
+                                                      {
+                                                          "name":  "sushirpg:music/title/forgotten_soul",
+                                                          "stream":  true
+                                                      }
+                                                  ]
+                                   },
+    "music.title.remedy":  {
+                               "category":  "music",
+                               "sounds":  [
+                                              {
+                                                  "name":  "sushirpg:music/title/remedy",
+                                                  "stream":  true
+                                              }
+                                          ]
+                           },
+    "music.title.sinclair":  {
+                                 "category":  "music",
+                                 "sounds":  [
+                                                {
+                                                    "name":  "sushirpg:music/title/sinclair",
+                                                    "stream":  true
+                                                }
+                                            ]
+                             },
+    "music.title.tribal_falacy":  {
+                                      "category":  "music",
+                                      "sounds":  [
+                                                     {
+                                                         "name":  "sushirpg:music/title/tribal_falacy",
+                                                         "stream":  true
+                                                     }
+                                                 ]
+                                  },
+    "dialogue.adam.1":  {
+                            "category":  "voice",
+                            "sounds":  [
+                                           {
+                                               "name":  "sushirpg:dialogue/adam/adam_dialogue_1",
+                                               "stream":  true
+                                           }
+                                       ]
+                        },
+    "dialogue.adam.2":  {
+                            "category":  "voice",
+                            "sounds":  [
+                                           {
+                                               "name":  "sushirpg:dialogue/adam/adam_dialogue_2",
+                                               "stream":  true
+                                           }
+                                       ]
+                        },
+    "dialogue.adam.3":  {
+                            "category":  "voice",
+                            "sounds":  [
+                                           {
+                                               "name":  "sushirpg:dialogue/adam/adam_dialogue_3",
+                                               "stream":  true
+                                           }
+                                       ]
+                        },
+    "dialogue.adam.4":  {
+                            "category":  "voice",
+                            "sounds":  [
+                                           {
+                                               "name":  "sushirpg:dialogue/adam/adam_dialogue_4",
+                                               "stream":  true
+                                           }
+                                       ]
+                        },
+    "dialogue.adam.5":  {
+                            "category":  "voice",
+                            "sounds":  [
+                                           {
+                                               "name":  "sushirpg:dialogue/adam/adam_dialogue_5",
+                                               "stream":  true
+                                           }
+                                       ]
+                        },
+    "dialogue.adam.6":  {
+                            "category":  "voice",
+                            "sounds":  [
+                                           {
+                                               "name":  "sushirpg:dialogue/adam/adam_dialogue_6",
+                                               "stream":  true
+                                           }
+                                       ]
+                        },
+    "dialogue.adam.7":  {
+                            "category":  "voice",
+                            "sounds":  [
+                                           {
+                                               "name":  "sushirpg:dialogue/adam/adam_dialogue_7",
+                                               "stream":  true
+                                           }
+                                       ]
+                        },
+    "dialogue.adam.8":  {
+                            "category":  "voice",
+                            "sounds":  [
+                                           {
+                                               "name":  "sushirpg:dialogue/adam/adam_dialogue_8",
+                                               "stream":  true
+                                           }
+                                       ]
+                        },
+    "dialogue.adam.9":  {
+                            "category":  "voice",
+                            "sounds":  [
+                                           {
+                                               "name":  "sushirpg:dialogue/adam/adam_dialogue_9",
+                                               "stream":  true
+                                           }
+                                       ]
+                        },
+    "dialogue.adam.10":  {
+                             "category":  "voice",
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_10",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.11":  {
+                             "category":  "voice",
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_11",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.12":  {
+                             "category":  "voice",
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_12",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.13":  {
+                             "category":  "voice",
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_13",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.14":  {
+                             "category":  "voice",
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_14",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.15":  {
+                             "category":  "voice",
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_15",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.16":  {
+                             "category":  "voice",
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_16",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.17":  {
+                             "category":  "voice",
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_17",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.18":  {
+                             "category":  "voice",
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_18",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.19":  {
+                             "category":  "voice",
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_19",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.20":  {
+                             "category":  "voice",
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_20",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.21":  {
+                             "category":  "voice",
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_21",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.22":  {
+                             "category":  "voice",
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_22",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.23":  {
+                             "category":  "voice",
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_23",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.24":  {
+                             "category":  "voice",
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_24",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.sebastian.1":  {
+                                 "category":  "voice",
+                                 "sounds":  [
+                                                {
+                                                    "name":  "sushirpg:dialogue/sebastian/sebastian_dialogue_1",
+                                                    "stream":  true
+                                                }
+                                            ]
+                             },
+    "dialogue.sebastian.2":  {
+                                 "category":  "voice",
+                                 "sounds":  [
+                                                {
+                                                    "name":  "sushirpg:dialogue/sebastian/sebastian_dialogue_2",
+                                                    "stream":  true
+                                                }
+                                            ]
+                             },
+    "dialogue.sebastian.3":  {
+                                 "category":  "voice",
+                                 "sounds":  [
+                                                {
+                                                    "name":  "sushirpg:dialogue/sebastian/sebastian_dialogue_3",
+                                                    "stream":  true
+                                                }
+                                            ]
+                             },
+    "dialogue.sebastian.4":  {
+                                 "category":  "voice",
+                                 "sounds":  [
+                                                {
+                                                    "name":  "sushirpg:dialogue/sebastian/sebastian_dialogue_4",
+                                                    "stream":  true
+                                                }
+                                            ]
+                             },
+    "dialogue.sebastian.5":  {
+                                 "category":  "voice",
+                                 "sounds":  [
+                                                {
+                                                    "name":  "sushirpg:dialogue/sebastian/sebastian_dialogue_5",
+                                                    "stream":  true
+                                                }
+                                            ]
+                             },
+    "dialogue.sebastian.6":  {
+                                 "category":  "voice",
+                                 "sounds":  [
+                                                {
+                                                    "name":  "sushirpg:dialogue/sebastian/sebastian_dialogue_6",
+                                                    "stream":  true
+                                                }
+                                            ]
+                             },
+    "dialogue.sebastian.7":  {
+                                 "category":  "voice",
+                                 "sounds":  [
+                                                {
+                                                    "name":  "sushirpg:dialogue/sebastian/sebastian_dialogue_7",
+                                                    "stream":  true
+                                                }
+                                            ]
+                             },
+    "dialogue.adam.25":  {
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_25",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.26":  {
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_26",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.27":  {
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_27",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.28":  {
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_28",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.29":  {
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_29",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.30":  {
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_30",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.31":  {
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_31",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.32":  {
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_32",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.33":  {
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_33",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.34":  {
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_34",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.35":  {
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_35",
+                                                "stream":  true
+                                            }
+                                        ]
+                         },
+    "dialogue.adam.36":  {
+                             "sounds":  [
+                                            {
+                                                "name":  "sushirpg:dialogue/adam/adam_dialogue_36",
+                                                "stream":  true
+                                            }
+                                        ]
+                         }
 }

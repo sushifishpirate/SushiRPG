@@ -44,7 +44,7 @@ public final class SushirpgSounds {
             SoundEvent event = Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
             TITLE_MUSIC.put(key, event);
         }
-        for (int i = 1; i <= 24; i++) {
+        for (int i = 1; i <= 36; i++) {
             Identifier id = Sushirpg.id("dialogue.adam." + i);
             SoundEvent event = Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
             ADAM_DIALOGUE.put(i, event);

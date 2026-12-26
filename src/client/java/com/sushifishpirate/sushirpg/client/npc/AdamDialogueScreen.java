@@ -76,7 +76,7 @@ public class AdamDialogueScreen extends Screen {
 
     private final List<String> lines;
     private final int voiceOffset;
-    private final boolean isQuest2Stage1;
+    private final int stage;
     private int currentLine = 0;
     private int visibleChars = 0;
     private int waitTicksAfterVoice = 0;
@@ -94,7 +94,7 @@ public class AdamDialogueScreen extends Screen {
 
     public AdamDialogueScreen(int stage) {
         super(Component.literal("Adam"));
-        this.isQuest2Stage1 = (stage == 1);
+        this.stage = stage;
         switch (stage) {
             case 1 -> {
                 this.lines = QUEST2_STAGE1_LINES;
@@ -146,7 +146,11 @@ public class AdamDialogueScreen extends Screen {
             playVoiceForLine(currentLine);
         } else {
             stopVoice();
-            ClientPlayNetworking.send(isQuest2Stage1 ? new com.sushifishpirate.sushirpg.network.FinishAdamQuest2Stage1Payload() : new FinishAdamDialoguePayload());
+            if (this.stage == 0) {
+                ClientPlayNetworking.send(new FinishAdamDialoguePayload());
+            } else if (this.stage == 1) {
+                ClientPlayNetworking.send(new com.sushifishpirate.sushirpg.network.FinishAdamQuest2Stage1Payload());
+            }
             this.onClose();
         }
     }
@@ -173,7 +177,11 @@ public class AdamDialogueScreen extends Screen {
                     playVoiceForLine(currentLine);
                 } else {
                     stopVoice();
-                    ClientPlayNetworking.send(isQuest2Stage1 ? new com.sushifishpirate.sushirpg.network.FinishAdamQuest2Stage1Payload() : new FinishAdamDialoguePayload());
+                    if (this.stage == 0) {
+                        ClientPlayNetworking.send(new FinishAdamDialoguePayload());
+                    } else if (this.stage == 1) {
+                        ClientPlayNetworking.send(new com.sushifishpirate.sushirpg.network.FinishAdamQuest2Stage1Payload());
+                    }
                     this.onClose();
                 }
             }
