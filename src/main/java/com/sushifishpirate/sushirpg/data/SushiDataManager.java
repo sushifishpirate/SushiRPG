@@ -63,6 +63,7 @@ public final class SushiDataManager {
         public String name;
         public String selectedClass = "";
         public boolean introCompleted = false;
+        public String activeDialogue = "";
         public Set<String> tags = new LinkedHashSet<>();
         public String lastSavedAt = "";
     }
@@ -77,6 +78,7 @@ public final class SushiDataManager {
 
     private static final Map<UUID, PlayerSaveData> PLAYER_CACHE = new ConcurrentHashMap<>();
     private static final Map<String, NpcSaveData> NPC_CACHE = new ConcurrentHashMap<>();
+    private static final Map<UUID, Integer> PENDING_DIALOGUE_DELAY = new ConcurrentHashMap<>();
     private static int autoSaveTicks = 0;
 
     private SushiDataManager() {}
@@ -125,6 +127,31 @@ public final class SushiDataManager {
         // Periodic auto-save every 40 ticks (2 seconds) so crashes never lose NPC positions or player state
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             if (worldDataDir == null) return;
+            // Re-open any interrupted dialogue from line 1 after a short delay on rejoin
+            if (!PENDING_DIALOGUE_DELAY.isEmpty()) {
+                var dit = PENDING_DIALOGUE_DELAY.entrySet().iterator();
+                while (dit.hasNext()) {
+                    var entry = dit.next();
+                    int left = entry.getValue() - 1;
+                    if (left > 0) {
+                        entry.setValue(left);
+                        continue;
+                    }
+                    dit.remove();
+                    ServerPlayer sp = server.getPlayerList().getPlayer(entry.getKey());
+                    if (sp == null) continue;
+                    PlayerSaveData d = PLAYER_CACHE.get(entry.getKey());
+                    if (d == null || d.activeDialogue == null || d.activeDialogue.isEmpty()) continue;
+                    switch (d.activeDialogue) {
+                        case "adam_quest1" -> net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(
+                                sp, new com.sushifishpirate.sushirpg.network.OpenAdamDialoguePayload());
+                        case "adam_quest2_stage1" -> net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(
+                                sp, new com.sushifishpirate.sushirpg.network.OpenAdamQuest2Stage1Payload());
+                        case "sebastian_quest1" -> net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(
+                                sp, new com.sushifishpirate.sushirpg.network.OpenSebastianDialoguePayload());
+                    }
+                }
+            }
             autoSaveTicks++;
             if (autoSaveTicks % 40 == 0) {
                 snapshotAndSaveNpcs(server.overworld());
@@ -177,6 +204,27 @@ public final class SushiDataManager {
                 player.addTag(tag);
             }
         }
+
+        // If player crashed/quit mid-dialogue, replay it from line 1 after 1 second
+        if (data.activeDialogue != null && !data.activeDialogue.isEmpty()) {
+            PENDING_DIALOGUE_DELAY.put(uuid, 20);
+        }
+    }
+
+    public static void setActiveDialogue(ServerPlayer player, String dialogueId) {
+        UUID uuid = player.getUUID();
+        PlayerSaveData data = PLAYER_CACHE.computeIfAbsent(uuid, id -> {
+            PlayerSaveData d = new PlayerSaveData();
+            d.uuid = id.toString();
+            return d;
+        });
+        data.activeDialogue = dialogueId != null ? dialogueId : "";
+        savePlayer(player);
+    }
+
+    public static void clearActiveDialogue(ServerPlayer player) {
+        setActiveDialogue(player, "");
+        PENDING_DIALOGUE_DELAY.remove(player.getUUID());
     }
 
     public static void savePlayer(ServerPlayer player) {

@@ -25,6 +25,7 @@ public final class AdamDialogueNetworking {
         ServerPlayNetworking.registerGlobalReceiver(FinishSebastianDialoguePayload.TYPE, (payload, context) -> {
             context.server().execute(() -> {
                 var player = context.player();
+                com.sushifishpirate.sushirpg.data.SushiDataManager.clearActiveDialogue(player);
                 player.addTag("SEBASTIAN_QUEST_1_COMPLETED");
                 QuestManager.assignQuest(player, "a_new_beginning");
                 com.sushifishpirate.sushirpg.npc.SebForgeShopMenu.open(player);
@@ -34,6 +35,7 @@ public final class AdamDialogueNetworking {
         ServerPlayNetworking.registerGlobalReceiver(FinishAdamDialoguePayload.TYPE, (payload, context) -> {
             context.server().execute(() -> {
                 var player = context.player();
+                com.sushifishpirate.sushirpg.data.SushiDataManager.clearActiveDialogue(player);
                 player.addTag("ADAM_QUEST_1_COMPLETED");
                 QuestManager.assignQuest(player, "a_new_beginning");
                 var npcs = player.level().getEntitiesOfClass(
@@ -54,6 +56,7 @@ public final class AdamDialogueNetworking {
         ServerPlayNetworking.registerGlobalReceiver(FinishAdamQuest2Stage1Payload.TYPE, (payload, context) -> {
             context.server().execute(() -> {
                 var player = context.player();
+                com.sushifishpirate.sushirpg.data.SushiDataManager.clearActiveDialogue(player);
                 player.addTag("ADAM_QUEST_2_STAGE1_COMPLETED");
                 QuestManager.assignQuest(player, "clearing_the_threat");
                 var npcs = player.level().getEntitiesOfClass(
