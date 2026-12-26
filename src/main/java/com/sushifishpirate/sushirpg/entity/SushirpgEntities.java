@@ -121,14 +121,14 @@ public final class SushirpgEntities {
 
     /** Call from {@link Sushirpg#onInitialize()} to register all attributes & spawns. */
     public static void register() {
-        // Goblin Pack Attributes (damage reduced by 25%)
-        FabricDefaultAttributeRegistry.register(GOBLIN_ARCHER, GoblinMobEntity.createStats(20.0, 3.0, 0.28, 24.0));
-        FabricDefaultAttributeRegistry.register(GOBLIN_CLUB, GoblinMobEntity.createStats(28.0, 4.125, 0.27, 20.0));
-        FabricDefaultAttributeRegistry.register(GOBLIN_SWORD, GoblinMobEntity.createStats(26.0, 4.5, 0.29, 20.0));
-        FabricDefaultAttributeRegistry.register(GOBLIN_SHAMAN, GoblinMobEntity.createStats(24.0, 3.75, 0.25, 24.0));
-        FabricDefaultAttributeRegistry.register(GOBLIN_KING, GoblinMobEntity.createStats(120.0, 9.0, 0.24, 28.0));
-        FabricDefaultAttributeRegistry.register(GOBLIN_TREASURE, GoblinMobEntity.createStats(35.0, 0.0, 0.34, 16.0));
-        FabricDefaultAttributeRegistry.register(GOBLIN_UNDEAD, GoblinMobEntity.createStats(22.0, 3.75, 0.26, 20.0));
+        // Goblin Pack Attributes (+30% HP, -10% DMG; Goblin King +40% HP, -40% DMG)
+        FabricDefaultAttributeRegistry.register(GOBLIN_ARCHER, GoblinMobEntity.createStats(26.0, 2.7, 0.28, 24.0));
+        FabricDefaultAttributeRegistry.register(GOBLIN_CLUB, GoblinMobEntity.createStats(36.4, 3.7125, 0.27, 20.0));
+        FabricDefaultAttributeRegistry.register(GOBLIN_SWORD, GoblinMobEntity.createStats(33.8, 4.05, 0.29, 20.0));
+        FabricDefaultAttributeRegistry.register(GOBLIN_SHAMAN, GoblinMobEntity.createStats(31.2, 3.375, 0.25, 24.0));
+        FabricDefaultAttributeRegistry.register(GOBLIN_KING, GoblinMobEntity.createStats(168.0, 5.4, 0.24, 28.0));
+        FabricDefaultAttributeRegistry.register(GOBLIN_TREASURE, GoblinMobEntity.createStats(45.5, 0.0, 0.34, 16.0));
+        FabricDefaultAttributeRegistry.register(GOBLIN_UNDEAD, GoblinMobEntity.createStats(28.6, 3.375, 0.26, 20.0));
 
         // NPCs & Bosses
         FabricDefaultAttributeRegistry.register(ADAM_NPC, AdamNpcEntity.createAttributes());
