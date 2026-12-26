@@ -201,7 +201,7 @@ public final class MonsterCampCutsceneManager {
             player.setInvisible(true);
             player.setNoGravity(true);
             player.setDeltaMovement(0.0, 0.0, 0.0);
-            player.teleportTo(260.0, 106.0, 72.0);
+            player.teleportTo(260.0, 140.0, 72.0);
         } else {
             CutsceneAnchor anchor = ACTIVE_ANCHORS.get(player.getUUID());
             anchor.ticksRemaining = CUTSCENE_TICKS;

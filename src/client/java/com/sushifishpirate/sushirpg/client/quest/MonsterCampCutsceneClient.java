@@ -34,6 +34,13 @@ public final class MonsterCampCutsceneClient {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (active) {
+                client.options.keyUp.setDown(false);
+                client.options.keyDown.setDown(false);
+                client.options.keyLeft.setDown(false);
+                client.options.keyRight.setDown(false);
+                client.options.keyJump.setDown(false);
+                client.options.keyShift.setDown(false);
+                client.options.keySprint.setDown(false);
                 ticksRemaining--;
                 if (ticksRemaining <= 0) {
                     active = false;
