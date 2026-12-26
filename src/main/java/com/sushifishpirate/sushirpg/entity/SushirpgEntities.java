@@ -34,7 +34,7 @@ public final class SushirpgEntities {
             (type, level) -> new GoblinMobEntity(type, level, "cast", GoblinMobEntity.Behavior.SHAMAN), 0.75F, 1.7F, 1.4F);
 
     public static final EntityType<GoblinMobEntity> GOBLIN_KING = registerMob("goblin_king",
-            (type, level) -> new GoblinMobEntity(type, level, "attack", GoblinMobEntity.Behavior.KING), 1.15F, 2.3F, 1.9F);
+            (type, level) -> new GoblinMobEntity(type, level, "attack", GoblinMobEntity.Behavior.KING), 1.50F, 2.99F, 2.47F);
 
     public static final EntityType<GoblinMobEntity> GOBLIN_TREASURE = registerMob("goblin_treasure",
             (type, level) -> new GoblinMobEntity(type, level, "idle", GoblinMobEntity.Behavior.TREASURE), 0.85F, 1.3F, 1.0F);

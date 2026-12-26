@@ -250,6 +250,44 @@ public final class SushirpgCommands {
             Commands.literal("sushirpg")
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 
+                // ── /sushirpg mobpath <stick|save|list|remove> ──
+                .then(Commands.literal("mobpath")
+                    .then(Commands.literal("stick")
+                        .executes(ctx -> {
+                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                            com.sushifishpirate.sushirpg.mob.MobPathManager.giveStick(player);
+                            return 1;
+                        })
+                    )
+                    .then(Commands.literal("save")
+                        .then(Commands.argument("name", StringArgumentType.word())
+                            .executes(ctx -> {
+                                ServerPlayer player = ctx.getSource().getPlayerOrException();
+                                String name = StringArgumentType.getString(ctx, "name");
+                                return com.sushifishpirate.sushirpg.mob.MobPathManager.savePath(player, name);
+                            })
+                        )
+                    )
+                    .then(Commands.literal("list")
+                        .executes(ctx -> {
+                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                            return com.sushifishpirate.sushirpg.mob.MobPathManager.listPaths(player);
+                        })
+                    )
+                    .then(Commands.literal("remove")
+                        .then(Commands.argument("name", StringArgumentType.word())
+                            .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
+                                    com.sushifishpirate.sushirpg.mob.MobPathManager.getPathNames(), builder
+                            ))
+                            .executes(ctx -> {
+                                ServerPlayer player = ctx.getSource().getPlayerOrException();
+                                String name = StringArgumentType.getString(ctx, "name");
+                                return com.sushifishpirate.sushirpg.mob.MobPathManager.removePath(player, name);
+                            })
+                        )
+                    )
+                )
+
                 // ── /sushirpg biome <wand|set|list|remove> ──
                 .then(Commands.literal("biome")
                     .then(Commands.literal("wand")

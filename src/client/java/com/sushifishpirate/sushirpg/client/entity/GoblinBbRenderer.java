@@ -28,11 +28,13 @@ public class GoblinBbRenderer extends EntityRenderer<GoblinMobEntity, GoblinBbRe
     private final BbModel model;
     private final RenderType renderType;
     private final boolean isShaman;
+    private final boolean isKing;
 
     public GoblinBbRenderer(EntityRendererProvider.Context context, String modelName, String textureName, float shadowRadius) {
         super(context);
         this.shadowRadius = shadowRadius;
         this.isShaman = modelName.contains("shaman");
+        this.isKing = modelName.contains("king");
         Identifier tex = Sushirpg.id("textures/entity/goblins/" + textureName);
         this.renderType = RenderTypes.entityCutout(tex);
         this.model = BbModel.load("/assets/sushirpg/models/entity/goblins/" + modelName);
@@ -85,6 +87,9 @@ public class GoblinBbRenderer extends EntityRenderer<GoblinMobEntity, GoblinBbRe
         final float finalTime = timeSec;
         if (this.isShaman && "".equals(finalAnim)) {
             poseStack.translate(0.0F, 0.45F, 0.0F);
+        }
+        if (this.isKing) {
+            poseStack.scale(1.3F, 1.3F, 1.3F);
         }
         collector.submitCustomGeometry(poseStack, this.renderType, (pose, consumer) -> {
             PoseStack inner = new PoseStack();
