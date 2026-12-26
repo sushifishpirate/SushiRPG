@@ -18,7 +18,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class PotionUseManager {
 
-    private static final long COOLDOWN_MS = 10_000L;
+    private static final long COOLDOWN_MS = 3_000L;
     private static final Map<UUID, Long> LAST_USED_MS = new ConcurrentHashMap<>();
 
     private PotionUseManager() {}
@@ -61,7 +61,7 @@ public final class PotionUseManager {
                     SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 0.8F, 1.1F);
 
             int hearts = (int) (heal / 2.0F);
-            player.sendOverlayMessage(Component.literal("§a+" + hearts + (hearts == 1 ? " Heart" : " Hearts") + " §7(10s cooldown)"));
+            player.sendOverlayMessage(Component.literal("§a+" + hearts + (hearts == 1 ? " Heart" : " Hearts") + " §7(3s cooldown)"));
             return InteractionResult.SUCCESS;
         });
     }

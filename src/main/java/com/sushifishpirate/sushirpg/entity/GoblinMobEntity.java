@@ -252,7 +252,7 @@ public class GoblinMobEntity extends Monster implements RangedAttackMob {
 
         AABB slamBox = this.getBoundingBox().inflate(4.5, 2.0, 4.5);
         for (LivingEntity hit : sl.getEntitiesOfClass(LivingEntity.class, slamBox, e -> e instanceof Player && e.isAlive())) {
-            hit.hurtServer(sl, this.damageSources().mobAttack(this), 7.35F);
+            hit.hurtServer(sl, this.damageSources().mobAttack(this), 5.145F);
             double dx = hit.getX() - this.getX();
             double dz = hit.getZ() - this.getZ();
             double len = Math.max(0.01, Math.sqrt(dx * dx + dz * dz));
