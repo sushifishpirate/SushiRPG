@@ -22,6 +22,7 @@ public class SushirpgClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         IntroClientNetworking.register();
+        com.sushifishpirate.sushirpg.client.ui.MobHealthBarHud.register();
         net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipType, lines) -> {
             var item = stack.getItem();
             if (item == com.sushifishpirate.sushirpg.item.SushirpgItems.POTION_MINOR) {
