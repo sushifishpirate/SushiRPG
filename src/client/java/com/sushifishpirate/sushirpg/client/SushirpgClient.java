@@ -37,7 +37,7 @@ public class SushirpgClient implements ClientModInitializer {
                 lines.add(net.minecraft.network.chat.Component.literal("§7Restores §c4 Hearts §7instantly."));
                 lines.add(net.minecraft.network.chat.Component.literal("§8Right-click to drink • 10s cooldown"));
             } else if (item == com.sushifishpirate.sushirpg.item.SushirpgItems.POTION_ETERNAL) {
-                lines.add(net.minecraft.network.chat.Component.literal("§7Restores §c1 Heart §7instantly."));
+                lines.add(net.minecraft.network.chat.Component.literal("§7Restores §c5 Hearts §7instantly."));
                 lines.add(net.minecraft.network.chat.Component.literal("§8Right-click to drink • 10s cooldown"));
             }
         });

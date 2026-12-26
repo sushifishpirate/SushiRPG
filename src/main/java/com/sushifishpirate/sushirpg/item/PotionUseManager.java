@@ -28,7 +28,7 @@ public final class PotionUseManager {
         if (item == SushirpgItems.POTION_SMALL) return 4.0F;    // 2 hearts
         if (item == SushirpgItems.POTION_LARGE) return 6.0F;    // 3 hearts
         if (item == SushirpgItems.POTION_SUPERIOR) return 8.0F; // 4 hearts
-        if (item == SushirpgItems.POTION_ETERNAL) return 2.0F;  // 1 heart
+        if (item == SushirpgItems.POTION_ETERNAL) return 10.0F; // 5 hearts
         return 0.0F;
     }
 
