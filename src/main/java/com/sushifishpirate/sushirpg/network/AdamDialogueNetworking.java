@@ -66,6 +66,18 @@ public final class AdamDialogueNetworking {
                 var walkCampPath = com.sushifishpirate.sushirpg.npc.NpcPathManager.getSavedPath("adam_quest2_walk_to_monster_camp");
                 for (var npc : npcs) {
                     npc.startChainedPaths(walkCampPath, 0.26 * 1.30, lookingPath, 0.26);
+                    final var targetPlayer = player;
+                    npc.setOnPathsFinished(() -> {
+                        if (targetPlayer.entityTags().contains("ADAM_QUEST_2_STAGE2_COMPLETED")) return;
+                        targetPlayer.addTag("ADAM_QUEST_2_STAGE2_COMPLETED");
+                        targetPlayer.sendSystemMessage(net.minecraft.network.chat.Component.literal("§bAdam §7> §fThere... that's the place."));
+                        targetPlayer.sendSystemMessage(net.minecraft.network.chat.Component.literal("§bAdam §7> §fJust as the gatherers described. Definitely not human."));
+                        targetPlayer.sendSystemMessage(net.minecraft.network.chat.Component.literal("§bAdam §7> §fBefore you head in, take this. It's a small health potion. You might need it out there."));
+                        targetPlayer.getInventory().add(new net.minecraft.world.item.ItemStack(com.sushifishpirate.sushirpg.item.SushirpgItems.POTION_SMALL));
+                        targetPlayer.sendSystemMessage(net.minecraft.network.chat.Component.literal("§bAdam §7> §fI'll stay back here. I don't want to get in your way."));
+                        targetPlayer.sendSystemMessage(net.minecraft.network.chat.Component.literal("§bAdam §7> §fYou're equipped now, so let's see what you can do."));
+                        targetPlayer.sendSystemMessage(net.minecraft.network.chat.Component.literal("§bAdam §7> §fBe careful out there. I'll be waiting for you."));
+                    });
                 }
                 com.sushifishpirate.sushirpg.waypoint.WaypointBeamManager.hideWaypoint(player.level(), "adam_waypoint_after_walking_up_to_sebastian");
                 com.sushifishpirate.sushirpg.waypoint.WaypointBeamManager.showWaypoint(player.level(), "adam_waypoint_after_walking_up_to_monster_camp1");
