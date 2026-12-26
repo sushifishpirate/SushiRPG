@@ -189,6 +189,19 @@ public class AdamNpcEntity extends Monster {
             return;
         }
 
+        // Pause walking if no player is within 5 blocks so the player is never left behind
+        var nearPlayer = this.level().getNearestPlayer(this, 5.0);
+        if (nearPlayer == null) {
+            if (isWalkingPath()) {
+                this.entityData.set(DATA_WALKING_PATH, false);
+            }
+            this.setDeltaMovement(Vec3.ZERO);
+            return;
+        }
+        if (!isWalkingPath()) {
+            this.entityData.set(DATA_WALKING_PATH, true);
+        }
+
         BlockPos targetBlock = this.pathQueue.peek();
         double tx = targetBlock.getX() + 0.5;
         double ty = targetBlock.getY() + 1.0;
