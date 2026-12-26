@@ -302,7 +302,7 @@ public final class BbModel {
                 0, 0, -1);
         }
         Face south = c.faces.get("south");
-        if (south != null && !flatZ) {
+        if (south != null) {
             quadFace(pose, vc, light, color, south,
                 x0, y1, z1,
                 x1, y1, z1,
