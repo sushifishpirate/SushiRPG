@@ -144,7 +144,12 @@ public class AdamNpcEntity extends Monster {
     @Override
     protected net.minecraft.world.InteractionResult mobInteract(net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
         if (hand == net.minecraft.world.InteractionHand.MAIN_HAND && player instanceof net.minecraft.server.level.ServerPlayer sp) {
-            if (sp.entityTags().contains("GOBLIN_KING_DEFEATED") && !sp.entityTags().contains("ADAM_QUEST_2_STAGE3_COMPLETED")) {
+            var qData = sp.getAttachedOrCreate(com.sushifishpirate.sushirpg.quest.PlayerQuestData.TYPE);
+            var qp = qData.getProgress("clearing_the_threat");
+            boolean kingDead = sp.entityTags().contains("GOBLIN_KING_DEFEATED")
+                    || (qp != null && qp.getProgress("defeat_goblin_king") >= 1);
+            if (kingDead && !sp.entityTags().contains("ADAM_QUEST_2_STAGE3_COMPLETED")) {
+                sp.addTag("GOBLIN_KING_DEFEATED");
                 net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(
                     sp, new com.sushifishpirate.sushirpg.network.OpenAdamQuest2Stage3Payload()
                 );
