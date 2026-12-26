@@ -236,12 +236,12 @@ public final class BbModel {
         poseStack.pushPose();
         poseStack.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
         for (Group g : roots) {
-            renderGroup(g, poseStack, consumer, packedLight, anim, t, color);
+            renderGroup(g, poseStack, consumer, packedLight, anim, t, color, true);
         }
         poseStack.popPose();
     }
 
-    private void renderGroup(Group g, PoseStack ps, VertexConsumer vc, int light, Animation anim, float t, int color) {
+    private void renderGroup(Group g, PoseStack ps, VertexConsumer vc, int light, Animation anim, float t, int color, boolean isRoot) {
         ps.pushPose();
         float ax = 0, ay = 0, az = 0;
         float arx = 0, ary = 0, arz = 0;
@@ -259,8 +259,9 @@ public final class BbModel {
             }
         }
 
-        // Keep child bones locked to their exact rest pivot so arms/hands/capes never detach
-        ps.translate(g.ox, g.oy, g.oz);
+        // Keep child bones locked to their exact rest pivot so arms/hands/capes never detach;
+        // preserve vertical Y bob/height offset on root bones so models don't sink into the ground.
+        ps.translate(g.ox, g.oy + (isRoot ? ay : 0.0F), g.oz);
         applyRotZYX(ps, g.rz + arz, g.ry + ary, g.rx + arx);
         ps.translate(-g.ox, -g.oy, -g.oz);
 
@@ -268,7 +269,7 @@ public final class BbModel {
             renderCube(c, ps, vc, light, color);
         }
         for (Group cg : g.children) {
-            renderGroup(cg, ps, vc, light, anim, t, color);
+            renderGroup(cg, ps, vc, light, anim, t, color, false);
         }
         ps.popPose();
     }
