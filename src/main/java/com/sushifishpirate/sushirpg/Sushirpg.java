@@ -43,6 +43,7 @@ public class Sushirpg implements ModInitializer {
         com.sushifishpirate.sushirpg.waypoint.WaypointBeamManager.register();
         com.sushifishpirate.sushirpg.region.RegionBarrierManager.register();
         com.sushifishpirate.sushirpg.data.SushiDataManager.register();
+        com.sushifishpirate.sushirpg.item.PotionUseManager.register();
         com.sushifishpirate.sushirpg.mob.MobPathManager.register();
         com.sushifishpirate.sushirpg.world.BiomeSetterManager.register();
         com.sushifishpirate.sushirpg.world.AxiomBlueprintPaster.registerTick();
