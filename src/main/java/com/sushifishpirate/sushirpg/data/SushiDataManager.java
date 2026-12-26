@@ -19,6 +19,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.AABB;
 
 import java.io.IOException;
@@ -38,11 +39,23 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class SushiDataManager {
 
-    private static final int DATA_VERSION = 1;
+    private static final int DATA_VERSION = 2;
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path DATA_DIR = FabricLoader.getInstance().getConfigDir().resolve("sushirpg_data");
-    private static final Path PLAYERS_DIR = DATA_DIR.resolve("players");
-    private static final Path NPCS_FILE = DATA_DIR.resolve("npcs.json");
+    private static volatile Path worldDataDir = null;
+
+    private static Path dataDir() {
+        return worldDataDir != null
+                ? worldDataDir
+                : FabricLoader.getInstance().getConfigDir().resolve("sushirpg_data_fallback");
+    }
+
+    private static Path playersDir() {
+        return dataDir().resolve("players");
+    }
+
+    private static Path npcsFile() {
+        return dataDir().resolve("npcs.json");
+    }
 
     public static final class PlayerSaveData {
         public int dataVersion = DATA_VERSION;
@@ -69,32 +82,49 @@ public final class SushiDataManager {
     private SushiDataManager() {}
 
     public static void register() {
-        ensureDirs();
-
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            PLAYER_CACHE.clear();
+            NPC_CACHE.clear();
+            worldDataDir = server.getWorldPath(LevelResource.ROOT).resolve("sushirpg_data");
+            ensureDirs();
             loadNpcs();
             restoreNpcs(server.overworld());
         });
 
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
-            for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-                savePlayer(player);
+            if (worldDataDir != null) {
+                for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                    savePlayer(player);
+                }
+                snapshotAndSaveNpcs(server.overworld());
             }
-            snapshotAndSaveNpcs(server.overworld());
+        });
+
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+            PLAYER_CACHE.clear();
+            NPC_CACHE.clear();
+            worldDataDir = null;
         });
 
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            if (worldDataDir == null) {
+                worldDataDir = server.getWorldPath(LevelResource.ROOT).resolve("sushirpg_data");
+                ensureDirs();
+            }
             ServerPlayer player = handler.getPlayer();
             loadAndApplyPlayer(player);
         });
 
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
-            savePlayer(handler.getPlayer());
-            snapshotAndSaveNpcs(server.overworld());
+            if (worldDataDir != null) {
+                savePlayer(handler.getPlayer());
+                snapshotAndSaveNpcs(server.overworld());
+            }
         });
 
         // Periodic auto-save every 40 ticks (2 seconds) so crashes never lose NPC positions or player state
         ServerTickEvents.END_SERVER_TICK.register(server -> {
+            if (worldDataDir == null) return;
             autoSaveTicks++;
             if (autoSaveTicks % 40 == 0) {
                 snapshotAndSaveNpcs(server.overworld());
@@ -107,7 +137,7 @@ public final class SushiDataManager {
 
     private static void ensureDirs() {
         try {
-            Files.createDirectories(PLAYERS_DIR);
+            Files.createDirectories(playersDir());
         } catch (IOException ignored) {}
     }
 
@@ -115,7 +145,7 @@ public final class SushiDataManager {
 
     public static void loadAndApplyPlayer(ServerPlayer player) {
         UUID uuid = player.getUUID();
-        Path file = PLAYERS_DIR.resolve(uuid + ".json");
+        Path file = playersDir().resolve(uuid + ".json");
         PlayerSaveData data = null;
         if (Files.exists(file)) {
             try {
@@ -166,7 +196,7 @@ public final class SushiDataManager {
         data.lastSavedAt = Instant.now().toString();
         try {
             ensureDirs();
-            Files.writeString(PLAYERS_DIR.resolve(uuid + ".json"), GSON.toJson(data), StandardCharsets.UTF_8);
+            Files.writeString(playersDir().resolve(uuid + ".json"), GSON.toJson(data), StandardCharsets.UTF_8);
         } catch (IOException e) {
             Sushirpg.LOGGER.warn("[SushiData] Failed to save player data for {}", uuid, e);
         }
@@ -206,7 +236,7 @@ public final class SushiDataManager {
         if (!NPC_CACHE.isEmpty()) {
             try {
                 ensureDirs();
-                Files.writeString(NPCS_FILE, GSON.toJson(NPC_CACHE), StandardCharsets.UTF_8);
+                Files.writeString(npcsFile(), GSON.toJson(NPC_CACHE), StandardCharsets.UTF_8);
             } catch (IOException e) {
                 Sushirpg.LOGGER.warn("[SushiData] Failed to save NPC locations", e);
             }
@@ -215,9 +245,9 @@ public final class SushiDataManager {
 
     private static void loadNpcs() {
         NPC_CACHE.clear();
-        if (!Files.exists(NPCS_FILE)) return;
+        if (!Files.exists(npcsFile())) return;
         try {
-            String json = Files.readString(NPCS_FILE, StandardCharsets.UTF_8);
+            String json = Files.readString(npcsFile(), StandardCharsets.UTF_8);
             Type type = new TypeToken<LinkedHashMap<String, NpcSaveData>>() {}.getType();
             Map<String, NpcSaveData> loaded = GSON.fromJson(json, type);
             if (loaded != null) NPC_CACHE.putAll(loaded);

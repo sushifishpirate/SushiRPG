@@ -40,3 +40,82 @@ Swamp biome
 
 
 
+------------------- VALEHART QUESTS --------------------------
+
+SIDE QUESTS — VALEHART KINGDOM:
+
+The Forgotten Letter:
+  - Find a letter inside an abandoned house.
+  - Deliver the letter to a surviving villager.
+  - Discover who the letter was originally meant for.
+
+A Soldier's Belongings:
+  - Find an old soldier's shield in the ruins.
+  - Return it to a former comrade.
+  - Discover what happened to the soldier.
+
+The Missing Heirloom:
+  - Find a necklace lost during the destruction of Valehart.
+  - Return it to its rightful owner.
+
+Echoes of War:
+  - Discover an abandoned battlefield.
+  - Find an old royal banner.
+  - Return the banner to the settlement.
+
+The Old Watchtower:
+  - Visit an abandoned watchtower.
+  - Find and retrieve its old logbook.
+  - Return the logbook to an NPC.
+
+A Familiar Name:
+  - Find an old document in the ruins.
+  - Discover the name of a missing survivor.
+  - Report your findings to the settlement.
+
+The Sealed Chest:
+  - Discover a locked chest inside an abandoned house.
+  - Find the missing key nearby.
+  - Unlock the chest and discover its contents.
+
+The Last Message:
+  - Find a final written message left behind before Valehart fell.
+  - Deliver the message to someone who recognizes its sender.
+
+
+DESERT BIOME — SCORCHLANDS:
+
+The Buried Expedition:
+  - Discover an abandoned expedition camp.
+  - Find the expedition leader's journal.
+  - Discover what happened to the expedition.
+
+The Ancient Tablet:
+  - Discover an ancient tablet buried beneath the sand.
+  - Retrieve the tablet.
+  - Deliver it to a scholar for investigation.
+
+
+
+FUTURE SIDE QUEST IDEAS:
+
+The Missing Patrol:
+  - Find a patrol that never returned to the settlement.
+  - Discover what happened to its members.
+
+A Father's Promise:
+  - Find an item belonging to a missing villager's son.
+  - Return it to his father.
+
+The Forgotten Grave:
+  - Discover an unmarked grave near the ruins.
+  - Find an old identification belonging to the deceased.
+
+The Royal Emblem:
+  - Find a lost royal emblem somewhere in Valehart.
+  - Return it to the settlement's surviving inhabitants.
+
+The Strange Merchant:
+  - Discover a mysterious merchant outside the settlement.
+  - Investigate his unusual collection of items.
+  - Unlock access to his shop.
