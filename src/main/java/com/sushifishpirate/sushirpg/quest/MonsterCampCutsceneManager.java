@@ -92,9 +92,12 @@ public final class MonsterCampCutsceneManager {
                     if (anchor.ticksRemaining <= 0) {
                         player.setInvisible(anchor.wasInvisible);
                         player.setNoGravity(anchor.wasNoGravity);
+                        player.resetFallDistance();
+                        player.setDeltaMovement(0.0, 0.0, 0.0);
                         player.teleportTo(anchor.origX, anchor.origY, anchor.origZ);
                         player.setYRot(anchor.origYaw);
                         player.setXRot(anchor.origPitch);
+                        player.resetFallDistance();
                         ait.remove();
                     }
                 }
