@@ -43,7 +43,16 @@ public final class NpcClientNetworking {
             context.client().execute(() -> {
                 Minecraft mc = Minecraft.getInstance();
                 if (mc.level != null) {
-                    mc.gui.setScreen(new AdamDialogueScreen(true));
+                    mc.gui.setScreen(new AdamDialogueScreen(1));
+                }
+            });
+        });
+
+        ClientPlayNetworking.registerGlobalReceiver(com.sushifishpirate.sushirpg.network.OpenAdamQuest2Stage2Payload.TYPE, (payload, context) -> {
+            context.client().execute(() -> {
+                Minecraft mc = Minecraft.getInstance();
+                if (mc.level != null) {
+                    mc.gui.setScreen(new AdamDialogueScreen(2));
                 }
             });
         });

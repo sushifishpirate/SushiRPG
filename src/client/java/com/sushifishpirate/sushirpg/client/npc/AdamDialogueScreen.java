@@ -89,10 +89,30 @@ public class AdamDialogueScreen extends Screen {
     }
 
     public AdamDialogueScreen(boolean isQuest2Stage1) {
+        this(isQuest2Stage1 ? 1 : 0);
+    }
+
+    public AdamDialogueScreen(int stage) {
         super(Component.literal("Adam"));
-        this.isQuest2Stage1 = isQuest2Stage1;
-        this.lines = isQuest2Stage1 ? QUEST2_STAGE1_LINES : QUEST1_LINES;
-        this.voiceOffset = isQuest2Stage1 ? 10 : 1;
+        this.isQuest2Stage1 = (stage == 1);
+        switch (stage) {
+            case 1 -> {
+                this.lines = QUEST2_STAGE1_LINES;
+                this.voiceOffset = 10;
+            }
+            case 2 -> {
+                this.lines = QUEST2_STAGE2_LINES;
+                this.voiceOffset = 25;
+            }
+            case 3 -> {
+                this.lines = QUEST2_STAGE3_LINES;
+                this.voiceOffset = 31;
+            }
+            default -> {
+                this.lines = QUEST1_LINES;
+                this.voiceOffset = 1;
+            }
+        }
     }
 
     @Override
