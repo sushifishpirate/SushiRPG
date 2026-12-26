@@ -27,10 +27,12 @@ public class GoblinBbRenderer extends EntityRenderer<GoblinMobEntity, GoblinBbRe
 
     private final BbModel model;
     private final RenderType renderType;
+    private final boolean isShaman;
 
     public GoblinBbRenderer(EntityRendererProvider.Context context, String modelName, String textureName, float shadowRadius) {
         super(context);
         this.shadowRadius = shadowRadius;
+        this.isShaman = modelName.contains("shaman");
         Identifier tex = Sushirpg.id("textures/entity/goblins/" + textureName);
         this.renderType = RenderTypes.entityCutout(tex);
         this.model = BbModel.load("/assets/sushirpg/models/entity/goblins/" + modelName);
@@ -70,7 +72,7 @@ public class GoblinBbRenderer extends EntityRenderer<GoblinMobEntity, GoblinBbRe
             anim = "walk";
             timeSec = state.ageInTicks / 20.0F;
         } else {
-            anim = "idle";
+            anim = this.isShaman ? "" : "idle";
             timeSec = state.ageInTicks / 20.0F;
         }
 
