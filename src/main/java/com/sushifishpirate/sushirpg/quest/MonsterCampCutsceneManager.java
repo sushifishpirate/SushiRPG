@@ -111,6 +111,10 @@ public final class MonsterCampCutsceneManager {
                 if (camp.kingWalking) {
                     Entity kingEnt = camp.kingId != null ? level.getEntity(camp.kingId) : null;
                     if (!(kingEnt instanceof GoblinMobEntity king) || !king.isAlive()) {
+                        if (player != null) {
+                            player.addTag("GOBLIN_KING_DEFEATED");
+                            player.sendSystemMessage(Component.literal("§a[Quest] §fGoblin King defeated! Return to §eAdam§f."));
+                        }
                         it.remove();
                         continue;
                     }

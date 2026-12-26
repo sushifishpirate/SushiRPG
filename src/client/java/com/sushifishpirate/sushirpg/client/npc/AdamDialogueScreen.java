@@ -56,6 +56,24 @@ public class AdamDialogueScreen extends Screen {
         "Stay close. It's not exactly the safest place around here."
     );
 
+    public static final List<String> QUEST2_STAGE2_LINES = List.of(
+        "There... that's the place.",
+        "Just as the gatherers described. Definitely not human.",
+        "Before you head in, take this. It's a small health potion. You might need it out there.",
+        "I'll stay back here. I don't want to get in your way.",
+        "You're equipped now, so let's see what you can do.",
+        "Be careful out there. I'll be waiting for you."
+    );
+
+    public static final List<String> QUEST2_STAGE3_LINES = List.of(
+        "You're back! I was starting to wonder how things were going.",
+        "Looks like you've taken care of them. Good work!",
+        "The villagers should be able to gather food without worrying about those creatures now.",
+        "It's a relief, honestly. We've already lost enough.",
+        "Every little victory brings us one step closer to rebuilding Valehart.",
+        "Come on. Let's head back. You've earned yourself a little rest."
+    );
+
     private final List<String> lines;
     private final int voiceOffset;
     private final boolean isQuest2Stage1;

@@ -39,8 +39,6 @@ Adam_Dialogue_24: Stay close. It's not exactly the safest place around here.
 
 
 
-Stage2
-
 2. Reaching the monster camps
 Adam and the player arrive at the monster camp.
 
@@ -48,31 +46,33 @@ Adam_Dialogue_25: There... that's the place.
 
 Adam_Dialogue_26: Just as the gatherers described. Definitely not human.
 
-Adam_Dialogue_27: I'll stay back here. I don't want to get in your way.
+Adam_Dialogue_27: Before you head in, take this. It's a small health potion. You might need it out there.
 
-Adam_Dialogue_28: You're equipped now, so let's see what you can do.
+Gameplay: Adam gives the player 1 Small Health Potion.
 
-Adam_Dialogue_29: Be careful out there. I'll be waiting for you.
+Adam_Dialogue_28: I'll stay back here. I don't want to get in your way.
 
+Adam_Dialogue_29: You're equipped now, so let's see what you can do.
 
+Adam_Dialogue_30: Be careful out there. I'll be waiting for you.
 
-Stage3
 
 Gameplay: Adam stays behind while the player fights the monsters.
+
 3. After the fight — Return to Adam
 The player returns to Adam after clearing the camp.
 
-Adam_Dialogue_30: You're back! I was starting to wonder how things were going.
+Adam_Dialogue_31: You're back! I was starting to wonder how things were going.
 
-Adam_Dialogue_31: Looks like you've taken care of them. Good work!
+Adam_Dialogue_32: Looks like you've taken care of them. Good work!
 
-Adam_Dialogue_32: The villagers should be able to gather food without worrying about those creatures now.
+Adam_Dialogue_33: The villagers should be able to gather food without worrying about those creatures now.
 
-Adam_Dialogue_33: It's a relief, honestly. We've already lost enough.
+Adam_Dialogue_34: It's a relief, honestly. We've already lost enough.
 
-Adam_Dialogue_34: Every little victory brings us one step closer to rebuilding Valehart.
+Adam_Dialogue_35: Every little victory brings us one step closer to rebuilding Valehart.
 
-Adam_Dialogue_35: Come on. Let's head back. You've earned yourself a little rest.
+Adam_Dialogue_36: Come on. Let's head back. You've earned yourself a little rest.
 
 
 Quest objectives & progression

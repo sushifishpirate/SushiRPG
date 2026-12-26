@@ -283,6 +283,15 @@ public class GoblinMobEntity extends Monster implements RangedAttackMob {
     }
 
     @Override
+    protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean recentlyHit) {
+        super.dropCustomDeathLoot(level, damageSource, recentlyHit);
+        // 50% (1/2) chance for normal goblins to drop a Minor Health Potion
+        if (this.behavior != Behavior.KING && this.random.nextBoolean()) {
+            this.spawnAtLocation(level, new ItemStack(com.sushifishpirate.sushirpg.item.SushirpgItems.POTION_MINOR));
+        }
+    }
+
+    @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer) {
         return false;
     }
