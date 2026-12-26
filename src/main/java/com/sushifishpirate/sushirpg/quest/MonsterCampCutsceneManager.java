@@ -2,6 +2,7 @@ package com.sushifishpirate.sushirpg.quest;
 
 import com.sushifishpirate.sushirpg.entity.GoblinMobEntity;
 import com.sushifishpirate.sushirpg.entity.SushirpgEntities;
+import com.sushifishpirate.sushirpg.mob.MobPathManager;
 import com.sushifishpirate.sushirpg.network.StartMonsterCampCutscenePayload;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -32,6 +33,9 @@ public final class MonsterCampCutsceneManager {
         final Set<UUID> goblinIds = new HashSet<>();
         UUID kingId;
         boolean kingReleased = false;
+        boolean kingWalking = false;
+        List<MobPathManager.PathPoint> kingPath = Collections.emptyList();
+        int pathIndex = 0;
         int tickCheck = 0;
 
         CampInstance(UUID playerId) {
@@ -100,23 +104,18 @@ public final class MonsterCampCutsceneManager {
             var it = ACTIVE_CAMPS.entrySet().iterator();
             while (it.hasNext()) {
                 CampInstance camp = it.next().getValue();
-                camp.tickCheck++;
-                if (camp.tickCheck % 10 != 0) continue;
-
                 ServerPlayer player = server.getPlayerList().getPlayer(camp.playerId);
                 ServerLevel level = player != null ? player.level() : server.overworld();
 
-                // Remove dead/missing goblins
-                camp.goblinIds.removeIf(id -> {
-                    Entity e = level.getEntity(id);
-                    return e == null || !e.isAlive();
-                });
-
-                // When all 5 goblins are dead, release the Goblin King!
-                if (!camp.kingReleased && camp.goblinIds.isEmpty()) {
-                    camp.kingReleased = true;
+                // Tick Goblin King walk-out path smoothly every tick
+                if (camp.kingWalking) {
                     Entity kingEnt = camp.kingId != null ? level.getEntity(camp.kingId) : null;
-                    if (kingEnt instanceof GoblinMobEntity king && king.isAlive()) {
+                    if (!(kingEnt instanceof GoblinMobEntity king) || !king.isAlive()) {
+                        it.remove();
+                        continue;
+                    }
+                    if (camp.pathIndex >= camp.kingPath.size()) {
+                        camp.kingWalking = false;
                         king.setNoAi(false);
                         king.playSound(SoundEvents.RAVAGER_ROAR, 1.2F, 0.75F);
                         if (player != null) {
@@ -125,8 +124,65 @@ public final class MonsterCampCutsceneManager {
                                 "§4§lGoblin King §7> §cYou dare slay my warriors?! Face me!"
                             ));
                         }
+                        it.remove();
+                        continue;
                     }
-                    it.remove();
+                    MobPathManager.PathPoint target = camp.kingPath.get(camp.pathIndex);
+                    double dx = target.x() - king.getX();
+                    double dy = target.y() - king.getY();
+                    double dz = target.z() - king.getZ();
+                    double dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+                    double step = 0.14;
+                    if (dist <= step) {
+                        king.setPos(target.x(), target.y(), target.z());
+                        camp.pathIndex++;
+                    } else {
+                        double nx = king.getX() + (dx / dist) * step;
+                        double ny = king.getY() + (dy / dist) * step;
+                        double nz = king.getZ() + (dz / dist) * step;
+                        float yaw = (float) (Math.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0F;
+                        king.setPos(nx, ny, nz);
+                        king.setYRot(yaw);
+                        king.setYHeadRot(yaw);
+                        king.yBodyRot = yaw;
+                    }
+                    continue;
+                }
+
+                camp.tickCheck++;
+                if (camp.tickCheck % 10 != 0) continue;
+
+                // Remove dead/missing goblins
+                camp.goblinIds.removeIf(id -> {
+                    Entity e = level.getEntity(id);
+                    return e == null || !e.isAlive();
+                });
+
+                // When all 5 goblins are dead, walk the Goblin King out along his saved path!
+                if (!camp.kingReleased && camp.goblinIds.isEmpty()) {
+                    camp.kingReleased = true;
+                    Entity kingEnt = camp.kingId != null ? level.getEntity(camp.kingId) : null;
+                    if (kingEnt instanceof GoblinMobEntity king && king.isAlive()) {
+                        List<MobPathManager.PathPoint> path = MobPathManager.getSavedPath("goblin_king");
+                        if (!path.isEmpty()) {
+                            camp.kingPath = path;
+                            camp.pathIndex = 0;
+                            camp.kingWalking = true;
+                            king.playSound(SoundEvents.RAVAGER_ROAR, 1.2F, 0.75F);
+                        } else {
+                            king.setNoAi(false);
+                            king.playSound(SoundEvents.RAVAGER_ROAR, 1.2F, 0.75F);
+                            if (player != null) {
+                                king.setTarget(player);
+                                player.sendSystemMessage(Component.literal(
+                                    "§4§lGoblin King §7> §cYou dare slay my warriors?! Face me!"
+                                ));
+                            }
+                            it.remove();
+                        }
+                    } else {
+                        it.remove();
+                    }
                 }
             }
         });
