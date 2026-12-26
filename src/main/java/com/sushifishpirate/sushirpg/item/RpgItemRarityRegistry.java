@@ -95,6 +95,13 @@ public final class RpgItemRarityRegistry {
     }
 
     public static void registerDefaults() {
+        // ═══ HEALTH POTIONS ════════════════════════════════════════════
+        r(SushirpgItems.POTION_MINOR,    RpgItemRarity.COMMON,    RpgItemCategory.ITEM);
+        r(SushirpgItems.POTION_SMALL,    RpgItemRarity.UNCOMMON,  RpgItemCategory.ITEM);
+        r(SushirpgItems.POTION_LARGE,    RpgItemRarity.RARE,      RpgItemCategory.ITEM);
+        r(SushirpgItems.POTION_SUPERIOR, RpgItemRarity.EPIC,      RpgItemCategory.ITEM);
+        r(SushirpgItems.POTION_ETERNAL,  RpgItemRarity.LEGENDARY, RpgItemCategory.ITEM);
+
         // ═══ MYTHIC (Dark Red) ═════════════════════════════════════════
         r(Items.NETHER_STAR,            RpgItemRarity.MYTHIC, RpgItemCategory.ITEM);
         r(Items.DRAGON_EGG,             RpgItemRarity.MYTHIC, RpgItemCategory.ITEM);
