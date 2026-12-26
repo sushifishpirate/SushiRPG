@@ -71,6 +71,10 @@ public final class AdamDialogueNetworking {
                     npc.setOnPathsFinished(() -> {
                         if (targetPlayer.entityTags().contains("ADAM_QUEST_2_STAGE2_COMPLETED")) return;
                         targetPlayer.addTag("ADAM_QUEST_2_STAGE2_COMPLETED");
+                        var qData = targetPlayer.getAttachedOrCreate(com.sushifishpirate.sushirpg.quest.PlayerQuestData.TYPE);
+                        var qp = qData.getProgress("clearing_the_threat");
+                        if (qp != null) qp.setProgress("follow_adam_camps", 1);
+                        QuestManager.syncQuests(targetPlayer, qData);
                         targetPlayer.getInventory().add(new net.minecraft.world.item.ItemStack(com.sushifishpirate.sushirpg.item.SushirpgItems.POTION_SMALL));
                         ServerPlayNetworking.send(targetPlayer, new OpenAdamQuest2Stage2Payload());
                     });

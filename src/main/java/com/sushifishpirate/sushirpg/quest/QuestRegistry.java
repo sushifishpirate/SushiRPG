@@ -84,7 +84,10 @@ public final class QuestRegistry {
                 "Clearing the Threat",
                 "Accompany Adam to the monster camps threatening the nearby settlements. Eliminate the monsters and return to Adam.",
                 List.of(
-                        new QuestObjective("follow_adam_camps", ObjectiveType.TALK, "Follow Adam to the monster camps", "adam", 1)
+                        new QuestObjective("follow_adam_camps", ObjectiveType.TALK, "Follow Adam to the monster camps", "adam", 1),
+                        new QuestObjective("defeat_goblins", ObjectiveType.KILL, "Defeat 5 Goblins", "sushirpg:goblin", 5),
+                        new QuestObjective("defeat_goblin_king", ObjectiveType.KILL, "Defeat the Goblin King", "sushirpg:goblin_king", 1),
+                        new QuestObjective("return_to_adam", ObjectiveType.TALK, "Return to Adam and speak with him", "adam", 1)
                 ),
                 50L,
                 List.of("50 XP")

@@ -113,6 +113,10 @@ public final class MonsterCampCutsceneManager {
                     if (!(kingEnt instanceof GoblinMobEntity king) || !king.isAlive()) {
                         if (player != null) {
                             player.addTag("GOBLIN_KING_DEFEATED");
+                            var qData = player.getAttachedOrCreate(PlayerQuestData.TYPE);
+                            var qp = qData.getProgress("clearing_the_threat");
+                            if (qp != null) qp.setProgress("defeat_goblin_king", 1);
+                            QuestManager.syncQuests(player, qData);
                             player.sendSystemMessage(Component.literal("§a[Quest] §fGoblin King defeated! Return to §eAdam§f."));
                         }
                         it.remove();
@@ -156,11 +160,19 @@ public final class MonsterCampCutsceneManager {
                 camp.tickCheck++;
                 if (camp.tickCheck % 10 != 0) continue;
 
-                // Remove dead/missing goblins
+                // Remove dead/missing goblins and update quest tracker
+                int beforeCount = camp.goblinIds.size();
                 camp.goblinIds.removeIf(id -> {
                     Entity e = level.getEntity(id);
                     return e == null || !e.isAlive();
                 });
+                if (camp.goblinIds.size() != beforeCount && player != null) {
+                    int defeated = Math.max(0, 5 - camp.goblinIds.size());
+                    var qData = player.getAttachedOrCreate(PlayerQuestData.TYPE);
+                    var qp = qData.getProgress("clearing_the_threat");
+                    if (qp != null) qp.setProgress("defeat_goblins", defeated);
+                    QuestManager.syncQuests(player, qData);
+                }
 
                 // When all 5 goblins are dead, walk the Goblin King out along his saved path!
                 if (!camp.kingReleased && camp.goblinIds.isEmpty()) {
