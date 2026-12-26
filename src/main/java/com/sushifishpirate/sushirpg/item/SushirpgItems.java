@@ -72,6 +72,34 @@ public final class SushirpgItems {
             )
     );
 
+    public static final Item POTION_MINOR = register("potion_minor",
+            new Item(new Item.Properties()
+                    .setId(ResourceKey.create(Registries.ITEM, Sushirpg.id("potion_minor")))
+                    .stacksTo(16)
+            )
+    );
+
+    public static final Item POTION_LARGE = register("potion_large",
+            new Item(new Item.Properties()
+                    .setId(ResourceKey.create(Registries.ITEM, Sushirpg.id("potion_large")))
+                    .stacksTo(16)
+            )
+    );
+
+    public static final Item POTION_ETERNAL = register("potion_eternal",
+            new Item(new Item.Properties()
+                    .setId(ResourceKey.create(Registries.ITEM, Sushirpg.id("potion_eternal")))
+                    .stacksTo(16)
+            )
+    );
+
+    public static final Item POTION_SUPERIOR = register("potion_superior",
+            new Item(new Item.Properties()
+                    .setId(ResourceKey.create(Registries.ITEM, Sushirpg.id("potion_superior")))
+                    .stacksTo(16)
+            )
+    );
+
     // ── 4 Tiered Crates (Full Models & Sub-parts) ───────────────────
     public static final Item COMMON_CRATE = register("common_crate",
             new Item(new Item.Properties()
