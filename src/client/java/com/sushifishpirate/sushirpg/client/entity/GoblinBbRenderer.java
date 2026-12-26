@@ -89,7 +89,7 @@ public class GoblinBbRenderer extends EntityRenderer<GoblinMobEntity, GoblinBbRe
             poseStack.translate(0.0F, 0.45F, 0.0F);
         }
         if (this.isKing) {
-            poseStack.scale(1.3F, 1.3F, 1.3F);
+            poseStack.scale(1.69F, 1.69F, 1.69F);
         }
         collector.submitCustomGeometry(poseStack, this.renderType, (pose, consumer) -> {
             PoseStack inner = new PoseStack();
