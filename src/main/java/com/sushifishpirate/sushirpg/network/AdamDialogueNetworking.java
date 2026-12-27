@@ -73,8 +73,6 @@ public final class AdamDialogueNetworking {
                         npc.startTestWalk(walkPath);
                     }
                 }
-                com.sushifishpirate.sushirpg.waypoint.WaypointBeamManager.hideWaypoint(player.level(), "test");
-                com.sushifishpirate.sushirpg.waypoint.WaypointBeamManager.showWaypoint(player.level(), "adam_waypoint_after_walking_up_to_sebastian");
             });
         });
 
@@ -103,8 +101,6 @@ public final class AdamDialogueNetworking {
                         ServerPlayNetworking.send(targetPlayer, new OpenAdamQuest2Stage2Payload());
                     });
                 }
-                com.sushifishpirate.sushirpg.waypoint.WaypointBeamManager.hideWaypoint(player.level(), "adam_waypoint_after_walking_up_to_sebastian");
-                com.sushifishpirate.sushirpg.waypoint.WaypointBeamManager.showWaypoint(player.level(), "adam_waypoint_after_walking_up_to_monster_camp1");
             });
         });
     }
