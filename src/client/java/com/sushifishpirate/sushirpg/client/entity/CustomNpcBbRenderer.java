@@ -61,7 +61,7 @@ public class CustomNpcBbRenderer extends EntityRenderer<CustomNpcEntity, CustomN
         poseStack.pushPose();
         poseStack.mulPose(new org.joml.Matrix4f().rotate(Axis.YP.rotationDegrees(180.0F - state.bodyRot)));
 
-        String anim = model.animations.containsKey("idle") ? "idle" : "";
+        String anim = ("mage".equals(name) || !model.animations.containsKey("idle")) ? "" : "idle";
         float timeSec = state.ageInTicks / 20.0F;
 
         int rawLight = state.lightCoords;
