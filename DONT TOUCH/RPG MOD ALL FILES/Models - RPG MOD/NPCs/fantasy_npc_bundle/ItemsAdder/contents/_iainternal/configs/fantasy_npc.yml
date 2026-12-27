@@ -1,0 +1,264 @@
+info:
+  namespace: fantasy_npc
+items:
+  mage_hood:
+    display_name: Mage hood
+    permission: fantasy_npc
+    behaviours:
+      hat: true
+    resource:
+      material: PAPER
+      generate: false
+      model_path: mage_hood
+  knight_helmet:
+    display_name: Knight helmet
+    permission: fantasy_npc
+    behaviours:
+      hat: true
+    resource:
+      material: PAPER
+      generate: false
+      model_path: knight_helmet
+  king_crown:
+    display_name: King crown
+    permission: fantasy_npc
+    behaviours:
+      hat: true
+    resource:
+      material: PAPER
+      generate: false
+      model_path: king_crown
+  mage_staff:
+    display_name: Mage staff
+    permission: fantasy_npc
+    resource:
+      material: PAPER
+      generate: false
+      model_path: mage_staff
+  knight_spear:
+    display_name: Knight spear
+    permission: fantasy_npc
+    resource:
+      material: IRON_SWORD
+      generate: false
+      model_path: knight_spear
+  adventurer_backpack:
+    display_name: Adventurer backpack
+    permission: fantasy_npc
+    resource:
+      material: PAPER
+      generate: false
+      model_path: adventurer_backpack
+  adventurer_hat:
+    display_name: Adventurer hat
+    permission: fantasy_npc
+    behaviours:
+      hat: true
+    resource:
+      material: PAPER
+      generate: false
+      model_path: adventurer_hat
+  adventurer_staff:
+    display_name: Adventurer_staff
+    permission: fantasy_npc
+    resource:
+      material: PAPER
+      generate: false
+      model_path: adventurer_staff
+  blacksmith_hammer:
+    display_name: Blacksmith hammer
+    permission: fantasy_npc
+    resource:
+      material: PAPER
+      generate: false
+      model_path: blacksmith_hammer     
+  cook_hat:
+    display_name: Cook hat
+    permission: fantasy_npc
+    behaviours:
+      hat: true
+    resource:
+      material: PAPER
+      generate: false
+      model_path: cook_hat
+  cook_knife:
+    display_name: Cook knife
+    permission: fantasy_npc
+    resource:
+      material: PAPER
+      generate: false
+      model_path: cook_knife   
+  librarian_book:
+    display_name: Librarian book
+    permission: fantasy_npc
+    resource:
+      material: PAPER
+      generate: false
+      model_path: librarian_book    
+  witch_glasses:
+    display_name: Witch glasses
+    permission: fantasy_npc
+    behaviours:
+      hat: true
+    resource:
+      material: PAPER
+      generate: false
+      model_path: witch_glasses    
+  witch_hat:
+    display_name: Witch hat
+    permission: fantasy_npc
+    behaviours:
+      hat: true
+    resource:
+      material: PAPER
+      generate: false
+      model_path: witch_hat
+  hunter_hood:
+    display_name: Hunter hood
+    permission: fantasy_npc
+    behaviours:
+      hat: true
+    resource:
+      material: PAPER
+      generate: false
+      model_path: hunter_hood
+  hunter_musket:
+    display_name: Hunter musket
+    permission: fantasy_npc
+    resource:
+      material: PAPER
+      generate: false
+      model_path: hunter_musket
+  mechanic_wrench:
+    display_name: Mechanic wrench
+    permission: fantasy_npc
+    resource:
+      material: PAPER
+      generate: false
+      model_path: mechanic_wrench
+  mechanic_glasses:
+    display_name: Mechanic glasses
+    permission: fantasy_npc
+    behaviours:
+      hat: true
+    resource:
+      material: PAPER
+      generate: false
+      model_path: mechanic_glasses
+  lumberjack_axe:
+    display_name: Lumberjack axe
+    permission: fantasy_npc
+    resource:
+      material: IRON_AXE
+      generate: false
+      model_path: lumberjack_axe
+  repaier_hammer:
+    display_name: Repaier hammer
+    permission: fantasy_npc
+    resource:
+      material: IRON_AXE
+      generate: false
+      model_path: repaier_hammer
+  auctioneer_hat:
+    display_name: Auctioneer hat
+    permission: fantasy_npc
+    behaviours:
+      hat: true
+    resource:
+      material: PAPER
+      generate: false
+      model_path: auctioneer_hat
+  fisherman_hat:
+    display_name: Fisherman hat
+    permission: fantasy_npc
+    behaviours:
+      hat: true
+    resource:
+      material: PAPER
+      generate: false
+      model_path: fisherman_hat
+  fishing_rod:
+    display_name: Fishing rod
+    permission: fantasy_npc
+    resource:
+      material: FISHING_ROD
+      generate: false
+      model_path: fishing_rod
+  miner_backpack_coal:
+    display_name: Сoal miner backpack
+    permission: fantasy_npc
+    resource:
+      material: PAPER
+      generate: false
+      model_path: miner_backpack_coal
+  miner_backpack_iron:
+    display_name: Iron miner backpack
+    permission: fantasy_npc
+    resource:
+      material: PAPER
+      generate: false
+      model_path: miner_backpack_iron
+  miner_backpack_gold:
+    display_name: Gold miner backpack
+    permission: fantasy_npc
+    resource:
+      material: PAPER
+      generate: false
+      model_path: miner_backpack_gold
+  miner_hat:
+    display_name: Miner hat
+    permission: fantasy_npc
+    behaviours:
+      hat: true
+    resource:
+      material: PAPER
+      generate: false
+      model_path: miner_hat
+  miner_lantern:
+    display_name: Miner lantern
+    permission: fantasy_npc
+    resource:
+      material: PAPER
+      generate: false
+      model_path: miner_lantern
+  miner_pickaxe:
+    display_name: Miner pickaxe
+    permission: fantasy_npc
+    resource:
+      material: IRON_PICKAXE
+      generate: false
+      model_path: miner_pickaxe
+  miner_shovel:
+    display_name: Miner shovel
+    permission: fantasy_npc
+    resource:
+      material: IRON_SHOVEL
+      generate: false
+      model_path: miner_shovel
+  farmer_hat:
+    display_name: Farmer hat
+    permission: fantasy_npc
+    behaviours:
+      hat: true
+    resource:
+      material: PAPER
+      generate: false
+      model_path: farmer_hat
+  wheat_farmer_hat:
+    display_name: Wheat farmer hat
+    permission: fantasy_npc
+    behaviours:
+      hat: true
+    resource:
+      material: PAPER
+      generate: false
+      model_path: wheat_farmer_hat
+  farmer_pitchfork:
+    display_name: Farmer pitchfork
+    permission: fantasy_npc
+    resource:
+      material: IRON_HOE
+      generate: false
+      model_path: farmer_pitchfork
+
+# 56719IG89GHZ9W1G6TMJF

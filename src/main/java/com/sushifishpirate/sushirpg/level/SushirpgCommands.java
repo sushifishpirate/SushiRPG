@@ -470,17 +470,39 @@ public final class SushirpgCommands {
                             ServerPlayer player = ctx.getSource().getPlayerOrException();
                             String name = StringArgumentType.getString(ctx, "name");
                             var level = ctx.getSource().getLevel();
+                            var worldBox = new net.minecraft.world.phys.AABB(-3000, -64, -3000, 3000, 320, 3000);
+                            net.minecraft.world.entity.Mob existing = null;
                             net.minecraft.world.entity.Mob npc = null;
                             String display = name;
                             if ("adam".equalsIgnoreCase(name)) {
-                                npc = com.sushifishpirate.sushirpg.entity.SushirpgEntities.ADAM_NPC.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                                var list = level.getEntitiesOfClass(com.sushifishpirate.sushirpg.entity.AdamNpcEntity.class, worldBox);
+                                if (!list.isEmpty()) existing = list.getFirst();
                                 display = "Adam";
                             } else if ("sebastian".equalsIgnoreCase(name)) {
-                                npc = com.sushifishpirate.sushirpg.entity.SushirpgEntities.SEBASTIAN_NPC.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                                var list = level.getEntitiesOfClass(com.sushifishpirate.sushirpg.entity.SebastianNpcEntity.class, worldBox);
+                                if (!list.isEmpty()) existing = list.getFirst();
                                 display = "Sebastian";
                             } else {
                                 ctx.getSource().sendFailure(Component.literal("Unknown NPC: " + name));
                                 return 0;
+                            }
+                            if (existing != null) {
+                                int ex = (int) Math.floor(existing.getX());
+                                int ey = (int) Math.floor(existing.getY());
+                                int ez = (int) Math.floor(existing.getZ());
+                                String tpCmd = String.format("/tp @s %.2f %.2f %.2f", existing.getX(), existing.getY(), existing.getZ());
+                                Component msg = Component.literal("§cThis NPC already has a place in the world §e(" + ex + ", " + ey + ", " + ez + ") ")
+                                        .append(Component.literal("§a§l[Click to teleport]")
+                                                .withStyle(style -> style
+                                                        .withClickEvent(new net.minecraft.network.chat.ClickEvent.RunCommand(tpCmd))
+                                                        .withUnderlined(true)));
+                                player.sendSystemMessage(msg);
+                                return 0;
+                            }
+                            if ("adam".equalsIgnoreCase(name)) {
+                                npc = com.sushifishpirate.sushirpg.entity.SushirpgEntities.ADAM_NPC.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                            } else {
+                                npc = com.sushifishpirate.sushirpg.entity.SushirpgEntities.SEBASTIAN_NPC.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                             }
                             if (npc == null) {
                                 ctx.getSource().sendFailure(Component.literal("Failed to spawn " + display + "."));
@@ -491,7 +513,45 @@ public final class SushirpgCommands {
                             npc.setYHeadRot(player.getYRot());
                             level.addFreshEntity(npc);
                             String finalDisplay = display;
-                            ctx.getSource().sendSuccess(() -> Component.literal("Spawned NPC: " + finalDisplay), true);
+                            ctx.getSource().sendSuccess(() -> Component.literal("§aSpawned NPC: §e" + finalDisplay), true);
+                            return 1;
+                        })
+                    )
+                )
+
+                // ── /sushirpg npcremove <name> ──
+                .then(Commands.literal("npcremove")
+                    .then(Commands.argument("name", StringArgumentType.word())
+                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(java.util.List.of("adam", "sebastian"), builder))
+                        .executes(ctx -> {
+                            String name = StringArgumentType.getString(ctx, "name");
+                            var level = ctx.getSource().getLevel();
+                            var worldBox = new net.minecraft.world.phys.AABB(-3000, -64, -3000, 3000, 320, 3000);
+                            int removed = 0;
+                            String display = name;
+                            if ("adam".equalsIgnoreCase(name)) {
+                                display = "Adam";
+                                for (var e : level.getEntitiesOfClass(com.sushifishpirate.sushirpg.entity.AdamNpcEntity.class, worldBox)) {
+                                    e.discard();
+                                    removed++;
+                                }
+                            } else if ("sebastian".equalsIgnoreCase(name)) {
+                                display = "Sebastian";
+                                for (var e : level.getEntitiesOfClass(com.sushifishpirate.sushirpg.entity.SebastianNpcEntity.class, worldBox)) {
+                                    e.discard();
+                                    removed++;
+                                }
+                            } else {
+                                ctx.getSource().sendFailure(Component.literal("Unknown NPC: " + name));
+                                return 0;
+                            }
+                            if (removed == 0) {
+                                ctx.getSource().sendFailure(Component.literal("§cNo NPC found in the world: §e" + display));
+                                return 0;
+                            }
+                            String finalDisplay = display;
+                            int finalRemoved = removed;
+                            ctx.getSource().sendSuccess(() -> Component.literal("§aRemoved NPC: §e" + finalDisplay + " §7(" + finalRemoved + ")"), true);
                             return 1;
                         })
                     )

@@ -1,0 +1,165 @@
+mage_hood:
+  itemname: Mage hood
+  material: PAPER
+  Pack:
+    model: fantasy_npc/mage_hood
+knight_helmet:
+  itemname: Knight helmet
+  material: PAPER
+  Pack:
+    model: fantasy_npc/knight_helmet
+king_crown:
+  itemname: King crown
+  material: PAPER
+  Pack:
+    model: fantasy_npc/king_crown
+mage_staff:
+  itemname: Mage staff
+  material: PAPER
+  Pack:
+    model: fantasy_npc/mage_staff
+knight_spear:
+  itemname: Knight spear
+  material: IRON_SWORD
+  Pack:
+    model: fantasy_npc/knight_spear
+adventurer_backpack:
+  itemname: Adventurer backpack
+  material: PAPER
+  Pack:
+    model: fantasy_npc/adventurer_backpack
+adventurer_hat:
+  itemname: Adventurer hat
+  material: PAPER
+  Pack:
+    model: fantasy_npc/adventurer_hat
+adventurer_staff:
+  itemname: Adventurer staff
+  material: PAPER
+  Pack:
+    model: fantasy_npc/adventurer_staff
+blacksmith_hammer:
+  itemname: Blacksmith hammer
+  material: PAPER
+  Pack:
+    model: fantasy_npc/blacksmith_hammer
+cook_hat:
+  itemname: Cook hat
+  material: PAPER
+  Pack:
+    model: fantasy_npc/cook_hat
+cook_knife:
+  itemname: Cook knife
+  material: PAPER
+  Pack:
+    model: fantasy_npc/cook_knife
+librarian_book:
+  itemname: Librarian book
+  material: PAPER
+  Pack:
+    model: fantasy_npc/librarian_book
+witch_glasses:
+  itemname: Witch glasses
+  material: PAPER
+  Pack:
+    model: fantasy_npc/witch_glasses
+witch_hat:
+  itemname: Witch hat
+  material: PAPER
+  Pack:
+    model: fantasy_npc/witch_hat
+hunter_hood:
+  itemname: Hunter hood
+  material: PAPER
+  Pack:
+    model: fantasy_npc/hunter_hood
+hunter_musket:
+  itemname: Hunter musket
+  material: PAPER
+  Pack:
+    model: fantasy_npc/hunter_musket
+mechanic_wrench:
+  itemname: Mechanic wrench
+  material: PAPER
+  Pack:
+    model: fantasy_npc/mechanic_wrench
+mechanic_glasses:
+  itemname: Mechanic glasses
+  material: PAPER
+  Pack:
+    model: fantasy_npc/mechanic_glasses
+lumberjack_axe:
+  itemname: Lumberjack axe
+  material: IRON_AXE
+  Pack:
+    model: fantasy_npc/lumberjack_axe
+repair_hammer:
+  itemname: Repair hammer
+  material: IRON_AXE
+  Pack:
+    model: fantasy_npc/repair_hammer
+auctioneer_hat:
+  itemname: Auctioneer hat
+  material: PAPER
+  Pack:
+    model: fantasy_npc/auctioneer_hat
+fisherman_hat:
+  itemname: Fisherman hat
+  material: PAPER
+  Pack:
+    model: fantasy_npc/fisherman_hat
+fishing_rod:
+  itemname: Fishing rod
+  material: FISHING_ROD
+  Pack:
+    model: fantasy_npc/fishing_rod
+miner_backpack_coal:
+  itemname: Сoal miner backpack
+  material: PAPER
+  Pack:
+    model: fantasy_npc/miner_backpack_coal
+miner_backpack_iron:
+  itemname: Iron miner backpack
+  material: PAPER
+  Pack:
+    model: fantasy_npc/miner_backpack_iron
+miner_backpack_gold:
+  itemname: Gold miner backpack
+  material: PAPER
+  Pack:
+    model: fantasy_npc/miner_backpack_gold
+miner_hat:
+  itemname: Miner hat
+  material: PAPER
+  Pack:
+    model: fantasy_npc/miner_hat
+miner_lantern:
+  itemname: Miner lantern
+  material: PAPER
+  Pack:
+    model: fantasy_npc/miner_lantern
+miner_pickaxe:
+  itemname: Miner pickaxe
+  material: IRON_PICKAXE
+  Pack:
+    model: fantasy_npc/miner_pickaxe
+miner_shovel:
+  itemname: Miner shovel
+  material: IRON_SHOVEL
+  Pack:
+    model: fantasy_npc/miner_shovel
+farmer_hat:
+  itemname: Farmet hat
+  material: PAPER
+  Pack:
+    model: fantasy_npc/farmer_hat
+wheat_farmer_hat:
+  itemname: wheat_farmer_hat
+  material: PAPER
+  Pack:
+    model: fantasy_npc/wheat_farmer_hat
+farmer_pitchfork:
+  itemname: Farmer pitchfork
+  material: IRON_HOE
+  Pack:
+    model: fantasy_npc/farmer_pitchfork

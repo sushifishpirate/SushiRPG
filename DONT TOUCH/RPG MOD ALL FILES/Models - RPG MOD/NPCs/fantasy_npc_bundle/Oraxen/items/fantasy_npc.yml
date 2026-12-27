@@ -1,0 +1,240 @@
+mage_hood:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/mage_hood
+  displayname: Mage hood
+  material: PAPER
+  Mechanics:
+  hat:
+    enabled: true
+knight_helmet:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/knight_helmet
+  displayname: Knight helmet
+  material: PAPER
+  Mechanics:
+  hat:
+    enabled: true
+king_crown:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/king_crown
+  displayname: King crown
+  material: PAPER
+  Mechanics:
+  hat:
+    enabled: true
+mage_staff:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/mage_staff
+  displayname: Mage staff
+  material: PAPER
+knight_spear:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/knight_spear
+  displayname: Knight spear
+  material: IRON_SWORD
+adventurer_backpack:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/adventurer_backpack
+  displayname: Adventurer backpack
+  material: PAPER
+adventurer_hat:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/adventurer_hat
+  displayname: Adventurer hat
+  material: PAPER
+  Mechanics:
+  hat:
+    enabled: true
+adventurer_staff:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/adventurer_staff
+  displayname: Adventurer staff
+  material: PAPER
+blacksmith_hammer:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/blacksmith_hammer
+  displayname: Blacksmith hammer
+  material: PAPER
+cook_hat:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/cook_hat
+  displayname: Cook hat
+  material: PAPER
+  Mechanics:
+  hat:
+    enabled: true
+cook_knife:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/cook_knife
+  displayname: Cook knife
+  material: PAPER
+librarian_book:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/librarian_book
+  displayname: Librarian book
+  material: PAPER
+witch_glasses:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/witch_glasses
+  displayname: Witch glasses
+  material: PAPER
+  Mechanics:
+  hat:
+    enabled: true
+witch_hat:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/witch_hat
+  displayname: Witch hat
+  material: PAPER
+  Mechanics:
+  hat:
+    enabled: true
+hunter_hood:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/hunter_hood
+  displayname: Hunter hood
+  material: PAPER
+  Mechanics:
+  hat:
+    enabled: true
+hunter_musket:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/hunter_hood
+  displayname: Hunter musket
+  material: PAPER
+mechanic_wrench:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/mechanic_wrench
+  displayname: Mechanic wrecnch
+  material: PAPER
+mechanic_glasses:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/mechanic_glasses
+  displayname: Mechanic glasses
+  material: PAPER
+  Mechanics:
+  hat:
+    enabled: true
+lumberjack_axe:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/lumberjack_axe
+  displayname: Lumberjack axe
+  material: IRON_AXE
+repaier_hammer:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/repaier_hammer
+  displayname: Repaier hammer
+  material: IRON_AXE
+auctioneer_hat:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/auctioneer_hat
+  displayname: Auctioneer hat
+  material: PAPER
+  Mechanics:
+  hat:
+    enabled: true
+fisherman_hat:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/fisherman_hat
+  displayname: Fisherman hat
+  material: PAPER
+  Mechanics:
+  hat:
+    enabled: true
+fishing_rod_2:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/fishing_rod_2
+  displayname: Fishing rod
+  material: FISHING_ROD
+miner_backpack_coal:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/miner_backpack_coal
+  displayname: Сoal miner backpack
+  material: PAPER
+miner_backpack_iron:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/miner_backpack_iron
+  displayname: Iron miner backpack
+  material: PAPER
+miner_backpack_gold:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/miner_backpack_gold
+  displayname: Gold miner backpack
+  material: PAPER
+miner_hat:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/miner_hat
+  displayname: Miner hat
+  material: PAPER
+  Mechanics:
+  hat:
+    enabled: true
+miner_lantern:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/miner_lantern
+  displayname: Miner lantern
+  material: PAPER
+miner_pickaxe:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/miner_pickaxe
+  displayname: Miner pickaxe
+  material: IRON_PICKAXE
+miner_shovel:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/miner_shovel
+  displayname: Miner shovel
+  material: IRON_SHOVEL
+farmer_hat:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/farmer_hat
+  displayname: Farmer hat
+  material: PAPER
+  Mechanics:
+  hat:
+    enabled: true
+wheat_farmer_hat:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/wheat_farmer_hat
+  displayname: Wheat farmer hat
+  material: PAPER
+  Mechanics:
+  hat:
+    enabled: true
+farmer_pitchfork:
+  Pack:
+    generate_model: false
+    model: fantasy_npc/farmer_pitchfork
+  displayname: Farmer pitchfork
+  material: IRON_HOE

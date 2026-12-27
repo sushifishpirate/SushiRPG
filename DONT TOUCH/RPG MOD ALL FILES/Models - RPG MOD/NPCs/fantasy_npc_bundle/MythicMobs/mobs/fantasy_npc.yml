@@ -1,0 +1,460 @@
+fantasy_npc_mage:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: mage
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=mage} @self ~onSpawn
+  - model{mid=mage} @self ~onLoad
+fantasy_npc_king:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: king
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=king} @self ~onSpawn
+  - model{mid=king} @self ~onLoad
+fantasy_npc_knight:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: knight
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=knight} @self ~onSpawn
+  - model{mid=knight} @self ~onLoad
+fantasy_npc_knight_commander:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: knight_commander
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=knight_commander} @self ~onSpawn
+  - model{mid=knight_commander} @self ~onLoad
+fantasy_npc_adventurer:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: adventurer
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=adventurer} @self ~onSpawn
+  - model{mid=adventurer} @self ~onLoad
+fantasy_npc_banker:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: banker
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=banker} @self ~onSpawn
+  - model{mid=banker} @self ~onLoad
+fantasy_npc_blacksmith:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: blacksmith
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=blacksmith} @self ~onSpawn
+  - model{mid=blacksmith} @self ~onLoad
+fantasy_npc_cook:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: cook
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=cook} @self ~onSpawn
+  - model{mid=cook} @self ~onLoad
+fantasy_npc_librarian:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: librarian
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=librarian} @self ~onSpawn
+  - model{mid=librarian} @self ~onLoad
+fantasy_npc_witch:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: witch
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=witch} @self ~onSpawn
+  - model{mid=witch} @self ~onLoad
+fantasy_npc_fisherman:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: fisherman
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=fisherman} @self ~onSpawn
+  - model{mid=fisherman} @self ~onLoad
+fantasy_npc_lumberjack:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: lumberjack
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=lumberjack} @self ~onSpawn
+  - model{mid=lumberjack} @self ~onLoad
+fantasy_npc_auctioneer:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: auctioneer
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=auctioneer} @self ~onSpawn
+  - model{mid=auctioneer} @self ~onLoad
+fantasy_npc_hunter:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: hunter
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=hunter} @self ~onSpawn
+  - model{mid=hunter} @self ~onLoad
+fantasy_npc_repaier:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: repaier
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=repaier} @self ~onSpawn
+  - model{mid=repaier} @self ~onLoad
+fantasy_npc_mechanic:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: mechanic
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=mechanic} @self ~onSpawn
+  - model{mid=mechanic} @self ~onLoad
+fantasy_npc_miner:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: miner
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=miner} @self ~onSpawn
+  - model{mid=miner} @self ~onLoad
+fantasy_npc_miner2:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: miner2
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=miner2} @self ~onSpawn
+  - model{mid=miner2} @self ~onLoad
+fantasy_npc_miner3:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: miner3
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=miner3} @self ~onSpawn
+  - model{mid=miner3} @self ~onLoad
+fantasy_npc_farmer:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: farmer
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=farmer} @self ~onSpawn
+  - model{mid=farmer} @self ~onLoad
+fantasy_npc_farmer2:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: farmer2
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=farmer2} @self ~onSpawn
+  - model{mid=farmer2} @self ~onLoad
+fantasy_npc_farmer3:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: farmer3
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=farmer3} @self ~onSpawn
+  - model{mid=farmer3} @self ~onLoad
+fantasy_npc_seller:
+  Type: HUSK
+  AI: true
+  Options:
+    Silent: true
+    Invisible: true
+    PreventOtherDrops: true
+    Gravity: false
+    Invincible: true
+    Collidable: false
+  Disguise:
+    Type: modelengine
+    Name: seller
+  AIGoalSelectors:
+    - 0 clear
+    - 1 lookatplayers
+    - 2 rooted
+  Skills:
+  - model{mid=seller} @self ~onSpawn
+  - model{mid=seller} @self ~onLoad
