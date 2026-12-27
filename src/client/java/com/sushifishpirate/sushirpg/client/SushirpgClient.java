@@ -140,6 +140,7 @@ public class SushirpgClient implements ClientModInitializer {
         // NPCs & Bosses
         EntityRendererRegistry.register(SushirpgEntities.ADAM_NPC, AdamRenderer::new);
         EntityRendererRegistry.register(SushirpgEntities.SEBASTIAN_NPC, SebastianRenderer::new);
+        EntityRendererRegistry.register(SushirpgEntities.CUSTOM_NPC, com.sushifishpirate.sushirpg.client.entity.CustomNpcBbRenderer::new);
         EntityRendererRegistry.register(SushirpgEntities.MAGE_BOSS, MageBossRenderer::new);
     }
 }

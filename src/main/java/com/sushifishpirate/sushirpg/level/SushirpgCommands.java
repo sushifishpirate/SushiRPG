@@ -465,23 +465,37 @@ public final class SushirpgCommands {
                 // ── /sushirpg npcspawn <name> ──
                 .then(Commands.literal("npcspawn")
                     .then(Commands.argument("name", StringArgumentType.word())
-                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(java.util.List.of("adam", "sebastian"), builder))
+                        .suggests((ctx, builder) -> {
+                            var names = new java.util.ArrayList<String>();
+                            names.add("adam");
+                            names.add("sebastian");
+                            names.addAll(com.sushifishpirate.sushirpg.entity.CustomNpcEntity.ALL_NPC_NAMES);
+                            return SharedSuggestionProvider.suggest(names, builder);
+                        })
                         .executes(ctx -> {
                             ServerPlayer player = ctx.getSource().getPlayerOrException();
-                            String name = StringArgumentType.getString(ctx, "name");
+                            String name = StringArgumentType.getString(ctx, "name").toLowerCase(java.util.Locale.ROOT);
                             var level = ctx.getSource().getLevel();
                             var worldBox = new net.minecraft.world.phys.AABB(-3000, -64, -3000, 3000, 320, 3000);
                             net.minecraft.world.entity.Mob existing = null;
                             net.minecraft.world.entity.Mob npc = null;
                             String display = name;
-                            if ("adam".equalsIgnoreCase(name)) {
+                            if ("adam".equals(name)) {
                                 var list = level.getEntitiesOfClass(com.sushifishpirate.sushirpg.entity.AdamNpcEntity.class, worldBox);
                                 if (!list.isEmpty()) existing = list.getFirst();
                                 display = "Adam";
-                            } else if ("sebastian".equalsIgnoreCase(name)) {
+                            } else if ("sebastian".equals(name)) {
                                 var list = level.getEntitiesOfClass(com.sushifishpirate.sushirpg.entity.SebastianNpcEntity.class, worldBox);
                                 if (!list.isEmpty()) existing = list.getFirst();
                                 display = "Sebastian";
+                            } else if (com.sushifishpirate.sushirpg.entity.CustomNpcEntity.ALL_NPC_NAMES.contains(name)) {
+                                for (var e : level.getEntitiesOfClass(com.sushifishpirate.sushirpg.entity.CustomNpcEntity.class, worldBox)) {
+                                    if (name.equalsIgnoreCase(e.getNpcType())) {
+                                        existing = e;
+                                        break;
+                                    }
+                                }
+                                display = name;
                             } else {
                                 ctx.getSource().sendFailure(Component.literal("Unknown NPC: " + name));
                                 return 0;
@@ -499,10 +513,16 @@ public final class SushirpgCommands {
                                 player.sendSystemMessage(msg);
                                 return 0;
                             }
-                            if ("adam".equalsIgnoreCase(name)) {
+                            if ("adam".equals(name)) {
                                 npc = com.sushifishpirate.sushirpg.entity.SushirpgEntities.ADAM_NPC.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
-                            } else {
+                            } else if ("sebastian".equals(name)) {
                                 npc = com.sushifishpirate.sushirpg.entity.SushirpgEntities.SEBASTIAN_NPC.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                            } else {
+                                var cn = com.sushifishpirate.sushirpg.entity.SushirpgEntities.CUSTOM_NPC.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                                if (cn != null) {
+                                    cn.setNpcType(name);
+                                }
+                                npc = cn;
                             }
                             if (npc == null) {
                                 ctx.getSource().sendFailure(Component.literal("Failed to spawn " + display + "."));
@@ -510,6 +530,7 @@ public final class SushirpgCommands {
                             }
                             npc.setPos(player.getX(), player.getY(), player.getZ());
                             npc.setYRot(player.getYRot());
+                            npc.setYBodyRot(player.getYRot());
                             npc.setYHeadRot(player.getYRot());
                             level.addFreshEntity(npc);
                             String finalDisplay = display;
@@ -522,24 +543,37 @@ public final class SushirpgCommands {
                 // ── /sushirpg npcremove <name> ──
                 .then(Commands.literal("npcremove")
                     .then(Commands.argument("name", StringArgumentType.word())
-                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(java.util.List.of("adam", "sebastian"), builder))
+                        .suggests((ctx, builder) -> {
+                            var names = new java.util.ArrayList<String>();
+                            names.add("adam");
+                            names.add("sebastian");
+                            names.addAll(com.sushifishpirate.sushirpg.entity.CustomNpcEntity.ALL_NPC_NAMES);
+                            return SharedSuggestionProvider.suggest(names, builder);
+                        })
                         .executes(ctx -> {
-                            String name = StringArgumentType.getString(ctx, "name");
+                            String name = StringArgumentType.getString(ctx, "name").toLowerCase(java.util.Locale.ROOT);
                             var level = ctx.getSource().getLevel();
                             var worldBox = new net.minecraft.world.phys.AABB(-3000, -64, -3000, 3000, 320, 3000);
                             int removed = 0;
                             String display = name;
-                            if ("adam".equalsIgnoreCase(name)) {
+                            if ("adam".equals(name)) {
                                 display = "Adam";
                                 for (var e : level.getEntitiesOfClass(com.sushifishpirate.sushirpg.entity.AdamNpcEntity.class, worldBox)) {
                                     e.discard();
                                     removed++;
                                 }
-                            } else if ("sebastian".equalsIgnoreCase(name)) {
+                            } else if ("sebastian".equals(name)) {
                                 display = "Sebastian";
                                 for (var e : level.getEntitiesOfClass(com.sushifishpirate.sushirpg.entity.SebastianNpcEntity.class, worldBox)) {
                                     e.discard();
                                     removed++;
+                                }
+                            } else if (com.sushifishpirate.sushirpg.entity.CustomNpcEntity.ALL_NPC_NAMES.contains(name)) {
+                                for (var e : level.getEntitiesOfClass(com.sushifishpirate.sushirpg.entity.CustomNpcEntity.class, worldBox)) {
+                                    if (name.equalsIgnoreCase(e.getNpcType())) {
+                                        e.discard();
+                                        removed++;
+                                    }
                                 }
                             } else {
                                 ctx.getSource().sendFailure(Component.literal("Unknown NPC: " + name));

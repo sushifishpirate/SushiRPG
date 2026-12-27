@@ -47,6 +47,8 @@ public final class SushirpgEntities {
             AdamNpcEntity::new, 0.6F, 1.8F, 1.62F);
     public static final EntityType<SebastianNpcEntity> SEBASTIAN_NPC = registerMob("sebastian_npc",
             SebastianNpcEntity::new, 0.6F, 1.8F, 1.62F);
+    public static final EntityType<CustomNpcEntity> CUSTOM_NPC = registerMob("custom_npc",
+            CustomNpcEntity::new, 0.6F, 1.8F, 1.62F);
     public static final EntityType<MageBossEntity> MAGE_BOSS = registerMob("mage_boss",
             MageBossEntity::new, 0.8F, 2.2F, 1.9F);
 
@@ -133,6 +135,7 @@ public final class SushirpgEntities {
         // NPCs & Bosses
         FabricDefaultAttributeRegistry.register(ADAM_NPC, AdamNpcEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(SEBASTIAN_NPC, SebastianNpcEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(CUSTOM_NPC, CustomNpcEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(MAGE_BOSS, MageBossEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(WILDFIRE_BOSS, WildfireBossEntity.createAttributes());
 
