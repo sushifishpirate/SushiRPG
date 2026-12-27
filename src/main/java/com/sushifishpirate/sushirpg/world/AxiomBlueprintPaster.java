@@ -249,29 +249,7 @@ public final class AxiomBlueprintPaster {
             }
             overworld.setRespawnData(net.minecraft.world.level.storage.LevelData.RespawnData.of(overworld.dimension(), spawnPos, 0.0f, 0.0f));
 
-            // Spawn Adam NPC at (9.5, 100, 22.5) facing yaw 156.0, pitch -2.1
-            var adam = com.sushifishpirate.sushirpg.entity.SushirpgEntities.ADAM_NPC.create(
-                overworld, net.minecraft.world.entity.EntitySpawnReason.STRUCTURE
-            );
-            if (adam != null) {
-                adam.setPos(9.5, 100.0, 22.5);
-                adam.setYRot(156.0f);
-                adam.setXRot(-2.1f);
-                adam.setYHeadRot(156.0f);
-                overworld.addFreshEntity(adam);
-            }
-
-            // Spawn Sebastian NPC at (-12.324, 100, 72.501) facing yaw -90.2, pitch 2.4
-            var seb = com.sushifishpirate.sushirpg.entity.SushirpgEntities.SEBASTIAN_NPC.create(
-                overworld, net.minecraft.world.entity.EntitySpawnReason.STRUCTURE
-            );
-            if (seb != null) {
-                seb.setPos(-12.324, 100.0, 72.501);
-                seb.setYRot(-90.2f);
-                seb.setXRot(2.4f);
-                seb.setYHeadRot(-90.2f);
-                overworld.addFreshEntity(seb);
-            }
+            // NPC spawn locations cleared for full remake.
 
             Files.writeString(marker, "pasted=" + pastedBlocks + "\nspawn=" + spawnPos.getX() + "," + spawnPos.getY() + "," + spawnPos.getZ());
             Sushirpg.LOGGER.info("[SushiRPG] Pasted valehart_kingdom.schem ({} blocks), spawn={}", pastedBlocks, spawnPos);
