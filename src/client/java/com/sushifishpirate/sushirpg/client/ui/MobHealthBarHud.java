@@ -3,6 +3,7 @@ package com.sushifishpirate.sushirpg.client.ui;
 import com.sushifishpirate.sushirpg.Sushirpg;
 import com.sushifishpirate.sushirpg.client.intro.IntroManager;
 import com.sushifishpirate.sushirpg.entity.AdamNpcEntity;
+import com.sushifishpirate.sushirpg.entity.CustomNpcEntity;
 import com.sushifishpirate.sushirpg.entity.SebastianNpcEntity;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
@@ -37,7 +38,7 @@ public final class MobHealthBarHud {
 
             long now = System.currentTimeMillis();
             if (mc.hitResult instanceof EntityHitResult ehr && ehr.getEntity() instanceof Mob mob) {
-                if (!(mob instanceof AdamNpcEntity) && !(mob instanceof SebastianNpcEntity) && mob.isAlive()) {
+                if (!(mob instanceof AdamNpcEntity) && !(mob instanceof SebastianNpcEntity) && !(mob instanceof CustomNpcEntity) && mob.isAlive()) {
                     if (lastTarget != mob) {
                         lastTarget = mob;
                         displayedHp = mob.getHealth();
