@@ -26,6 +26,7 @@ public class CustomNpcBbRenderer extends EntityRenderer<CustomNpcEntity, CustomN
     }
 
     private static final Map<String, BbModel> MODEL_CACHE = new ConcurrentHashMap<>();
+    private static final Map<String, ObjModel> OBJ_CACHE = new ConcurrentHashMap<>();
     private static final Map<String, RenderType> RENDER_TYPE_CACHE = new ConcurrentHashMap<>();
 
     public CustomNpcBbRenderer(EntityRendererProvider.Context context) {
@@ -49,25 +50,42 @@ public class CustomNpcBbRenderer extends EntityRenderer<CustomNpcEntity, CustomN
     @Override
     public void submit(NpcState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         String name = (state.npcType == null || state.npcType.isEmpty()) ? "adventurer" : state.npcType;
-        BbModel model = MODEL_CACHE.computeIfAbsent(name,
-                n -> BbModel.load("/assets/sushirpg/models/entity/npcs/" + n + ".bbmodel"));
-        if (model == null) return;
-
         RenderType renderType = RENDER_TYPE_CACHE.computeIfAbsent(name, n -> {
             Identifier tex = Sushirpg.id("textures/entity/npcs/" + n + ".png");
             return RenderTypes.entityCutout(tex);
         });
 
-        poseStack.pushPose();
-        poseStack.mulPose(new org.joml.Matrix4f().rotate(Axis.YP.rotationDegrees(180.0F - state.bodyRot)));
-
-        String anim = ("mage".equals(name) || !model.animations.containsKey("idle")) ? "" : "idle";
-        float timeSec = state.ageInTicks / 20.0F;
-
         int rawLight = state.lightCoords;
         int blk = Math.max((rawLight >> 4) & 0xF, 8);
         int sky = Math.max((rawLight >> 20) & 0xF, 8);
         int light = (sky << 20) | (blk << 4);
+
+        if ("mage".equals(name)) {
+            ObjModel obj = OBJ_CACHE.computeIfAbsent(name,
+                    n -> ObjModel.load("/assets/sushirpg/models/entity/npcs/" + n + ".obj"));
+            if (obj != null) {
+                poseStack.pushPose();
+                poseStack.mulPose(new org.joml.Matrix4f().rotate(Axis.YP.rotationDegrees(180.0F - state.bodyRot)));
+                collector.submitCustomGeometry(poseStack, renderType, (pose, consumer) -> {
+                    PoseStack inner = new PoseStack();
+                    inner.last().pose().set(pose.pose());
+                    inner.last().normal().set(pose.normal());
+                    obj.render(inner, consumer, light);
+                });
+                poseStack.popPose();
+                return;
+            }
+        }
+
+        BbModel model = MODEL_CACHE.computeIfAbsent(name,
+                n -> BbModel.load("/assets/sushirpg/models/entity/npcs/" + n + ".bbmodel"));
+        if (model == null) return;
+
+        poseStack.pushPose();
+        poseStack.mulPose(new org.joml.Matrix4f().rotate(Axis.YP.rotationDegrees(180.0F - state.bodyRot)));
+
+        String anim = model.animations.containsKey("idle") ? "idle" : "";
+        float timeSec = state.ageInTicks / 20.0F;
 
         final String finalAnim = anim;
         collector.submitCustomGeometry(poseStack, renderType, (pose, consumer) -> {
